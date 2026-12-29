@@ -37,6 +37,77 @@ h3{margin:22px 0 8px;font-size:15px}
 [hidden]{display:none}
 </style>
 </head>
+<style>
+main{max-width:1040px}
+#app:not(:empty){display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
+nav h4{margin:16px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#77806a}
+nav button{display:flex;justify-content:space-between;width:100%;border:0;background:none;text-align:left;padding:9px 12px;margin:2px 0}
+nav button:hover{background:#ebe7d8}
+nav button.on{background:#1b2a14;color:#fff;font-weight:600}
+nav small{opacity:.7;margin-left:8px}
+.card{background:#fff;border:1px solid #e2ddcb;border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{margin:0;font-size:19px}
+.card>p{margin:2px 0 16px;color:#6d7560;font-size:14px}
+input[type=file]{border:2px dashed #c9c2a8;background:#faf8f0;padding:22px;text-align:center;cursor:pointer}
+.bar button{max-width:1008px}
+@media(max-width:720px){
+#app:not(:empty){display:block}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px}
+nav h4{display:none}
+nav button{width:auto;white-space:nowrap;background:#fff;border:1px solid #ddd7c2}
+}
+</style>
+<script>
+let tab = 'beranda';
+const WEB = {
+  beranda: ['Beranda', 'Judul di bagian paling atas website',
+    [['title1','Judul baris 1'],['title2','Judul baris 2'],['subtitle','Subjudul']]],
+  tentang: ['Tentang', 'Cerita singkat organisasi',
+    [['aboutTitle','Judul'],['about','Isi',1]]],
+  ajakan: ['Ajakan gabung', 'Kalimat untuk mengajak mahasiswa bergabung',
+    [['ctaTitle','Judul'],['ctaText','Teks',1]]],
+  kontak: ['Kontak', 'Nomor WhatsApp diawali 62',
+    [['whatsapp','WhatsApp'],['instagram','Instagram'],['email','Email']]]
+};
+const card = (title, hint, ...kids) => el('div', {className:'card'},
+  el('h2', {textContent:title}), el('p', {textContent:hint}), ...kids);
+
+function render() {
+  const link = (id, text, count) => {
+    const b = btn(text, () => { tab = id; render(); scrollTo(0, 0); }, tab === id ? 'on' : '');
+    if (count !== undefined) b.append(el('small', {textContent:count}));
+    return b;
+  };
+  const nav = el('nav', {},
+    el('h4', {textContent:'Website'}),
+    ...Object.entries(WEB).map(([id, v]) => link(id, v[0])),
+    el('h4', {textContent:'Kegiatan'}),
+    ...data.activities.map(a => link(a.id, a.name, a.photos.length)),
+    el('h4', {textContent:'Foto'}),
+    link('galeri', 'Galeri', data.gallery.length));
+
+  const page = el('div');
+  const a = data.activities.find(x => x.id === tab);
+  if (WEB[tab]) {
+    const [title, hint, fields] = WEB[tab];
+    page.append(card(title, hint, ...fields.map(([k, l, long]) => field(l, data.site, k, long))));
+  } else if (a) {
+    page.append(
+      card(a.name, 'Nama dan deskripsi kegiatan',
+        field('Nama kegiatan', a, 'name'), field('Deskripsi', a, 'intro', 1)),
+      card('Daftar aktivitas', 'Poin yang tampil di halaman kegiatan',
+        ...a.items.map((it, i) => el('section', {},
+          field('Judul', it, 'name'), field('Penjelasan', it, 'desc', 1),
+          btn('Hapus', () => { if (confirm('Hapus aktivitas ini?')) { a.items.splice(i, 1); render(); } }))),
+        btn('+ Tambah aktivitas', () => { a.items.push({name:'', desc:''}); render(); })),
+      card('Foto', 'Bisa pilih banyak foto sekaligus', photos(a.photos, a)));
+  } else {
+    page.append(card('Galeri', 'Bisa pilih banyak foto sekaligus', photos(data.gallery)));
+  }
+  $('app').replaceChildren(nav, page,
+    el('div', {className:'bar'}, btn('Simpan perubahan', save, 'main')));
+}
+</script>
 <body>
 <header><div><img src="/assets/img/logo.webp" alt="">Admin Mapala Widya Bhuana</div></header>
 <main>
