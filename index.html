@@ -32,7 +32,7 @@ main{min-height:70vh}
 .hero .wrap{position:relative;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px;padding-block:56px}
 .teks{text-shadow:0 0 16px #1c2b16}
 .teks p{margin:18px 0 26px;max-width:380px;color:#d7d8c6}
-.logo{width:min(320px,70vw);aspect-ratio:1;object-fit:contain;border-radius:50%;border:8px solid #4c6b2c;background:#2b4022;padding:24px;margin-right:4%}
+.logo{width:min(320px,70vw);aspect-ratio:1;object-fit:contain;border-radius:50%;margin-right:4%}
 .judul .wrap{position:relative;padding-block:64px;text-shadow:0 0 16px #1c2b16}
 .btn{display:inline-block;margin:0 8px 8px 0;padding:12px 22px;border-radius:9px;border:1px solid #f4f0e255;background:#1c2b16;color:#f4f0e2;font-weight:700;font-size:15px;text-shadow:none;transition:transform .3s}
 .btn:hover{transform:translateY(-2px)}
@@ -67,7 +67,7 @@ details p{color:#5d6152;padding-bottom:16px}
 .galeri .foto{aspect-ratio:1}
 .gabung{border-radius:14px;padding:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
 .gabung p{margin:8px 0 20px;color:#d7d8c6}
-.gabung svg{width:min(280px,100%);margin-left:auto}
+.gabung svg{width:min(360px,100%);height:auto;margin-left:auto}
 footer{border-top:1px solid #d9d3c1;padding:28px 0;font-size:14px;color:#5d6152;margin-top:48px}
 dialog{margin:auto;border:0;background:none;text-align:center;color:#fff}
 dialog::backdrop{background:#0e1609f2}
@@ -78,8 +78,8 @@ dialog img{display:block;max-width:90vw;max-height:76vh;border-radius:8px;margin
 @media(max-width:600px){.kartu{grid-template-columns:1fr}.galeri{grid-template-columns:repeat(2,1fr)}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Logo lebih besar dan bervolume */
-.logo{width:min(400px,80vw);padding:16px;margin-right:2%;box-shadow:0 28px 55px #0009,0 8px 18px #0007,inset 0 6px 16px #0008;transition:transform .4s,box-shadow .4s}
-.logo:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 38px 65px #000a,0 10px 22px #0007,inset 0 6px 16px #0008}
+.logo{width:min(400px,80vw);margin-right:2%;box-shadow:0 28px 55px #0009,0 8px 18px #0007;transition:transform .4s,box-shadow .4s}
+.logo:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 38px 65px #000a,0 10px 22px #0007}
 
 /* Teks dan tombol hero */
 .hero h1{text-shadow:0 4px 0 #0006,0 12px 24px #0008}
@@ -205,7 +205,8 @@ function gabung(s) {
     ? el('a', { class: 'btn utama', href: 'https://wa.me/' + nomor, target: '_blank', rel: 'noopener' }, 'Hubungi Humas')
     : el('span', { class: 'btn' }, 'Nomor Humas segera tersedia');
   const box = el('div', { class: 'gelap gabung muncul' }, el('div', {}, el('h2', {}, s.ctaTitle), el('p', {}, s.ctaText), tombol));
-  box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 300 150" aria-hidden="true"><circle cx="222" cy="38" r="17" fill="#e9e4cf"/><path d="M60 140L150 62L175 82L205 58L300 140Z" fill="#3c4d31"/><path d="M0 140L95 45L107 53L119 44L215 140Z" fill="#7d8a6a"/><path d="M95 45L107 53L119 44L139 64L124 60L112 71L101 59L77 63Z" fill="#e9e4cf"/><path d="M0 140H300" stroke="#c9d3b0" stroke-opacity=".45"/></svg>');  return el('section', { class: 'wrap sec' }, box);
+  box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 320 220" aria-hidden="true"><defs><clipPath id="bulat"><rect width="320" height="220" rx="14"/></clipPath></defs><g clip-path="url(#bulat)"><rect width="320" height="220" fill="#659aff"/><path d="M0 135L45 82L65 98L115 62L132 76L170 20L186 45L198 43L240 100L272 65L292 76L320 112V220H0Z" fill="#ff9311" stroke="#3b5006" stroke-width="5" stroke-linejoin="round"/><path d="M170 40Q160 62 188 76T222 118M160 62Q136 82 132 104T102 134M115 76Q92 100 62 112M272 80Q270 100 292 108T312 130" fill="none" stroke="#3b5006" stroke-width="5" stroke-linecap="round"/><path d="M38 110L51 139L45 139L56 166L49 166L61 200L15 200L27 166L20 166L31 139L25 139Z" fill="#739f10"/><path d="M98 82L115 120L108 120L122 155L113 155L129 200L67 200L83 155L74 155L88 120L81 120Z" fill="#739f10"/><path d="M222 82L239 120L232 120L246 155L237 155L253 200L191 200L207 155L198 155L212 120L205 120Z" fill="#739f10"/><path d="M282 110L295 139L289 139L300 166L293 166L305 200L259 200L271 166L264 166L275 139L269 139Z" fill="#739f10"/><path d="M10 127L24 157L18 157L29 186L22 186L35 222L-15 222L-2 186L-9 186L2 157L-4 157Z" fill="#3b5006"/><path d="M68 140L80 166L75 166L85 191L78 191L89 222L47 222L58 191L51 191L61 166L56 166Z" fill="#3b5006"/><path d="M160 94L179 135L171 135L186 173L176 173L193 222L127 222L144 173L134 173L149 135L141 135Z" fill="#3b5006"/><path d="M252 140L264 166L259 166L269 191L262 191L273 222L231 222L242 191L235 191L245 166L240 166Z" fill="#3b5006"/><path d="M310 127L324 157L318 157L329 186L322 186L335 222L285 222L298 186L291 186L302 157L296 157Z" fill="#3b5006"/><rect y="200" width="320" height="20" fill="#3b5006"/></g></svg>');
+  return el('section', { class: 'wrap sec' }, box);
 }
 
 fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
