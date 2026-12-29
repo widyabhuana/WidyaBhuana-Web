@@ -97,12 +97,13 @@ header{box-shadow:0 4px 16px #1a201418}
 
 /* Cahaya hover lebih lebar dengan tepi lembut */
 .topo.nyala{stroke:#eda23f;stroke-opacity:1;stroke-width:1.4;-webkit-mask-image:radial-gradient(circle 360px at var(--x,-999px) var(--y,-999px),#000 0,#000b 25%,#0006 55%,#0002 80%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--x,-999px) var(--y,-999px),#000 0,#000b 25%,#0006 55%,#0002 80%,transparent 100%)}
+#gabung{scroll-margin-top:68px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="/" aria-label="Widya Bhuana"><img alt=""><span>Widya Bhuana</span></a>
-  <nav><a href="/?p=kegiatan">Kegiatan</a><a href="/?p=galeri">Galeri</a><a href="/?p=gabung">Gabung</a></nav>
+  <a href="#gabung">Gabung</a>
 </div></header>
 <main id="app"></main>
 <footer><div class="wrap">Salam Lestari. Mapala Widya Bhuana, IDB Bali</div></footer>
@@ -206,11 +207,11 @@ function hero(s) {
 function gabung(s) {
   const nomor = (s.whatsapp || '').replace(/\D/g, '');
   const tombol = nomor
-    ? el('a', { class: 'btn utama', href: 'https://wa.me/' + nomor, target: '_blank', rel: 'noopener' }, 'Join Mapala')
-    : el('span', { class: 'btn utama' }, 'Join Mapala');
+    ? el('a', { class: 'btn utama', href: 'https://wa.me/' + nomor, target: '_blank', rel: 'noopener' }, 'Hubungi Kami')
+    : el('span', { class: 'btn utama' }, 'Hubungi Kami');
   const box = el('div', { class: 'gelap gabung muncul' }, el('div', {}, el('h2', {}, s.ctaTitle), el('p', {}, s.ctaText), tombol));
   box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 300 150" aria-hidden="true"><circle cx="205" cy="45" r="22" fill="#ff9311"/><path d="M10 132L105 40L150 84L185 58L290 132" fill="none" stroke="#f4f0e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-  return el('section', { class: 'wrap sec' }, box);
+  return el('section', { class: 'wrap sec', id: 'gabung' }, box);
 }
 
 fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
@@ -252,6 +253,7 @@ fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data
       gabung(s)];
   }
   app.append(...isi);
+  if (location.hash === '#gabung') document.getElementById('gabung')?.scrollIntoView();
   const menu = p || (a ? 'kegiatan' : '');
   if (menu) document.querySelector('nav a[href="/?p=' + menu + '"]')?.setAttribute('aria-current', 'page');
   amati();
