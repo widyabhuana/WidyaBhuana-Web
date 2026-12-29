@@ -362,11 +362,15 @@
     will-change: transform;
   }
 
-  /* Zoom foto saat kartu atau album di-hover */
-  .kartu a:hover .foto img,
-  .galeri .foto:hover img,
-  button.foto:hover img {
-    transform: scale(1.08);
+  /* Zoom foto saat pointer berada di atas kartu atau foto galeri */
+  @media (hover: hover) and (pointer: fine) {
+    .kartu a:hover .foto img,
+    .kartu a:focus-visible .foto img,
+    .galeri .foto:hover img,
+    .galeri .foto:focus-visible img,
+    .foto:hover img {
+      transform: scale(1.09) !important;
+    }
   }
 
   @media (hover: none) {
@@ -738,7 +742,23 @@ fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data
       gabung(s)];
   }
   app.append(...isi);
-  if (location.hash === '#gabung') document.getElementById('gabung')?.scrollIntoView();
+
+  // Pastikan area bergabung tersedia di semua halaman agar tombol Daftar
+  // selalu menggulir halaman saat ini, bukan berpindah route.
+  if (!document.getElementById('gabung')) app.append(gabung(s));
+
+  const tombolDaftar = document.querySelector('.nav-daftar');
+  tombolDaftar?.addEventListener('click', event => {
+    event.preventDefault();
+    document.getElementById('gabung')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+
+  if (location.hash === '#gabung') {
+    requestAnimationFrame(() => document.getElementById('gabung')?.scrollIntoView({ behavior: 'smooth' }));
+  }
   const menu = p || (a ? 'kegiatan' : '');
   if (menu) document.querySelector('nav a[href="/?p=' + menu + '"]')?.setAttribute('aria-current', 'page');
   amati();
