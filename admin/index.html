@@ -5,25 +5,49 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Admin Mapala</title>
+<link rel="icon" href="/assets/img/logo.webp">
 <style>
-body{font-family:system-ui,sans-serif;background:#f5f3ea;color:#1b2a14;max-width:720px;margin:auto;padding:16px}
-input,textarea{width:100%;box-sizing:border-box;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:6px;font:inherit}
-button{padding:9px 14px;border:0;border-radius:6px;background:#d9691e;color:#fff;cursor:pointer;margin:2px}
-section,details{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;margin:10px 0}
-summary{cursor:pointer;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
-.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
-.bar{position:sticky;bottom:0;background:#f5f3ea;padding:10px 0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f5f3ea;color:#1b2a14;line-height:1.5}
+header{background:#1b2a14;color:#f5f0e0;padding:14px 16px}
+header div{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;font-weight:700}
+header img{width:36px;height:36px;border-radius:50%}
+main{max-width:760px;margin:auto;padding:20px 16px 100px}
+#login{max-width:360px;margin:40px auto;background:#fff;padding:24px;border-radius:14px;border:1px solid #e2ddcb}
+#login h1{margin:0 0 16px;font-size:24px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #d6d0bb;border-radius:8px;font:inherit;font-weight:400;background:#fffdf8}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #d9691e;border-color:transparent}
+button{padding:9px 14px;border:1px solid #cfc8b0;border-radius:8px;background:#fff;color:#1b2a14;font:inherit;font-size:14px;cursor:pointer}
+button.main{background:#d9691e;border-color:#d9691e;color:#fff;font-weight:600}
+details{background:#fff;border:1px solid #e2ddcb;border-radius:12px;padding:16px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details[open] summary{margin-bottom:16px}
+section{border-left:3px solid #6b8a3a;padding:2px 0 8px 12px;margin-bottom:16px}
+h3{margin:22px 0 8px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.grid div{display:flex;flex-wrap:wrap;gap:4px;align-content:start}
+.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.grid button{padding:4px 8px;font-size:12px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fffdf8;border-top:1px solid #e2ddcb;padding:12px 16px;text-align:center}
+.bar button{width:100%;max-width:728px}
+#msg{position:fixed;left:16px;right:16px;bottom:76px;max-width:728px;margin:auto;background:#1b2a14;color:#fff;padding:10px 14px;border-radius:8px;text-align:center}
+#msg:empty{display:none}
+[hidden]{display:none}
 </style>
 </head>
 <body>
-<h1>Admin</h1>
+<header><div><img src="/assets/img/logo.webp" alt="">Admin Mapala Widya Bhuana</div></header>
+<main>
 <form id="login">
-  <input id="u" placeholder="Username" autocomplete="username" required>
-  <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
-  <button>Masuk</button>
+  <h1>Masuk</h1>
+  <label>Username<input id="u" autocomplete="username" required></label>
+  <label>Password<input id="p" type="password" autocomplete="current-password" required></label>
+  <button class="main">Masuk</button>
 </form>
 <div id="app"></div>
+</main>
 <p id="msg" aria-live="polite"></p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -36,12 +60,51 @@ const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
 let data;
 
+const act = (id, name, intro, items) => ({id, name, intro, cover:'', photos:[],
+  items: items.map(([n, d]) => ({name:n, desc:d}))});
+const AWAL = {
+  site: {
+    title1:'Mapala', title2:'Widya Bhuana',
+    subtitle:'Unit Kegiatan Mahasiswa pecinta alam IDB Bali.', heroImage:'',
+    aboutTitle:'Tentang Kami',
+    about:'Sejak 9 Oktober 2015, menjadi wadah mahasiswa untuk berpetualang, melestarikan alam, dan mengabdi.',
+    ctaTitle:'Bergabung Bersama Kami', ctaText:'Terbuka khusus untuk mahasiswa IDB Bali.',
+    whatsapp:'6285883517384', instagram:'https://www.instagram.com/widya_bhuana/',
+    email:'widyabhuanaidb@gmail.com', campus:'https://www.idbbali.ac.id/'
+  },
+  activities: [
+    act('petualangan','Petualangan','Menjelajah alam terbuka sambil melatih fisik, mental, dan kerja sama tim.',[
+      ['Pendakian','Perjalanan menuju puncak gunung dengan persiapan fisik, perlengkapan, dan manajemen perjalanan.'],
+      ['Berkemah','Bermalam di alam terbuka sambil belajar mendirikan tenda, memasak, dan mengelola perkemahan.'],
+      ['Travelling','Perjalanan untuk mengenal tempat, alam, dan budaya setempat.']]),
+    act('olahraga-alam','Olahraga Alam','Aktivitas yang menuntut teknik, ketahanan, dan disiplin keselamatan.',[
+      ['Panjat tebing','Memanjat dinding atau tebing dengan peralatan pengaman.'],
+      ['Rappelling & prusik','Teknik turun dan naik menggunakan tali.'],
+      ['Arus deras','Kegiatan di sungai berarus yang mengandalkan kekompakan tim.']]),
+    act('konservasi','Konservasi','Wujud kepedulian terhadap kelestarian lingkungan.',[
+      ['Tanam mangrove','Penanaman bibit mangrove untuk membantu melindungi kawasan pesisir.'],
+      ['Lomba foto lingkungan','Mengajak peserta menyuarakan isu lingkungan lewat foto.'],
+      ['Penelitian','Pengamatan dan pencatatan kondisi alam.']]),
+    act('sosial','Sosial','Kegiatan yang memberi manfaat langsung bagi masyarakat.',[
+      ['Pengabdian masyarakat','Membantu dan berkegiatan bersama warga.'],
+      ['Search and Rescue','Keterampilan pencarian dan pertolongan.']]),
+    act('pendidikan','Pendidikan','Pembekalan dasar bagi anggota baru.',[
+      ['BEOC (Diklatsar)','Pendidikan dan latihan dasar sebagai bekal sebelum berkegiatan di alam.']]),
+    act('organisasi','Organisasi','Kegiatan yang menjaga roda organisasi tetap berjalan.',[
+      ['Publikasi & dokumentasi','Mengabadikan dan membagikan cerita kegiatan.'],
+      ['Dana usaha','Usaha mandiri untuk mendukung pendanaan kegiatan.'],
+      ['Ormawa Expo','Memperkenalkan organisasi kepada mahasiswa.'],
+      ['Musyawarah & rapat','Forum untuk merencanakan, mengevaluasi, dan mengambil keputusan.']])
+  ],
+  gallery: []
+};
+
 const el = (tag, props = {}, ...kids) => {
   const e = Object.assign(document.createElement(tag), props);
   e.append(...kids);
   return e;
 };
-const btn = (text, fn) => el('button', {type:'button', textContent:text, onclick:fn});
+const btn = (text, fn, cls = '') => el('button', {type:'button', textContent:text, onclick:fn, className:cls});
 const field = (label, obj, key, long) => el('label', {}, label,
   el(long ? 'textarea' : 'input', {value: obj[key] || '', oninput: e => obj[key] = e.target.value}));
 const show = p => p.startsWith('/media/') ? PUB + p.slice(7) : (p.startsWith('http') || p.startsWith('/') ? p : '/' + p);
@@ -59,8 +122,8 @@ $('login').onsubmit = async e => {
 };
 
 async function load() {
-  let r = await fetch(PUB + 'content.json?t=' + Date.now());
-  if (r.status === 400 || r.status === 404) r = await fetch('/data/content.json?t=' + Date.now());
+  const r = await fetch(PUB + 'content.json?t=' + Date.now());
+  if (r.status === 400 || r.status === 404) { data = structuredClone(AWAL); return; }
   if (!r.ok) throw new Error('kode ' + r.status);
   data = await r.json();
 }
@@ -121,7 +184,7 @@ function render() {
   });
 
   const gallery = el('details', {}, el('summary', {textContent:'Galeri'}), photos(data.gallery));
-  $('app').replaceChildren(site, ...acts, gallery, el('div', {className:'bar'}, btn('Simpan', save)));
+  $('app').replaceChildren(site, ...acts, gallery, el('div', {className:'bar'}, btn('Simpan', save, 'main')));
   document.querySelectorAll('#app details').forEach((d, i) => d.open = !!open[i]);
 }
 
