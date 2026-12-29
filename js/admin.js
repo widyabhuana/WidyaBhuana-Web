@@ -1,14 +1,28 @@
 const sb=supabase.createClient(URL_SB,'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
 const $=id=>document.getElementById(id);
-let data,tab='Kegiatan',open=null,filter='',cari='',busy=false,version=0,saved=0,timer;
+let data,tab='Kegiatan',open=null,filter='',cari='',busy=false,version=0,saved=0,timer,jeda,menyimpan=false;
+$('save').hidden=true;
 
 const say=(t,hilang)=>{clearTimeout(timer);$('msg').textContent=t;if(hilang)timer=setTimeout(()=>say(''),4000)};
-const status=()=>{
-  $('state').textContent=version!==saved?'● Belum disimpan':'Tidak ada perubahan';
-  $('save').disabled=busy||version===saved;
-};
-const touch=()=>{version++;status()};
+const info=t=>$('state').textContent=t;
+const jadwal=()=>{clearTimeout(jeda);info('Menyimpan...');jeda=setTimeout(simpan,1500)};
+const touch=()=>{version++;jadwal()};
 const change=()=>{touch();render()};
+
+async function simpan(){
+  if(menyimpan||busy)return jadwal();
+  if(version===saved)return info('Tersimpan ✓');
+  menyimpan=true;
+  const v=version;
+  const{error}=await sb.storage.from('foto').upload('content.json',
+    new Blob([JSON.stringify(data)],{type:'application/json'}),
+    {upsert:true,cacheControl:'0',contentType:'application/json'});
+  menyimpan=false;
+  if(error){info('● Gagal menyimpan');return say('Gagal menyimpan: '+error.message)}
+  saved=v;
+  if(version===saved)info('Tersimpan ✓');else jadwal();
+}
+
 const btn=(t,fn,className='')=>el('button',{type:'button',textContent:t,onclick:fn,className});
 const field=(label,o,k,long)=>el('label',{},label,
   el(long?'textarea':'input',{value:o[k]||'',oninput:e=>{o[k]=e.target.value;touch()}}));
@@ -20,7 +34,6 @@ addEventListener('click',()=>{
   history.replaceState({dasar:true},'');
   history.pushState({tab:'Kegiatan'},'');
 },true);
-
 onpopstate=e=>{
   if(!data)return;
   let s=e.state||{};
@@ -33,7 +46,7 @@ onpopstate=e=>{
 async function enter(){
   say('Memuat data...');
   try{data=await muat()}catch(e){return say('Data gagal dimuat: '+e.message)}
-  $('login').hidden=true;$('panel').hidden=false;say('');render();status();
+  $('login').hidden=true;$('panel').hidden=false;say('');render();
 }
 $('login').onsubmit=async e=>{
   e.preventDefault();say('Memeriksa...');
@@ -48,7 +61,7 @@ onbeforeunload=e=>{if(version!==saved||busy)e.preventDefault()};
 
 async function upload(files,list){
   if(busy)return say('Tunggu unggahan sebelumnya selesai.',true);
-  busy=true;status();
+  busy=true;
   let n=0,fail=0;
   for(const f of files){
     say('Mengunggah '+(++n)+' dari '+files.length+'...');
@@ -65,8 +78,8 @@ async function upload(files,list){
       list.push('/media/'+name);version++;
     }catch(e){fail++}
   }
-  busy=false;render();status();
-  say((n-fail)+' foto terunggah'+(fail?', '+fail+' gagal':'')+'. Jangan lupa Simpan.');
+  busy=false;render();jadwal();
+  say((n-fail)+' foto terunggah'+(fail?', '+fail+' gagal':''),true);
 }
 
 function photos(list,a){
@@ -120,8 +133,8 @@ function render(){
   $('nav').replaceChildren(
     ...['Beranda','Kegiatan','Galeri','Kontak'].map(t=>btn(t,()=>go(t),tab===t?'on':'')),
     btn('Keluar',async()=>{
-      if(version!==saved&&!confirm('Perubahan belum disimpan. Tetap keluar?'))return;
-      saved=version;await sb.auth.signOut();location.reload();
+      if(version!==saved&&!confirm('Perubahan belum tersimpan. Tetap keluar?'))return;
+      clearTimeout(jeda);saved=version;await sb.auth.signOut();location.reload();
     }));
   const s=data.site;
   let body;
@@ -134,14 +147,3 @@ function render(){
   else body=[box('Kontak',field('Nomor WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
   $('app').replaceChildren(...body);
 }
-
-$('save').onclick=async()=>{
-  const v=version;
-  $('save').disabled=true;say('Menyimpan...');
-  const{error}=await sb.storage.from('foto').upload('content.json',
-    new Blob([JSON.stringify(data)],{type:'application/json'}),
-    {upsert:true,cacheControl:'0',contentType:'application/json'});
-  if(!error)saved=v;
-  status();
-  say(error?'Gagal menyimpan: '+error.message:'Tersimpan ✓',!error);
-};
