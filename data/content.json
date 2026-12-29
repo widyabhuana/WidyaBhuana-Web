@@ -4,22 +4,30 @@
     "title2": "Widya Bhuana",
     "subtitle": "Unit Kegiatan Mahasiswa pecinta alam IDB Bali.",
     "aboutTitle": "Tentang Kami",
-    "about": "Mapala Widya Bhuana adalah UKM pecinta alam IDB Bali yang berdiri pada 9 Oktober 2015.",
+    "about": "Berdiri di Danau Buyan pada 9 Oktober 2015, Mapala Widya Bhuana adalah wadah mahasiswa IDB Bali untuk mencintai dan menjaga alam, sekaligus membentuk karakter, keberanian, dan tanggung jawab.",
     "ctaTitle": "Bergabung bersama kami",
-    "ctaText": "Hubungi Humas untuk informasi keanggotaan.",
-    "whatsapp": "",
-    "instagram": "",
-    "email": "",
-    "campus": "",
-    "heroImage": ""
+    "ctaText": "Terbuka untuk mahasiswa IDB Bali. Hubungi Humas untuk informasi pendaftaran.",
+    "whatsapp": "", "instagram": "", "email": "", "campus": "", "heroImage": ""
   },
   "activities": [
-    { "id": "petualangan", "name": "Petualangan", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
-    { "id": "olahraga-alam", "name": "Olahraga Alam", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
-    { "id": "konservasi", "name": "Konservasi", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
-    { "id": "sosial", "name": "Sosial", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
-    { "id": "pendidikan", "name": "Pendidikan", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
-    { "id": "organisasi", "name": "Organisasi", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] }
+    { "id": "petualangan", "name": "Petualangan", "intro": "Belajar mengenal alam lewat perjalanan yang terencana dan aman.", "cover": "", "photos": [], "items": [
+      { "name": "Hutan Gunung", "desc": "Pendakian dan penjelajahan hutan." },
+      { "name": "Travelling", "desc": "Perjalanan untuk mengenal daerah dan masyarakatnya." } ] },
+    { "id": "olahraga-alam", "name": "Olahraga Alam", "intro": "Melatih fisik, mental, dan kerja sama di alam bebas.", "cover": "", "photos": [], "items": [
+      { "name": "Sport Climbing", "desc": "Latihan panjat tebing." },
+      { "name": "Arus Deras", "desc": "Olahraga di sungai berarus." } ] },
+    { "id": "konservasi", "name": "Konservasi", "intro": "Ikut menjaga dan melestarikan lingkungan.", "cover": "", "photos": [], "items": [
+      { "name": "Lingkungan Hidup", "desc": "Kegiatan pelestarian dan kepedulian lingkungan." } ] },
+    { "id": "sosial", "name": "Sosial", "intro": "Hadir dan bermanfaat bagi masyarakat.", "cover": "", "photos": [], "items": [
+      { "name": "Pengabdian Masyarakat", "desc": "Kegiatan bersama dan untuk masyarakat." },
+      { "name": "SAR", "desc": "Pencarian dan pertolongan." } ] },
+    { "id": "pendidikan", "name": "Pendidikan", "intro": "Proses pembinaan dari Calon Anggota hingga Anggota Tetap.", "cover": "", "photos": [], "items": [
+      { "name": "Pendidikan dan Latihan Dasar (BEOC)", "desc": "Syarat untuk menjadi Anggota Tetap." },
+      { "name": "Pelatihan dan Penelitian", "desc": "Mengasah pengetahuan dan keterampilan anggota." } ] },
+    { "id": "organisasi", "name": "Organisasi", "intro": "Menggerakkan roda organisasi.", "cover": "", "photos": [], "items": [
+      { "name": "Humas", "desc": "Hubungan dengan pihak dalam dan luar kampus." },
+      { "name": "Publikasi dan Dokumentasi", "desc": "Mengelola informasi dan dokumentasi kegiatan." },
+      { "name": "Dana Usaha", "desc": "Menggalang dana organisasi." } ] }
   ],
   "gallery": []
 }
