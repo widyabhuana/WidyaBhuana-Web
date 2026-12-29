@@ -2,22 +2,29 @@
 
 ## Struktur
 
-    index.html          beranda
-    galeri.html         galeri foto
-    kegiatan/           6 halaman kegiatan
-    assets/css/         tampilan (style.css)
-    assets/js/          interaksi (main.js)
-    assets/img/         logo dan foto
-    sitemap.xml
-    robots.txt
+    index.html, kegiatan.html, galeri.html   halaman website
+    admin/                                   halaman admin
+    data/content.json                        semua teks dan daftar foto
+    assets/css, assets/js, assets/img        tampilan, skrip, logo
+    assets/uploads/                          foto dari admin
 
-## Deploy (GitHub + Vercel)
+## Pasang
 
-1. Upload semua isi folder ini ke halaman utama repo, termasuk folder `assets` dan `kegiatan`.
-2. Impor repo di Vercel. Root Directory, Build Command, dan Output Directory tidak perlu diisi.
+Upload semua isi folder ini ke halaman utama repo GitHub. Vercel deploy otomatis.
 
-## Ganti foto
+## Membuat token untuk admin (sekali saja)
 
-Timpa file di `assets/img/foto/` dengan nama yang sama (`foto-01.jpg`, dst).
+1. Buka https://github.com/settings/personal-access-tokens/new
+2. Repository access: **Only select repositories**, pilih repo website ini.
+3. Permissions: tambahkan **Contents** dengan akses **Read and write**.
+4. Generate, lalu salin token.
 
-Jika domain berubah, sesuaikan `sitemap.xml` dan `robots.txt`.
+## Memakai admin
+
+Buka `https://DOMAIN/admin/`, isi `username/nama-repo` dan token, ubah isi, lalu **Publikasikan**.
+
+## Penting
+
+- Setelah memakai admin, jangan upload ulang `data/content.json` dan folder `assets/uploads` dari zip lama. Isian Anda akan tertimpa.
+- Token seperti kata sandi. Jangan disimpan di repo atau dibagikan.
+- Membuka file langsung dari komputer (klik dua kali) tidak menampilkan isi. Gunakan lewat Vercel.

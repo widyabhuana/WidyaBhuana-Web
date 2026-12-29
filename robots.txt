@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /admin/
 
 Sitemap: https://widyabhuana-web-eta.vercel.app/sitemap.xml

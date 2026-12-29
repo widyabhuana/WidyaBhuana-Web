@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://widyabhuana-web-eta.vercel.app/</loc></url>
   <url><loc>https://widyabhuana-web-eta.vercel.app/galeri.html</loc></url>
-  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan/petualangan.html</loc></url>
-  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan/olahraga-alam.html</loc></url>
-  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan/konservasi.html</loc></url>
-  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan/sosial.html</loc></url>
-  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan/pendidikan.html</loc></url>
-  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan/organisasi.html</loc></url>
+  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan.html?id=petualangan</loc></url>
+  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan.html?id=olahraga-alam</loc></url>
+  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan.html?id=konservasi</loc></url>
+  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan.html?id=sosial</loc></url>
+  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan.html?id=pendidikan</loc></url>
+  <url><loc>https://widyabhuana-web-eta.vercel.app/kegiatan.html?id=organisasi</loc></url>
 </urlset>

@@ -1,0 +1,137 @@
+{
+  "site": {
+    "title1": "Mapala",
+    "title2": "Widya Bhuana",
+    "subtitle": "Unit Kegiatan Mahasiswa pecinta alam IDB Bali.",
+    "heroImage": "",
+    "aboutTitle": "Tentang Kami",
+    "about": "Sejak 9 Oktober 2015, menjadi wadah mahasiswa untuk berpetualang, melestarikan alam, dan mengabdi.",
+    "ctaTitle": "Bergabung Bersama Kami",
+    "ctaText": "Terbuka khusus untuk mahasiswa IDB Bali.",
+    "whatsapp": "6285883517384",
+    "instagram": "https://www.instagram.com/widya_bhuana/",
+    "email": "widyabhuanaidb@gmail.com",
+    "campus": "https://www.idbbali.ac.id/"
+  },
+  "activities": [
+    {
+      "id": "petualangan",
+      "name": "Petualangan",
+      "intro": "Menjelajah alam terbuka sambil melatih fisik, mental, dan kerja sama tim.",
+      "cover": "",
+      "items": [
+        {
+          "name": "Pendakian",
+          "desc": "Perjalanan menuju puncak gunung dengan persiapan fisik, perlengkapan, dan manajemen perjalanan."
+        },
+        {
+          "name": "Berkemah",
+          "desc": "Bermalam di alam terbuka sambil belajar mendirikan tenda, memasak, dan mengelola perkemahan."
+        },
+        {
+          "name": "Travelling",
+          "desc": "Perjalanan untuk mengenal tempat, alam, dan budaya setempat."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "olahraga-alam",
+      "name": "Olahraga Alam",
+      "intro": "Aktivitas yang menuntut teknik, ketahanan, dan disiplin keselamatan.",
+      "cover": "",
+      "items": [
+        {
+          "name": "Panjat tebing",
+          "desc": "Memanjat dinding atau tebing dengan peralatan pengaman."
+        },
+        {
+          "name": "Rappelling & prusik",
+          "desc": "Teknik turun dan naik menggunakan tali."
+        },
+        {
+          "name": "Arus deras",
+          "desc": "Kegiatan di sungai berarus yang mengandalkan kekompakan tim."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "konservasi",
+      "name": "Konservasi",
+      "intro": "Wujud kepedulian terhadap kelestarian lingkungan.",
+      "cover": "",
+      "items": [
+        {
+          "name": "Tanam mangrove",
+          "desc": "Penanaman bibit mangrove untuk membantu melindungi kawasan pesisir."
+        },
+        {
+          "name": "Lomba foto lingkungan",
+          "desc": "Mengajak peserta menyuarakan isu lingkungan lewat foto."
+        },
+        {
+          "name": "Penelitian",
+          "desc": "Pengamatan dan pencatatan kondisi alam."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "sosial",
+      "name": "Sosial",
+      "intro": "Kegiatan yang memberi manfaat langsung bagi masyarakat.",
+      "cover": "",
+      "items": [
+        {
+          "name": "Pengabdian masyarakat",
+          "desc": "Membantu dan berkegiatan bersama warga."
+        },
+        {
+          "name": "Search and Rescue",
+          "desc": "Keterampilan pencarian dan pertolongan."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "pendidikan",
+      "name": "Pendidikan",
+      "intro": "Pembekalan dasar bagi anggota baru.",
+      "cover": "",
+      "items": [
+        {
+          "name": "BEOC (Diklatsar)",
+          "desc": "Pendidikan dan latihan dasar sebagai bekal sebelum berkegiatan di alam."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "id": "organisasi",
+      "name": "Organisasi",
+      "intro": "Kegiatan yang menjaga roda organisasi tetap berjalan.",
+      "cover": "",
+      "items": [
+        {
+          "name": "Publikasi & dokumentasi",
+          "desc": "Mengabadikan dan membagikan cerita kegiatan."
+        },
+        {
+          "name": "Dana usaha",
+          "desc": "Usaha mandiri untuk mendukung pendanaan kegiatan."
+        },
+        {
+          "name": "Ormawa Expo",
+          "desc": "Memperkenalkan organisasi kepada mahasiswa."
+        },
+        {
+          "name": "Musyawarah & rapat",
+          "desc": "Forum untuk merencanakan, mengevaluasi, dan mengambil keputusan."
+        }
+      ],
+      "photos": []
+    }
+  ],
+  "gallery": []
+}
