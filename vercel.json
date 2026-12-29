@@ -1,13 +1,6 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": ".",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/:id(petualangan|olahraga-alam|konservasi|sosial|pendidikan|organisasi)", "destination": "/kegiatan" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
-    { "source": "/robots.txt", "destination": "/api/sitemap?robots=1" }
+    { "source": "/:page(galeri|petualangan|olahraga-alam|konservasi|sosial|pendidikan|organisasi)", "destination": "/" }
   ]
 }
