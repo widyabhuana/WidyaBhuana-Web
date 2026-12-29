@@ -1,0 +1,25 @@
+{
+  "site": {
+    "title1": "Mapala",
+    "title2": "Widya Bhuana",
+    "subtitle": "Unit Kegiatan Mahasiswa pecinta alam IDB Bali.",
+    "aboutTitle": "Tentang Kami",
+    "about": "Mapala Widya Bhuana adalah UKM pecinta alam IDB Bali yang berdiri pada 9 Oktober 2015.",
+    "ctaTitle": "Bergabung bersama kami",
+    "ctaText": "Hubungi Humas untuk informasi keanggotaan.",
+    "whatsapp": "",
+    "instagram": "",
+    "email": "",
+    "campus": "",
+    "heroImage": ""
+  },
+  "activities": [
+    { "id": "petualangan", "name": "Petualangan", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
+    { "id": "olahraga-alam", "name": "Olahraga Alam", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
+    { "id": "konservasi", "name": "Konservasi", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
+    { "id": "sosial", "name": "Sosial", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
+    { "id": "pendidikan", "name": "Pendidikan", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] },
+    { "id": "organisasi", "name": "Organisasi", "intro": "Deskripsi menyusul.", "cover": "", "photos": [], "items": [] }
+  ],
+  "gallery": []
+}
