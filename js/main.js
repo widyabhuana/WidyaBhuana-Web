@@ -87,4 +87,4 @@ let saved;
 try{saved=JSON.parse(localStorage.getItem('isi'))}catch(e){}
 if(saved)render(saved);
 muat().then(d=>{try{localStorage.setItem('isi',JSON.stringify(d))}catch(e){}render(d)})
-  .catch(()=>{if(!saved)render(AWAL)});
+  .catch(e => app.replaceChildren(el('p', { class: 'wrap page' }, 'Isi halaman gagal dimuat: ' + e.message)));
