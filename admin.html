@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Mapala</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+[hidden]{display:none!important}
+main{max-width:940px;margin:auto;padding:24px 16px 100px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;padding:11px 14px;margin-top:4px;border:1px solid #d9d3be;border-radius:10px;background:#fffdf8;font:inherit}
+button{padding:9px 16px;margin:2px;border:1px solid #cfc8b0;border-radius:99px;background:#fffdf8;color:#1b2a14;font:inherit;cursor:pointer}
+button.main,button.on{background:#d9691e;border-color:#d9691e;color:#fff}
+#login{max-width:380px;margin:60px auto;padding:16px}
+.card{margin-bottom:12px}
+button.card{text-align:left;margin:0;border-radius:14px}
+button.card small{display:block}
+#save{position:fixed;right:20px;bottom:20px}
+#msg{position:fixed;left:16px;bottom:80px;background:#1b2a14;color:#fff;padding:8px 14px;border-radius:10px}
+#msg:empty{display:none}
+</style>
+</head>
+<body>
+<form id="login">
+  <h2>Admin Mapala</h2>
+  <label>Email<input id="u" type="email" required></label>
+  <label>Password<input id="p" type="password" required></label>
+  <button class="main">Masuk</button>
+</form>
+<div id="panel" hidden>
+  <header><b>MAPALA</b><nav id="nav"></nav></header>
+  <main id="app"></main>
+  <button id="save" class="main">Simpan perubahan</button>
+</div>
+<p id="msg" aria-live="polite"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/js/data.js"></script>
+<script>
+const sb=supabase.createClient(URL_SB,'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
+let data,tab='Kegiatan',open=null,dirty=false;
+const btn=(t,fn,className='')=>el('button',{type:'button',textContent:t,onclick:fn,className});
+const field=(label,o,k,long)=>el('label',{},label,el(long?'textarea':'input',{value:o[k]||'',oninput:e=>{o[k]=e.target.value;dirty=true}}));
+const box=(t,...kids)=>el('div',{className:'card'},el('h3',{textContent:t}),...kids);
+const change=()=>{dirty=true;render()};
+const go=(t,a=null)=>{tab=t;open=a;render();scrollTo(0,0)};
+
+async function enter(){
+  try{data=await muat()}catch(e){return say('Data gagal dimuat: '+e.message)}
+  $('login').hidden=true;$('panel').hidden=false;say('');render();
+}
+$('login').onsubmit=async e=>{
+  e.preventDefault();say('Memeriksa...');
+  const{error}=await sb.auth.signInWithPassword({email:$('u').value.trim(),password:$('p').value});
+  if(error)return say('Gagal masuk: '+error.message);
+  enter();
+};
+sb.auth.getSession().then(r=>{if(r.data.session)enter()});
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
+
+async function upload(files,list){
+  let n=0,fail=0;
+  for(const f of files){
+    say('Mengunggah '+(++n)+'/'+files.length);
+    try{
+      const img=await createImageBitmap(f),s=Math.min(1,1600/Math.max(img.width,img.height));
+      const c=el('canvas',{width:img.width*s,height:img.height*s});
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));
+      const name=crypto.randomUUID()+'.jpg';
+      const{error}=await sb.storage.from('foto').upload(name,blob,{contentType:'image/jpeg'});
+      if(error)throw error;
+      list.push('/media/'+name);
+    }catch(e){fail++}
+  }
+  change();say((n-fail)+' terunggah'+(fail?', '+fail+' gagal':'')+'. Klik Simpan.');
+}
+function photos(list,a){
+  return el('div',{},
+    el('input',{type:'file',multiple:true,accept:'image/*',onchange:e=>upload([...e.target.files],list)}),
+    el('div',{className:'photos'},...list.map((p,i)=>el('div',{},el('img',{src:src(p),alt:''}),
+      btn('Hapus',()=>{list.splice(i,1);if(a&&a.cover===p)a.cover='';change()}),
+      ...(a?[btn(a.cover===p?'Utama ✓':'Jadikan utama',()=>{a.cover=p;change()})]:[])))));
+}
+function render(){
+  $('nav').replaceChildren(...['Kegiatan','Galeri','Teks Web','Kontak'].map(t=>btn(t,()=>go(t),tab===t?'on':'')),
+    btn('Keluar',async()=>{if(dirty&&!confirm('Belum disimpan. Keluar?'))return;dirty=false;await sb.auth.signOut();location.reload()}));
+  const s=data.site,app=$('app'),title=el('h1',{textContent:open?open.name:tab});
+  let body;
+  if(open){
+    const a=open;
+    body=[btn('← Kembali',()=>go('Kegiatan')),
+      box('Info',field('Nama',a,'name'),field('Deskripsi',a,'intro',1)),
+      box('Aktivitas',...a.items.map((it,i)=>el('div',{className:'card'},field('Judul',it,'name'),field('Penjelasan',it,'desc',1),
+          btn('Hapus',()=>{if(confirm('Hapus aktivitas ini?')){a.items.splice(i,1);change()}}))),
+        btn('+ Tambah aktivitas',()=>{a.items.push({name:'',desc:''});change()})),
+      box('Foto',photos(a.photos,a))];
+  }else if(tab==='Kegiatan'){
+    body=[el('div',{className:'cards'},...data.activities.map(a=>el('button',{className:'card',onclick:()=>go('Kegiatan',a)},
+      el('b',{textContent:a.name}),el('small',{textContent:a.items.length+' aktivitas · '+a.photos.length+' foto'}))))];
+  }else if(tab==='Galeri'){
+    body=[box('Foto galeri',photos(data.gallery))];
+  }else if(tab==='Teks Web'){
+    body=[box('Beranda',field('Judul 1',s,'title1'),field('Judul 2',s,'title2'),field('Subjudul',s,'subtitle')),
+      box('Tentang',field('Judul',s,'aboutTitle'),field('Isi',s,'about',1)),
+      box('Ajakan gabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',1))];
+  }else{
+    body=[box('Kontak',field('WhatsApp (diawali 62)',s,'whatsapp'),field('Instagram',s,'instagram'),field('Email',s,'email'))];
+  }
+  app.replaceChildren(title,...body);
+}
+$('save').onclick=async()=>{
+  say('Menyimpan...');
+  const{error}=await sb.storage.from('foto').upload('content.json',
+    new Blob([JSON.stringify(data)],{type:'application/json'}),{upsert:true,cacheControl:'0',contentType:'application/json'});
+  if(!error)dirty=false;
+  say(error?'Gagal menyimpan: '+error.message:'Tersimpan.');
+};
+</script>
+</body>
+</html>
