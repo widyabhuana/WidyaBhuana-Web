@@ -4,62 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Admin Mapala</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Source+Sans+3:wght@400;600&display=swap">
+<title>Dashboard Widya Bhuana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:#f6f3ea;color:#1a2014;font:17px/1.55 'Source Sans 3',sans-serif}
-h2,h3,header b,.cards b{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;line-height:1.1}
-h2{font-size:40px;margin:16px 0 24px;padding-bottom:12px;border-bottom:2px solid #1a2014}
-h3{font-size:26px;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid #ddd6c1}
-header{position:sticky;top:0;z-index:2;background:#f6f3ea;border-bottom:1px solid #ddd6c1;padding:10px 16px 0}
-header b{display:flex;align-items:center;gap:8px;font-size:24px}
-header img{height:36px}
-nav{display:flex;gap:20px;overflow-x:auto}
-nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 0;font-weight:600}
-nav button.on{border-bottom-color:#c8622d;color:#c8622d}
-main{max-width:1000px;margin:auto;padding:8px 16px 100px}
-label{display:block;font-size:15px;font-weight:600;margin-bottom:14px}
-input,textarea{display:block;width:100%;padding:11px 12px;margin-top:4px;border:1px solid #d3ccb6;border-radius:3px;background:#fffdf7;color:inherit;font:inherit}
-textarea{min-height:100px;resize:vertical}
-button{min-height:42px;padding:8px 16px;border:1px solid #1a2014;border-radius:3px;background:transparent;color:#1a2014;font:inherit;cursor:pointer;white-space:nowrap}
-button.main,button.on{background:#c8622d;border-color:#c8622d;color:#fff}
-button.danger{color:#a32015;border-color:#d9b3a6}
-#login{max-width:380px;margin:60px auto;padding:16px}
-.box{margin-bottom:40px}
-.item{border-bottom:1px solid #ddd6c1;padding:8px 0 16px;margin-bottom:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0 24px}
-.cards{display:grid;gap:36px 28px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.cards button{border:0;padding:0;text-align:left;white-space:normal}
-.cards b{display:flex;justify-content:space-between;font-size:28px;padding:10px 0 6px;border-bottom:1px solid #ddd6c1}
-.cards b::after{content:'→';color:#c8622d}
-.cards small{display:block;padding-top:8px;font-size:15px;color:#55584b}
-.cover{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
-.photos{display:grid;gap:16px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+body{margin:0;background:#f6f3ea;color:#1a2014;font:16px/1.55 'Source Sans 3',sans-serif}
+h1,h2,h3,.brand{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;line-height:1.1;margin:0}
+button{min-height:40px;padding:8px 16px;border:1px solid #cfc8b2;border-radius:3px;background:transparent;color:inherit;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer}
+.main{background:#d9691e;border-color:#d9691e;color:#fff}
+.danger{color:#a32015}
+label{display:block;font-weight:600;font-size:14px;margin-top:14px}
+input:not([type=file]),textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #d6cfba;border-radius:3px;background:#fff;color:#1a2014;font:400 16px 'Source Sans 3',sans-serif}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:2px solid #d9691e;outline-offset:2px}
+
+#login{min-height:100vh;display:grid;place-content:center;padding:16px;background:#1b2915}
+#login div{width:min(360px,90vw);background:#f6f3ea;border-radius:4px;padding:28px}
+#login img{height:64px;margin-bottom:12px}
+#login h1{font-size:32px}
+#login button{width:100%;margin-top:20px}
+
+header{position:sticky;top:0;z-index:2;background:#1b2915;color:#f3efdf}
+.wrap{max-width:880px;margin:auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;padding-top:12px}
+.top img{height:40px}
+.brand{font-size:22px;flex:1}
+#state{font-size:13px;color:#b9c4a8}
+.top a{color:inherit;font-size:14px}
+nav{display:flex;gap:24px;overflow-x:auto;margin-top:6px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;color:#b9c4a8}
+nav button.on{color:#fff;border-bottom-color:#d9691e}
+
+main{padding-top:28px;padding-bottom:80px}
+h1{font-size:40px}
+.lead{margin:4px 0 24px;color:#5d604f}
+.box{background:#fffdf7;border:1px solid #e3ddca;border-radius:4px;padding:20px;margin-bottom:20px}
+.box h3{font-size:22px}
+.item{margin-top:16px;padding-bottom:16px;border-bottom:1px solid #e3ddca}
+.item button,.box>button{margin-top:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0 20px}
+.chips button{white-space:nowrap}
+.chips .on{background:#1b2915;border-color:#1b2915;color:#fff}
+.list button{display:flex;width:100%;gap:16px;align-items:center;text-align:left;padding:12px;margin-bottom:10px;background:#fffdf7;border-color:#e3ddca}
+.list button:hover{border-color:#d9691e}
+.list img{width:108px;height:81px;object-fit:cover;border-radius:3px;flex:none}
+.list span{flex:1;font-weight:400;color:#5d604f}
+.list b{display:block;font:700 24px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#1a2014}
+.list i{font-style:normal;color:#d9691e;font-size:22px}
+.drop{border:2px dashed #cfc8b2;border-radius:4px;padding:20px;text-align:center;cursor:pointer}
+.drop input{display:block;margin:10px auto 0;max-width:100%}
+.photos{display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .photos div{display:flex;flex-direction:column;gap:6px}
 .photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
-footer{position:fixed;right:16px;bottom:16px;background:#1a2014;color:#fff;padding:8px 14px;border-radius:3px;font-size:14px}
-footer:has(#state:empty){display:none}
-#msg{position:fixed;left:16px;right:16px;bottom:64px;z-index:3;margin:0;background:#1a2014;color:#fff;padding:10px 14px;border-radius:3px}
+#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;margin:0;width:max-content;max-width:92vw;background:#1a2014;color:#fff;padding:10px 16px;border-radius:3px}
 #msg:empty{display:none}
-nav button.on{background:none;color:#c8622d}
-header{padding:10px max(16px,calc((100% - 968px)/2)) 0}
-main h2{margin:8px 0 32px;padding:56px 24px 48px;border:0;border-radius:3px;color:#f3efdf;font-size:56px;
-background:#1b2915 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 200' preserveAspectRatio='none'><path d='M0 150L150 130L300 170L450 130L580 70L610 84L640 65L770 160L900 140V200H0Z' fill='%232b3f22'/></svg>") bottom/100% 70% no-repeat}
 </style>
 </head>
 <body>
 <form id="login">
-  <h2>Admin Mapala</h2>
-  <label>Username<input id="u" type="text" autocomplete="username" autocapitalize="none" required></label>
-  <label>Password<input id="p" type="password" autocomplete="current-password" required></label>
-  <button class="main">Masuk</button>
+  <div>
+    <img src="/assets/img/logo.webp" alt="">
+    <h1>Dashboard</h1>
+    <label>Username<input id="u" type="text" autocomplete="username" autocapitalize="none" required></label>
+    <label>Password<input id="p" type="password" autocomplete="current-password" required></label>
+    <button class="main">Masuk</button>
+  </div>
 </form>
 <div id="panel" hidden>
-  <header><b><img src="/assets/img/logo.webp" alt="">Admin Mapala</b><nav id="nav"></nav></header>
-  <main id="app"></main>
-  <footer><span id="state"></span><button id="save" type="button" hidden>Simpan</button></footer>
+  <header><div class="wrap">
+    <div class="top">
+      <img src="/assets/img/logo.webp" alt="">
+      <span class="brand">Dashboard Widya Bhuana</span>
+      <span id="state"></span>
+      <a href="/" target="_blank">Lihat web</a>
+    </div>
+    <nav id="nav"></nav>
+  </div></header>
+  <main id="app" class="wrap"></main>
 </div>
 <p id="msg" aria-live="polite"></p>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
