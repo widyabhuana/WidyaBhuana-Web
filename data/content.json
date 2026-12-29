@@ -1,137 +1,137 @@
-{
-  "site": {
-    "title1": "Mapala",
-    "title2": "Widya Bhuana",
-    "subtitle": "Unit Kegiatan Mahasiswa pecinta alam IDB Bali.",
-    "heroImage": "",
-    "aboutTitle": "Tentang Kami",
-    "about": "Sejak 9 Oktober 2015, menjadi wadah mahasiswa untuk berpetualang, melestarikan alam, dan mengabdi.",
-    "ctaTitle": "Bergabung Bersama Kami",
-    "ctaText": "Terbuka khusus untuk mahasiswa IDB Bali.",
-    "whatsapp": "6285883517384",
-    "instagram": "https://www.instagram.com/widya_bhuana/",
-    "email": "widyabhuanaidb@gmail.com",
-    "campus": "https://www.idbbali.ac.id/"
-  },
-  "activities": [
-    {
-      "id": "petualangan",
-      "name": "Petualangan",
-      "intro": "Menjelajah alam terbuka sambil melatih fisik, mental, dan kerja sama tim.",
-      "cover": "",
-      "items": [
-        {
-          "name": "Pendakian",
-          "desc": "Perjalanan menuju puncak gunung dengan persiapan fisik, perlengkapan, dan manajemen perjalanan."
-        },
-        {
-          "name": "Berkemah",
-          "desc": "Bermalam di alam terbuka sambil belajar mendirikan tenda, memasak, dan mengelola perkemahan."
-        },
-        {
-          "name": "Travelling",
-          "desc": "Perjalanan untuk mengenal tempat, alam, dan budaya setempat."
-        }
-      ],
-      "photos": []
-    },
-    {
-      "id": "olahraga-alam",
-      "name": "Olahraga Alam",
-      "intro": "Aktivitas yang menuntut teknik, ketahanan, dan disiplin keselamatan.",
-      "cover": "",
-      "items": [
-        {
-          "name": "Panjat tebing",
-          "desc": "Memanjat dinding atau tebing dengan peralatan pengaman."
-        },
-        {
-          "name": "Rappelling & prusik",
-          "desc": "Teknik turun dan naik menggunakan tali."
-        },
-        {
-          "name": "Arus deras",
-          "desc": "Kegiatan di sungai berarus yang mengandalkan kekompakan tim."
-        }
-      ],
-      "photos": []
-    },
-    {
-      "id": "konservasi",
-      "name": "Konservasi",
-      "intro": "Wujud kepedulian terhadap kelestarian lingkungan.",
-      "cover": "",
-      "items": [
-        {
-          "name": "Tanam mangrove",
-          "desc": "Penanaman bibit mangrove untuk membantu melindungi kawasan pesisir."
-        },
-        {
-          "name": "Lomba foto lingkungan",
-          "desc": "Mengajak peserta menyuarakan isu lingkungan lewat foto."
-        },
-        {
-          "name": "Penelitian",
-          "desc": "Pengamatan dan pencatatan kondisi alam."
-        }
-      ],
-      "photos": []
-    },
-    {
-      "id": "sosial",
-      "name": "Sosial",
-      "intro": "Kegiatan yang memberi manfaat langsung bagi masyarakat.",
-      "cover": "",
-      "items": [
-        {
-          "name": "Pengabdian masyarakat",
-          "desc": "Membantu dan berkegiatan bersama warga."
-        },
-        {
-          "name": "Search and Rescue",
-          "desc": "Keterampilan pencarian dan pertolongan."
-        }
-      ],
-      "photos": []
-    },
-    {
-      "id": "pendidikan",
-      "name": "Pendidikan",
-      "intro": "Pembekalan dasar bagi anggota baru.",
-      "cover": "",
-      "items": [
-        {
-          "name": "BEOC (Diklatsar)",
-          "desc": "Pendidikan dan latihan dasar sebagai bekal sebelum berkegiatan di alam."
-        }
-      ],
-      "photos": []
-    },
-    {
-      "id": "organisasi",
-      "name": "Organisasi",
-      "intro": "Kegiatan yang menjaga roda organisasi tetap berjalan.",
-      "cover": "",
-      "items": [
-        {
-          "name": "Publikasi & dokumentasi",
-          "desc": "Mengabadikan dan membagikan cerita kegiatan."
-        },
-        {
-          "name": "Dana usaha",
-          "desc": "Usaha mandiri untuk mendukung pendanaan kegiatan."
-        },
-        {
-          "name": "Ormawa Expo",
-          "desc": "Memperkenalkan organisasi kepada mahasiswa."
-        },
-        {
-          "name": "Musyawarah & rapat",
-          "desc": "Forum untuk merencanakan, mengevaluasi, dan mengambil keputusan."
-        }
-      ],
-      "photos": []
-    }
-  ],
-  "gallery": []
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin Mapala</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f5f3ea;color:#1b2a14;max-width:720px;margin:auto;padding:16px}
+input,textarea{width:100%;box-sizing:border-box;padding:10px;margin:4px 0 10px;border:1px solid #ccc;border-radius:6px;font:inherit}
+button{padding:9px 14px;border:0;border-radius:6px;background:#d9691e;color:#fff;cursor:pointer;margin:2px}
+section,details{background:#fff;border:1px solid #ddd;border-radius:8px;padding:14px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.bar{position:sticky;bottom:0;background:#f5f3ea;padding:10px 0}
+</style>
+</head>
+<body>
+<h1>Admin</h1>
+<form id="login">
+  <input id="u" placeholder="Username" autocomplete="username" required>
+  <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button>Masuk</button>
+</form>
+<div id="app"></div>
+<p id="msg" aria-live="polite"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL_SB = 'GANTI_PROJECT_URL';
+const KEY_SB = 'GANTI_PUBLISHABLE_KEY';
+const sb = supabase.createClient(URL_SB, KEY_SB);
+const PUB = URL_SB + '/storage/v1/object/public/foto/';
+const $ = id => document.getElementById(id);
+const say = t => $('msg').textContent = t;
+let data;
+
+const el = (tag, props = {}, ...kids) => {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...kids);
+  return e;
+};
+const btn = (text, fn) => el('button', {type:'button', textContent:text, onclick:fn});
+const field = (label, obj, key, long) => el('label', {}, label,
+  el(long ? 'textarea' : 'input', {value: obj[key] || '', oninput: e => obj[key] = e.target.value}));
+const show = p => p.startsWith('/media/') ? PUB + p.slice(7) : (p.startsWith('http') || p.startsWith('/') ? p : '/' + p);
+
+$('login').onsubmit = async e => {
+  e.preventDefault();
+  say('Memeriksa...');
+  const email = $('u').value.trim().toLowerCase() + '@admin.local';
+  const {error} = await sb.auth.signInWithPassword({email, password: $('p').value});
+  if (error) return say('Gagal masuk: ' + error.message);
+  try { await load(); } catch (err) { return say('Data gagal dimuat: ' + err.message); }
+  $('login').hidden = true;
+  say('');
+  render();
+};
+
+async function load() {
+  let r = await fetch(PUB + 'content.json?t=' + Date.now());
+  if (r.status === 400 || r.status === 404) r = await fetch('/data/content.json?t=' + Date.now());
+  if (!r.ok) throw new Error('kode ' + r.status);
+  data = await r.json();
 }
+
+async function shrink(file) {
+  const img = await createImageBitmap(file);
+  const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = el('canvas', {width: img.width * s, height: img.height * s});
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.82));
+}
+
+async function upload(files, list) {
+  let n = 0, fail = 0;
+  for (const f of files) {
+    say('Mengunggah ' + (++n) + '/' + files.length);
+    try {
+      const name = crypto.randomUUID() + '.jpg';
+      const {error} = await sb.storage.from('foto').upload(name, await shrink(f), {contentType:'image/jpeg'});
+      if (error) throw error;
+      list.push('/media/' + name);
+    } catch (err) { fail++; }
+  }
+  render();
+  say((n - fail) + ' foto terunggah' + (fail ? ', ' + fail + ' gagal' : '') + '. Klik Simpan.');
+}
+
+function photos(list, activity) {
+  const grid = el('div', {className:'grid'});
+  list.forEach((p, i) => {
+    const box = el('div', {}, el('img', {src: show(p), alt:''}),
+      btn('Hapus', () => { list.splice(i, 1); if (activity && activity.cover === p) activity.cover = ''; render(); }));
+    if (i) box.append(btn('Geser', () => { [list[i-1], list[i]] = [list[i], list[i-1]]; render(); }));
+    if (activity) box.append(btn(activity.cover === p ? 'Utama ✓' : 'Jadikan utama', () => { activity.cover = p; render(); }));
+    grid.append(box);
+  });
+  return el('div', {}, el('input', {type:'file', multiple:true, accept:'image/*',
+    onchange: e => upload([...e.target.files], list)}), grid);
+}
+
+function render() {
+  const open = [...document.querySelectorAll('#app details')].map(d => d.open);
+  const s = data.site;
+  const site = el('details', {}, el('summary', {textContent:'Teks website'}));
+  [['title1','Judul baris 1'],['title2','Judul baris 2'],['subtitle','Subjudul'],['aboutTitle','Judul Tentang'],
+   ['about','Isi Tentang',1],['ctaTitle','Judul ajakan'],['ctaText','Teks ajakan',1],['whatsapp','WhatsApp'],
+   ['instagram','Instagram'],['email','Email']].forEach(([k, l, long]) => site.append(field(l, s, k, long)));
+
+  const acts = data.activities.map(a => {
+    const d = el('details', {}, el('summary', {textContent: a.name}),
+      field('Nama kegiatan', a, 'name'), field('Deskripsi', a, 'intro', 1));
+    a.items.forEach((it, i) => d.append(el('section', {},
+      field('Judul', it, 'name'), field('Penjelasan', it, 'desc', 1),
+      btn('Hapus poin', () => { if (confirm('Hapus poin ini?')) { a.items.splice(i, 1); render(); } }))));
+    d.append(btn('+ Tambah poin', () => { a.items.push({name:'', desc:''}); render(); }),
+      el('h3', {textContent:'Foto'}), photos(a.photos, a));
+    return d;
+  });
+
+  const gallery = el('details', {}, el('summary', {textContent:'Galeri'}), photos(data.gallery));
+  $('app').replaceChildren(site, ...acts, gallery, el('div', {className:'bar'}, btn('Simpan', save)));
+  document.querySelectorAll('#app details').forEach((d, i) => d.open = !!open[i]);
+}
+
+async function save() {
+  say('Menyimpan...');
+  const file = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const {error} = await sb.storage.from('foto').upload('content.json', file,
+    {upsert:true, cacheControl:'0', contentType:'application/json'});
+  say(error ? 'Gagal menyimpan: ' + error.message : 'Tersimpan.');
+}
+</script>
+</body>
+</html>
