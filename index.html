@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapala Widya Bhuana</title>
-<link rel="icon" href="/assets/img/logo.webp">
+<link rel="icon" href="/assets/img/LOGO_WB.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=block">
 <style>
 @view-transition{navigation:auto}
@@ -67,6 +67,7 @@ details p{color:#5d6152;padding-bottom:16px}
 .galeri .foto{aspect-ratio:1}
 .gabung{border-radius:14px;padding:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
 .gabung p{margin:8px 0 20px;color:#d7d8c6}
+.gabung>div{flex:1 1 300px}
 .gabung svg{width:min(360px,100%);height:auto;margin-left:auto}
 footer{border-top:1px solid #d9d3c1;padding:28px 0;font-size:14px;color:#5d6152;margin-top:48px}
 dialog{margin:auto;border:0;background:none;text-align:center;color:#fff}
@@ -101,7 +102,7 @@ header{box-shadow:0 4px 16px #1a201418}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="/" aria-label="Widya Bhuana"><img src="/assets/img/logo.webp" alt=""><span>Widya Bhuana</span></a>
+  <a class="brand" href="/" aria-label="Widya Bhuana"><img src="/assets/img/LOGO_WB.png" alt=""><span>Widya Bhuana</span></a>
   <nav><a href="/?p=kegiatan">Kegiatan</a><a href="/?p=galeri">Galeri</a><a href="/?p=gabung">Gabung</a></nav>
 </div></header>
 <main id="app"></main>
@@ -188,7 +189,7 @@ function judul(teks) {
   return j;
 }
 function hero(s) {
-  const logo = el('img', { class: 'logo', src: '/assets/img/logo.webp', alt: 'Logo Mapala Widya Bhuana' });
+  const logo = el('img', { class: 'logo', src: '/assets/img/LOGO_WB.png', alt: 'Logo Mapala Widya Bhuana' });
   const h = el('section', { class: 'gelap hero' }, el('div', { class: 'wrap' }, el('div', { class: 'teks' },
     el('h1', {}, s.title1, el('br', {}), s.title2), el('p', {}, s.subtitle),
     el('a', { class: 'btn utama', href: '/?p=gabung' }, 'Bergabung'),
@@ -205,7 +206,7 @@ function gabung(s) {
     ? el('a', { class: 'btn utama', href: 'https://wa.me/' + nomor, target: '_blank', rel: 'noopener' }, 'Hubungi Humas')
     : el('span', { class: 'btn' }, 'Nomor Humas segera tersedia');
   const box = el('div', { class: 'gelap gabung muncul' }, el('div', {}, el('h2', {}, s.ctaTitle), el('p', {}, s.ctaText), tombol));
-  box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 320 220" aria-hidden="true"><defs><clipPath id="bulat"><rect width="320" height="220" rx="14"/></clipPath></defs><g clip-path="url(#bulat)"><rect width="320" height="220" fill="#659aff"/><path d="M0 135L45 82L65 98L115 62L132 76L170 20L186 45L198 43L240 100L272 65L292 76L320 112V220H0Z" fill="#ff9311" stroke="#3b5006" stroke-width="5" stroke-linejoin="round"/><path d="M170 40Q160 62 188 76T222 118M160 62Q136 82 132 104T102 134M115 76Q92 100 62 112M272 80Q270 100 292 108T312 130" fill="none" stroke="#3b5006" stroke-width="5" stroke-linecap="round"/><path d="M38 110L51 139L45 139L56 166L49 166L61 200L15 200L27 166L20 166L31 139L25 139Z" fill="#739f10"/><path d="M98 82L115 120L108 120L122 155L113 155L129 200L67 200L83 155L74 155L88 120L81 120Z" fill="#739f10"/><path d="M222 82L239 120L232 120L246 155L237 155L253 200L191 200L207 155L198 155L212 120L205 120Z" fill="#739f10"/><path d="M282 110L295 139L289 139L300 166L293 166L305 200L259 200L271 166L264 166L275 139L269 139Z" fill="#739f10"/><path d="M10 127L24 157L18 157L29 186L22 186L35 222L-15 222L-2 186L-9 186L2 157L-4 157Z" fill="#3b5006"/><path d="M68 140L80 166L75 166L85 191L78 191L89 222L47 222L58 191L51 191L61 166L56 166Z" fill="#3b5006"/><path d="M160 94L179 135L171 135L186 173L176 173L193 222L127 222L144 173L134 173L149 135L141 135Z" fill="#3b5006"/><path d="M252 140L264 166L259 166L269 191L262 191L273 222L231 222L242 191L235 191L245 166L240 166Z" fill="#3b5006"/><path d="M310 127L324 157L318 157L329 186L322 186L335 222L285 222L298 186L291 186L302 157L296 157Z" fill="#3b5006"/><rect y="200" width="320" height="20" fill="#3b5006"/></g></svg>');
+  box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 360 230" aria-hidden="true"><circle cx="180" cy="100" r="88" fill="#ff9311"/><path d="M20 200L130 82L158 108L205 52L340 200Z" fill="#3b5006"/><path d="M205 52L228 77L215 74L207 86L196 73L185 76Z" fill="#f4f0e2"/><path d="M205 54V14" stroke="#f4f0e2" stroke-width="3" stroke-linecap="round"/><path d="M207 15Q220 10 230 16T250 17V35Q240 40 230 34T207 34Z" fill="#f4f0e2"/><g transform="translate(129 75)" fill="#f4f0e2" stroke="#f4f0e2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="-36" r="6" stroke="none"/><rect x="-9" y="-31" width="11" height="17" rx="4" stroke="none" transform="rotate(12 -3 -22)"/><path d="M5 -27L1 -14M1 -14L10 -8L11 2M1 -14L-4 -5L-11 8" fill="none" stroke-width="5"/><path d="M5 -24L14 -17M14 -19L20 8" fill="none" stroke-width="2.5"/></g><path d="M10 200H350" stroke="#c9d3b0" stroke-width="3" stroke-linecap="round"/><path d="M62 199L96 154L130 199Z" fill="#f4f0e2"/><path d="M96 170L82 199H110Z" fill="#ff9311"/><g fill="#739f10"><path d="M40 150L54 175H47L59 199H21L33 175H26Z"/><path d="M304 140L320 170H312L326 199H282L296 170H288Z"/><path d="M334 162L344 181H339L348 199H320L329 181H324Z"/></g></svg>');
   return el('section', { class: 'wrap sec' }, box);
 }
 
