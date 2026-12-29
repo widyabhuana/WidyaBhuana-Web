@@ -17,8 +17,7 @@ act('pendidikan','Pendidikan','Pembekalan dasar bagi anggota baru.','BEOC (Dikla
 act('organisasi','Organisasi','Kegiatan yang menjaga roda organisasi tetap berjalan.','Publikasi & dokumentasi|Mengabadikan dan membagikan cerita kegiatan.;Dana usaha|Usaha mandiri untuk pendanaan kegiatan.;Ormawa Expo|Memperkenalkan organisasi kepada mahasiswa.;Musyawarah & rapat|Forum merencanakan, mengevaluasi, dan memutuskan.')],
 gallery:[]};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
-const DUMMY='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#e2dcc6"/><path d="M60 220L160 90l50 65 35-40 95 105z" fill="#a9a68c"/><text x="200" y="260" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#1b2a14">Foto menyusul</text></svg>');
-
+const DUMMY='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#e2dcc6"/><path d="M60 228L160 72l50 75 35-45 95 126z" fill="#a9a68c"/></svg>');
 async function muat(){
   const r=await fetch(PUB+'content.json?t='+Date.now());
   let d;
