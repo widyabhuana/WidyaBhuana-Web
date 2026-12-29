@@ -37,7 +37,9 @@ async function enter(){
 }
 $('login').onsubmit=async e=>{
   e.preventDefault();say('Memeriksa...');
-  const{error}=await sb.auth.signInWithPassword({email:$('u').value.trim(),password:$('p').value});
+  let u=$('u').value.trim().toLowerCase();
+  if(!u.includes('@'))u+='@admin.local';
+  const{error}=await sb.auth.signInWithPassword({email:u,password:$('p').value});
   if(error)return say('Gagal masuk: '+error.message);
   enter();
 };
