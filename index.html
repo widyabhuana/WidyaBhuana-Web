@@ -2,20 +2,166 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mapala Widya Bhuana</title>
-<meta name="description" content="Website Mapala Widya Bhuana IDB Bali: profil, kegiatan, galeri, dan informasi keanggotaan.">
 <link rel="icon" href="/assets/img/logo.webp">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/style.css">
-<link rel="stylesheet" href="/assets/css/hero.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=block">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#f6f3ea;color:#1a2014;line-height:1.6}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.2}
+h1{font-size:clamp(2.5rem,6vw,4.4rem)}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:22px}
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+header{background:#f6f3ea;border-bottom:1px solid #d9d3c1}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700}
+.brand img{width:40px;height:40px}
+nav{display:flex;gap:20px;font-size:15px;font-weight:500}
+main{min-height:70vh;animation:muncul .5s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(10px)}}
+section.isian{padding-top:72px}
+.gelap{background:#1c2b16;color:#f4f0e2}
+.hero{position:relative;overflow:hidden;min-height:540px;display:flex;align-items:center}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#c9d3b0;stroke-opacity:.25;pointer-events:none}
+.hero svg.nyala{stroke:#e8842f;stroke-opacity:.9;-webkit-mask-image:radial-gradient(circle 170px at var(--x,-999px) var(--y,-999px),#000,transparent);mask-image:radial-gradient(circle 170px at var(--x,-999px) var(--y,-999px),#000,transparent)}
+.hero .wrap{position:relative;width:100%;display:flex;justify-content:space-between;align-items:center;gap:32px;padding-block:56px;flex-wrap:wrap}
+.teks{text-shadow:0 0 16px #1c2b16}
+.teks p{margin:18px 0 26px;max-width:380px;color:#d7d8c6}
+.logo{width:min(320px,70vw);aspect-ratio:1;object-fit:contain;border-radius:50%;border:8px solid #4c6b2c;background:#2b4022;padding:24px;margin-right:4%}
+.btn{display:inline-block;margin:0 8px 8px 0;padding:12px 22px;border-radius:9px;border:1px solid #f4f0e255;background:#1c2b16;color:#f4f0e2;font:700 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-shadow:none}
+.btn.utama{background:#d9691c;border-color:#d9691c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.kartu{background:#fffdf7;border:1px solid #d9d3c1;border-radius:12px;padding:20px;transition:transform .3s}
+.kartu:hover{transform:translateY(-4px)}
+.kartu p{font-size:14px;color:#5d6152;margin-top:6px}
+.foto{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;border:0;padding:0;overflow:hidden;background:#e6e1cf;cursor:pointer}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.foto:hover img{transform:scale(1.04)}
+.kosong{display:flex;align-items:center;justify-content:center;font-size:13px;color:#5d6152;cursor:default}
+.gabung{margin-top:72px;border-radius:14px;padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.gabung p{margin:8px 0 18px;color:#d7d8c6}
+.gabung h2{margin:0}
+.gabung svg{width:min(260px,100%);margin-left:auto}
+.judul{position:relative;overflow:hidden}
+.judul svg{position:absolute;inset:0;width:100%;height:100%}
+.judul .wrap{position:relative;padding-block:56px 64px}
+.dua{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.butir{border-top:1px solid #d9d3c1;padding:14px 0}
+footer{margin-top:72px;border-top:1px solid #d9d3c1;padding:24px 0;font-size:14px;color:#5d6152}
+dialog{margin:auto;border:0;background:none;text-align:center}
+dialog::backdrop{background:#0e1609ee}
+dialog img{display:block;max-width:90vw;max-height:80vh;margin-bottom:12px;border-radius:8px}
+@media(max-width:700px){.dua{grid-template-columns:1fr}.logo{width:200px;margin:auto;order:-1}.brand span{display:none}}
+</style>
 </head>
-<body data-page="home">
-<header class="top"><nav class="wrap"><a class="brand" href="/"><img src="/assets/img/logo.webp" alt="Logo Widya Bhuana" width="40" height="40"><span>Widya Bhuana</span></a><div class="links"><a href="/#kegiatan">Kegiatan</a><a href="/galeri">Galeri</a><a href="/#gabung">Gabung</a></div></nav></header>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo.webp" alt=""><span>Widya Bhuana</span></a>
+  <nav><a href="/?p=kegiatan">Kegiatan</a><a href="/?p=galeri">Galeri</a><a href="/?p=gabung">Gabung</a></nav>
+</div></header>
 <main id="app"></main>
-<footer id="foot"></footer>
-<script src="/assets/js/common.js"></script>
-<script src="/assets/js/main.js"></script>
-<script src="/assets/js/hero.js"></script>
+<footer><div class="wrap">Salam Lestari. Mapala Widya Bhuana, IDB Bali</div></footer>
+<script>
+const app = document.getElementById('app');
+const q = new URLSearchParams(location.search);
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  n.append(...kids.flat().filter(Boolean));
+  return n;
+}
+const sumber = p => /^https:/.test(p) ? p : '/' + p.replace(/^\/+/, '');
+
+function buka(path) {
+  const d = el('dialog', {}, el('img', { src: sumber(path), alt: 'Foto' }), el('button', { class: 'btn utama' }, 'Tutup'));
+  d.onclick = e => { if (e.target.tagName !== 'IMG') d.close(); };
+  d.onclose = () => d.remove();
+  document.body.append(d);
+  d.showModal();
+}
+function foto(path) {
+  if (!path) return el('div', { class: 'foto kosong' }, 'Foto menyusul');
+  const b = el('button', { class: 'foto' }, el('img', { src: sumber(path), alt: 'Foto kegiatan', loading: 'lazy' }));
+  b.onclick = () => buka(path);
+  return b;
+}
+const daftarFoto = list => el('div', { class: 'grid' }, list.length ? list.map(foto) : [foto(''), foto(''), foto('')]);
+const kartu = list => el('div', { class: 'grid' }, list.map(a =>
+  el('a', { class: 'kartu', href: '/?k=' + a.id }, el('h3', {}, a.name + ' →'), el('p', {}, a.intro))));
+const bagian = (judul, isi) => el('section', { class: 'wrap isian' }, el('h2', {}, judul), isi);
+
+function gabung(s) {
+  const nomor = (s.whatsapp || '').replace(/\D/g, '');
+  const tombol = nomor
+    ? el('a', { class: 'btn utama', href: 'https://wa.me/' + nomor, target: '_blank', rel: 'noopener' }, 'Hubungi Humas')
+    : el('span', { class: 'btn' }, 'Nomor Humas segera tersedia');
+  const box = el('div', { class: 'gelap gabung' }, el('div', {}, el('h2', {}, s.ctaTitle), el('p', {}, s.ctaText), tombol));
+  box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 170 100" aria-hidden="true"><circle cx="135" cy="20" r="10" fill="#e9dfc0"/><path d="M40 90L85 25L130 90Z" fill="#c9692a"/><path d="M85 25L70 90H100Z" fill="#3a2415"/><path d="M22 89q-6-14 4-22q0 9 6 12q5 6 0 10z" fill="#e8842f"/><path d="M0 90H170" stroke="#c9d3b0" stroke-opacity=".4"/></svg>');
+  return el('section', { class: 'wrap' }, box);
+}
+
+function judul(teks) {
+  const j = el('div', { class: 'gelap judul' });
+  j.innerHTML = '<svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#35502a" d="M0 200L300 170L560 172L820 60L860 52L900 66L935 56L1060 140L1200 165V200Z"/></svg>';
+  j.append(el('div', { class: 'wrap' }, el('h1', {}, teks)));
+  return j;
+}
+
+function hero(s) {
+  const logo = el('img', { class: 'logo', src: '/assets/img/logo.webp', alt: 'Logo Mapala Widya Bhuana' });
+  const h = el('section', { class: 'gelap hero' });
+  h.innerHTML = '<svg aria-hidden="true"><path/></svg><svg class="nyala" aria-hidden="true"><path/></svg>';
+  h.append(el('div', { class: 'wrap' }, el('div', { class: 'teks' },
+    el('h1', {}, s.title1, el('br', {}), s.title2), el('p', {}, s.subtitle),
+    el('a', { class: 'btn utama', href: '/?p=gabung' }, 'Bergabung'),
+    el('a', { class: 'btn', href: '/?p=kegiatan' }, 'Lihat kegiatan')), logo));
+
+  const gambar = () => {
+    const a = h.getBoundingClientRect(), l = logo.getBoundingClientRect();
+    const cx = l.left - a.left + l.width / 2, cy = l.top - a.top + l.height / 2;
+    let d = '';
+    for (let i = 0, R = l.width / 2 + 24; R < a.width * 1.2; i++, R += 28) {
+      for (let k = 0; k <= 120; k++) {
+        const t = k / 120 * Math.PI * 2;
+        const r = R * (1 + .065 * Math.sin(3 * t + i * .18) + .04 * Math.sin(5 * t - i * .12 + 1));
+        d += (k ? 'L' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ' ' + (cy + r * Math.sin(t)).toFixed(1);
+      }
+      d += 'Z';
+    }
+    h.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
+  };
+  new ResizeObserver(gambar).observe(h);
+  logo.onload = gambar;
+  const nyala = h.querySelector('.nyala');
+  h.onpointermove = e => {
+    const b = h.getBoundingClientRect();
+    nyala.style.setProperty('--x', e.clientX - b.left + 'px');
+    nyala.style.setProperty('--y', e.clientY - b.top + 'px');
+  };
+  h.onpointerleave = () => nyala.style.setProperty('--x', '-999px');
+  return h;
+}
+
+fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
+  const s = data.site, act = data.activities;
+  const semua = [...act.flatMap(a => [a.cover, ...a.photos]), ...data.gallery].filter(Boolean);
+  const a = act.find(x => x.id === q.get('k'));
+  const p = q.get('p');
+  let isi;
+  if (a) {
+    isi = [judul(a.name), el('section', { class: 'wrap isian dua' }, foto(a.cover),
+      el('div', {}, el('h2', {}, 'Tentang kegiatan'), el('p', {}, a.intro),
+        a.items.map(i => el('div', { class: 'butir' }, el('h3', {}, i.name), el('p', {}, i.desc))))),
+      bagian('Dokumentasi', daftarFoto(a.photos))];
+  } else if (p === 'kegiatan') isi = [judul('Kegiatan'), bagian('Pilih kegiatan', kartu(act))];
+  else if (p === 'galeri') isi = [judul('Galeri'), bagian('Dokumentasi', daftarFoto(semua))];
+  else if (p === 'gabung') isi = [judul('Gabung'), gabung(s)];
+  else isi = [hero(s), bagian(s.aboutTitle, el('p', {}, s.about)), bagian('Kegiatan', kartu(act)), gabung(s)];
+  app.append(...isi);
+}).catch(() => app.append(el('p', { class: 'wrap isian' }, 'Data gagal dimuat. Periksa data/content.json.')));
+</script>
 </body>
 </html>
