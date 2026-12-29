@@ -1,91 +1,69 @@
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Dashboard Widya Bhuana</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap">
-<style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:#f6f3ea;color:#1a2014;font:16px/1.55 'Source Sans 3',sans-serif}
-h1,h2,h3,.brand{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;line-height:1.1;margin:0}
-button{min-height:40px;padding:8px 16px;border:1px solid #cfc8b2;border-radius:3px;background:transparent;color:inherit;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer}
-.main{background:#d9691e;border-color:#d9691e;color:#fff}
-.danger{color:#a32015}
-label{display:block;font-weight:600;font-size:14px;margin-top:14px}
-input:not([type=file]),textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #d6cfba;border-radius:3px;background:#fff;color:#1a2014;font:400 16px 'Source Sans 3',sans-serif}
-textarea{min-height:110px;resize:vertical}
-:focus-visible{outline:2px solid #d9691e;outline-offset:2px}
+const sb=supabase.createClient(URL_SB,'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
+const $=id=>document.getElementById(id);
+let data,tab='Kegiatan',open=null,filter='',cari='',busy=false,version=0,saved=0,timer,jeda,menyimpan=false;
 
-#login{min-height:100vh;display:grid;place-content:center;padding:16px;background:#1b2915}
-#login div{width:min(360px,90vw);background:#f6f3ea;border-radius:4px;padding:28px}
-#login img{height:64px;margin-bottom:12px}
-#login h1{font-size:32px}
-#login button{width:100%;margin-top:20px}
+const say=(t,hilang)=>{clearTimeout(timer);$('msg').textContent=t;if(hilang)timer=setTimeout(()=>say(''),4000)};
+const info=t=>$('state').textContent=t;
+const jadwal=()=>{clearTimeout(jeda);info('Menyimpan...');jeda=setTimeout(simpan,1500)};
+const touch=()=>{version++;jadwal()};
+const change=()=>{touch();render()};
 
-header{position:sticky;top:0;z-index:2;background:#1b2915;color:#f3efdf}
-.wrap{max-width:880px;margin:auto;padding:0 16px}
-.top{display:flex;align-items:center;gap:12px;padding-top:12px}
-.top img{height:40px}
-.brand{font-size:22px;flex:1}
-#state{font-size:13px;color:#b9c4a8}
-.top a{color:inherit;font-size:14px}
-nav{display:flex;gap:24px;overflow-x:auto;margin-top:6px}
-nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;color:#b9c4a8}
-nav button.on{color:#fff;border-bottom-color:#d9691e}
+async function simpan(){
+  if(menyimpan||busy)return jadwal();
+  if(version===saved)return info('Tersimpan ✓');
+  menyimpan=true;
+  const v=version;
+  const{error}=await sb.storage.from('foto').upload('content.json',
+    new Blob([JSON.stringify(data)],{type:'application/json'}),
+    {upsert:true,cacheControl:'0',contentType:'application/json'});
+  menyimpan=false;
+  if(error){info('Gagal menyimpan');return say('Gagal menyimpan: '+error.message)}
+  saved=v;
+  if(version===saved)info('Tersimpan ✓');else jadwal();
+}
 
-main{padding-top:28px;padding-bottom:80px}
-h1{font-size:40px}
-.lead{margin:4px 0 24px;color:#5d604f}
-.box{background:#fffdf7;border:1px solid #e3ddca;border-radius:4px;padding:20px;margin-bottom:20px}
-.box h3{font-size:22px}
-.item{margin-top:16px;padding-bottom:16px;border-bottom:1px solid #e3ddca}
-.item button,.box>button{margin-top:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0 20px}
-.chips button{white-space:nowrap}
-.chips .on{background:#1b2915;border-color:#1b2915;color:#fff}
-.list button{display:flex;width:100%;gap:16px;align-items:center;text-align:left;padding:12px;margin-bottom:10px;background:#fffdf7;border-color:#e3ddca}
-.list button:hover{border-color:#d9691e}
-.list img{width:108px;height:81px;object-fit:cover;border-radius:3px;flex:none}
-.list span{flex:1;font-weight:400;color:#5d604f}
-.list b{display:block;font:700 24px 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#1a2014}
-.list i{font-style:normal;color:#d9691e;font-size:22px}
-.drop{border:2px dashed #cfc8b2;border-radius:4px;padding:20px;text-align:center;cursor:pointer}
-.drop input{display:block;margin:10px auto 0;max-width:100%}
-.photos{display:grid;gap:12px;margin-top:16px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.photos div{display:flex;flex-direction:column;gap:6px}
-.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
-#msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:3;margin:0;width:max-content;max-width:92vw;background:#1a2014;color:#fff;padding:10px 16px;border-radius:3px}
-#msg:empty{display:none}
-</style>
-</head>
-<body>
-<form id="login">
-  <div>
-    <img src="/assets/img/logo.webp" alt="">
-    <h1>Dashboard</h1>
-    <label>Username<input id="u" type="text" autocomplete="username" autocapitalize="none" required></label>
-    <label>Password<input id="p" type="password" autocomplete="current-password" required></label>
-    <button class="main">Masuk</button>
-  </div>
-</form>
-<div id="panel" hidden>
-  <header><div class="wrap">
-    <div class="top">
-      <img src="/assets/img/logo.webp" alt="">
-      <span class="brand">Dashboard Widya Bhuana</span>
-      <span id="state"></span>
-      <a href="/" target="_blank">Lihat web</a>
-    </div>
-    <nav id="nav"></nav>
-  </div></header>
-  <main id="app" class="wrap"></main>
-</div>
-<p id="msg" aria-live="polite"></p>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/data.js"></script>
-<script src="/js/admin.js"></script>
-</body>
-</html>
+const btn=(t,fn,className='')=>el('button',{type:'button',textContent:t,onclick:fn,className});
+const input=(label,value,oninput,long)=>el('label',{},label,el(long?'textarea':'input',{value,oninput}));
+const field=(label,o,k,long)=>input(label,o[k]||'',e=>{o[k]=e.target.value;touch()},long);
+const box=(t,...kids)=>el('section',{className:'box'},el('h3',{textContent:t}),...kids);
+const go=(t,a=null)=>{tab=t;open=a;history.pushState({tab:t,id:a&&a.id},'');render();scrollTo(0,0)};
+
+addEventListener('click',()=>{
+  if(history.state)return;
+  history.replaceState({dasar:true},'');
+  history.pushState({tab:'Kegiatan'},'');
+},true);
+onpopstate=e=>{
+  if(!data)return;
+  let s=e.state||{};
+  if(s.dasar){s={tab:'Kegiatan'};history.pushState(s,'')}
+  tab=s.tab||'Kegiatan';
+  open=data.activities.find(a=>a.id===s.id)||null;
+  render();scrollTo(0,0);
+};
+
+async function enter(){
+  say('Memuat data...');
+  try{data=await muat()}catch(e){return say('Data gagal dimuat: '+e.message)}
+  $('login').hidden=true;$('panel').hidden=false;say('');render();
+}
+$('login').onsubmit=async e=>{
+  e.preventDefault();say('Memeriksa...');
+  let u=$('u').value.trim().toLowerCase();
+  if(!u.includes('@'))u+='@admin.local';
+  const{error}=await sb.auth.signInWithPassword({email:u,password:$('p').value});
+  if(error)return say('Gagal masuk: '+error.message);
+  enter();
+};
+sb.auth.getSession().then(r=>{if(r.data.session)enter()});
+onbeforeunload=e=>{if(version!==saved||busy)e.preventDefault()};
+
+async function upload(files,list){
+  if(busy)return say('Tunggu unggahan sebelumnya selesai.',true);
+  busy=true;
+  let n=0,fail=0;
+  for(const f of files){
+    say('Mengunggah '+(++n)+' dari '+files.length+'...');
+    try{
+      const img=await createImageBitmap(f),s=Math.min(1,1600/Math.max(img.width,img.height));
+      const c=el('canvas',{width:img.width*s,height:img.height*s
