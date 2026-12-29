@@ -32,7 +32,7 @@ main{min-height:70vh}
 .hero .wrap{position:relative;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px;padding-block:56px}
 .teks{text-shadow:0 0 16px #1c2b16}
 .teks p{margin:18px 0 26px;max-width:380px;color:#d7d8c6}
-.logo{width:min(320px,70vw);aspect-ratio:1;object-fit:contain;border-radius:50%;margin-right:4%}
+.logo{width:min(320px,70vw);aspect-ratio:1;object-fit:contain;border-radius:50%}
 .judul .wrap{position:relative;padding-block:64px;text-shadow:0 0 16px #1c2b16}
 .btn{display:inline-block;margin:0 8px 8px 0;padding:12px 22px;border-radius:9px;border:1px solid #f4f0e255;background:#1c2b16;color:#f4f0e2;font-weight:700;font-size:15px;text-shadow:none;transition:transform .3s}
 .btn:hover{transform:translateY(-2px)}
@@ -79,7 +79,7 @@ dialog img{display:block;max-width:90vw;max-height:76vh;border-radius:8px;margin
 @media(max-width:600px){.kartu{grid-template-columns:1fr}.galeri{grid-template-columns:repeat(2,1fr)}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Logo lebih besar dan bervolume */
-.logo{width:min(400px,80vw);margin-right:2%;box-shadow:0 28px 55px #0009,0 8px 18px #0007;transition:transform .4s,box-shadow .4s}
+.logo{width:min(400px,80vw);box-shadow:0 28px 55px #0009,0 8px 18px #0007;transition:transform .4s,box-shadow .4s}
 .logo:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 38px 65px #000a,0 10px 22px #0007}
 
 /* Teks dan tombol hero */
@@ -98,9 +98,6 @@ header{box-shadow:0 4px 16px #1a201418}
 
 /* Cahaya hover lebih lebar dengan tepi lembut */
 .topo.nyala{stroke:#eda23f;stroke-opacity:1;stroke-width:1.4;-webkit-mask-image:radial-gradient(circle 360px at var(--x,-999px) var(--y,-999px),#000 0,#000b 25%,#0006 55%,#0002 80%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--x,-999px) var(--y,-999px),#000 0,#000b 25%,#0006 55%,#0002 80%,transparent 100%)}
-
-/* Tombol Gabung: garis tepi oranye */
-.btn.kontak{border:2px solid #d9691c}
 </style>
 </head>
 <body>
@@ -210,8 +207,8 @@ function hero(s) {
 function gabung(s) {
   const nomor = (s.whatsapp || '').replace(/\D/g, '');
   const tombol = nomor
-    ? el('a', { class: 'btn kontak', href: 'https://wa.me/' + nomor, target: '_blank', rel: 'noopener' }, 'Gabung & Hubungi Humas')
-    : el('span', { class: 'btn kontak' }, 'Gabung & Hubungi Humas');
+    ? el('a', { class: 'btn utama', href: 'https://wa.me/' + nomor, target: '_blank', rel: 'noopener' }, 'Join Mapala')
+    : el('span', { class: 'btn utama' }, 'Join Mapala');
   const box = el('div', { class: 'gelap gabung muncul' }, el('div', {}, el('h2', {}, s.ctaTitle), el('p', {}, s.ctaText), tombol));
   box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 300 150" aria-hidden="true"><circle cx="205" cy="45" r="22" fill="#ff9311"/><path d="M10 132L105 40L150 84L185 58L290 132" fill="none" stroke="#f4f0e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
   return el('section', { class: 'wrap sec' }, box);
@@ -247,7 +244,7 @@ fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data
     });
     isi = [judul('Galeri'), el('section', { class: 'wrap sec' }, chips, isiFoto)];
   } else if (p === 'gabung') {
-    isi = [judul('Gabung'), el('div', { class: 'tabs' }), gabung(s)];
+    isi = [judul('Gabung'), el('div', { class: 'wrap' }, el('div', { class: 'tabs' })), gabung(s)];
   } else {
     isi = [hero(s),
       el('section', { class: 'wrap tentang muncul' }, el('div', {}, el('h2', {}, s.aboutTitle), el('small', {}, 'IDB Bali · Sejak 2015')), el('p', {}, s.about)),
