@@ -1,50 +1,39 @@
-// Admin: mengubah teks dan foto, lalu menyimpannya sebagai satu commit ke GitHub.
+// Admin: semua penyimpanan lewat /api/admin (server Vercel).
 const root = document.getElementById('admin');
-const FILE = 'data/content.json';
-let cfg, data, loadedSha, oldPhotos, tab = 'umum', dirty = false;
-const pending = new Map(); // path foto baru -> data URL
+let token = sessionStorage.getItem('mapala-sesi'), data, loadedSha, tab = 'umum', dirty = false;
+const pending = new Map();  // path foto baru -> data URL (belum tersimpan)
+const previews = new Map(); // foto yang baru disimpan, sebelum deploy selesai
 
-async function gh(path, method = 'GET', body) {
-  const r = await fetch(`https://api.github.com/repos/${cfg.repo}/${path}`, {
-    method, cache: 'no-store',
-    headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json' },
-    body: body && JSON.stringify(body)
-  });
-  if (!r.ok) {
-    const why = { 401: 'Token salah atau kedaluwarsa.', 403: 'Token tidak punya izin Contents: Read and write.', 404: 'Repo, branch, atau file tidak ditemukan. Cek nama repo dan izin token.', 422: 'Repo berubah saat menyimpan. Coba lagi.' }[r.status];
-    throw new Error(why || 'GitHub menolak permintaan (' + r.status + ').');
-  }
-  return r.json();
+async function api(body) {
+  const r = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token }, body: JSON.stringify(body) });
+  const out = await r.json().catch(() => null);
+  if (!r.ok || !out) throw Object.assign(new Error(out?.error || 'Server admin tidak merespons (' + r.status + ').'), { status: r.status });
+  return out;
 }
-const decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
 const allPhotos = d => [d.site.heroImage, ...d.gallery, ...d.activities.flatMap(a => [a.cover, ...a.photos])].filter(Boolean);
-const change = () => { dirty = true; };
+const change = () => { dirty = true; const s = document.querySelector('[role=status]'); if (s) s.textContent = 'Ada perubahan belum dipublikasikan.'; };
 addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
 
 function login(message) {
-  const saved = JSON.parse(sessionStorage.getItem('mapala') || '{}');
-  const repo = el('input', { required: true, placeholder: 'username/nama-repo', value: saved.repo || localStorage.getItem('mapala-repo') || '' });
-  const branch = el('input', { required: true, value: saved.branch || 'main' });
-  const token = el('input', { required: true, type: 'password', autocomplete: 'off', value: saved.token || '' });
+  const user = el('input', { required: true, autocomplete: 'username' });
+  const pass = el('input', { required: true, type: 'password', autocomplete: 'current-password' });
   const btn = el('button', { class: 'b main' }, 'Masuk');
-  root.replaceChildren(el('h1', {}, 'Admin'), el('form', {
-    class: 'box', onsubmit: async e => {
+  root.replaceChildren(el('form', {
+    class: 'box login', onsubmit: async e => {
       e.preventDefault(); btn.disabled = true;
-      cfg = { repo: repo.value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), branch: branch.value.trim(), token: token.value.trim() };
       try {
-        await load();
-        sessionStorage.setItem('mapala', JSON.stringify(cfg)); localStorage.setItem('mapala-repo', cfg.repo);
-        render();
+        ({ token } = await api({ action: 'login', user: user.value.trim(), pass: pass.value }));
+        sessionStorage.setItem('mapala-sesi', token);
+        await load(); render();
       } catch (err) { login(err.message); }
     }
-  }, el('label', {}, 'Repository GitHub', repo), el('label', {}, 'Branch', branch), el('label', {}, 'Token GitHub', token),
-    el('p', { class: 'note' }, 'Token hanya disimpan sampai tab ditutup. Jangan bagikan ke orang lain.'),
-    el('div', { class: 'row' }, btn), message && el('p', { class: 'err' }, message)));
+  }, el('h1', {}, 'Admin'), el('label', {}, 'Username', user), el('label', {}, 'Password', pass),
+    el('div', { class: 'row' }, btn), message && el('p', { class: 'err', role: 'alert' }, message)));
 }
 
 async function load() {
-  const f = await gh(`contents/${FILE}?ref=${encodeURIComponent(cfg.branch)}`);
-  loadedSha = f.sha; data = JSON.parse(decode(f.content)); oldPhotos = allPhotos(data); pending.clear(); dirty = false;
+  const out = await api({ action: 'load' });
+  loadedSha = out.sha; data = out.content; pending.clear(); dirty = false;
 }
 
 // Perkecil foto di browser supaya website tetap ringan
@@ -59,7 +48,7 @@ async function shrink(file) {
   pending.set(path, url);
   return path;
 }
-const preview = p => pending.get(p) || '../' + p;
+const preview = p => pending.get(p) || previews.get(p) || '/' + p;
 
 function field(obj, key, label, long) {
   const input = el(long ? 'textarea' : 'input', { oninput: () => { obj[key] = input.value; change(); } });
@@ -67,29 +56,41 @@ function field(obj, key, label, long) {
   return el('label', {}, label, input);
 }
 
+// Area unggah: pilih banyak sekaligus atau seret ke sini
 function picker(text, multiple, done) {
-  const input = el('input', {
-    type: 'file', accept: 'image/*', multiple, onchange: async () => {
-      const paths = [];
-      for (const f of input.files) {
-        try { paths.push(await shrink(f)); } catch { alert(`"${f.name}" tidak bisa dibaca. Pakai JPG, PNG, atau WebP.`); }
-      }
-      if (paths.length) { done(paths); change(); render(); }
+  const add = async files => {
+    const list = [...files].filter(f => f.type.startsWith('image/'));
+    const paths = [], bad = [], note = zone.querySelector('small');
+    for (const [n, f] of (multiple ? list : list.slice(0, 1)).entries()) {
+      note.textContent = `Memproses ${n + 1} dari ${list.length}…`;
+      try { paths.push(await shrink(f)); } catch { bad.push(f.name); }
     }
-  });
-  return el('label', {}, text, input);
+    if (bad.length) alert('Tidak bisa dibaca (pakai JPG, PNG, atau WebP):\n' + bad.join('\n'));
+    if (paths.length) { done(paths); change(); render(); }
+  };
+  const input = el('input', { type: 'file', accept: 'image/*', multiple, onchange: () => add(input.files) });
+  const zone = el('label', { class: 'drop' }, text, el('small', {}, multiple ? 'Seret banyak foto ke sini, atau klik untuk memilih' : 'Seret foto ke sini, atau klik untuk memilih'), input);
+  zone.ondragover = e => { e.preventDefault(); zone.classList.add('over'); };
+  zone.ondragleave = () => zone.classList.remove('over');
+  zone.ondrop = e => { e.preventDefault(); zone.classList.remove('over'); add(e.dataTransfer.files); };
+  return zone;
 }
+
+const act = (label, fn, cls = '') => el('button', { type: 'button', class: cls, onclick: () => { fn(); change(); render(); } }, label);
+const thumb = (path, ...buttons) => el('div', { class: 'thumb' }, el('img', { src: preview(path), alt: 'Foto', loading: 'lazy' }), el('div', {}, buttons));
 
 function single(obj, key, label) {
-  return el('div', {}, picker(label, false, ([p]) => { obj[key] = p; }),
-    obj[key] && el('div', { class: 'thumbs' }, el('div', {}, el('img', { src: preview(obj[key]), alt: label }),
-      el('button', { type: 'button', class: 'b del', onclick: () => { obj[key] = ''; change(); render(); } }, 'Hapus'))));
+  return el('div', { class: 'row single' }, el('div', {}, picker(label, false, ([p]) => { obj[key] = p; })),
+    obj[key] && el('div', { class: 'cover-box' }, thumb(obj[key], act('Hapus', () => { obj[key] = ''; }, 'b del'))));
 }
 
-function many(list, label) {
-  return el('div', {}, picker(label, true, paths => list.push(...paths)),
-    el('div', { class: 'thumbs' }, list.map((p, i) => el('div', {}, el('img', { src: preview(p), alt: 'Foto ' + (i + 1) }),
-      el('button', { type: 'button', class: 'b del', onclick: () => { list.splice(i, 1); change(); render(); } }, 'Hapus')))));
+function many(list, label, owner) {
+  return el('div', {}, el('p', { class: 'note' }, `${list.length} foto`), picker(label, true, paths => list.push(...paths)),
+    el('div', { class: 'thumbs' }, list.map((p, i) => thumb(p,
+      i > 0 && act('←', () => { [list[i - 1], list[i]] = [list[i], list[i - 1]]; }),
+      owner && act('Utama', () => { const old = owner.cover; owner.cover = p; list.splice(i, 1); if (old) list.unshift(old); }),
+      act('Hapus', () => list.splice(i, 1))))),
+    list.length > 1 && el('div', { class: 'row' }, el('button', { type: 'button', class: 'b del', onclick: () => { if (confirm('Hapus semua foto di bagian ini?')) { list.splice(0); change(); render(); } } }, 'Hapus semua')));
 }
 
 const box = (title, ...kids) => el('div', { class: 'box' }, el('h3', {}, title), ...kids);
@@ -103,7 +104,7 @@ function panel() {
   if (tab === 'galeri') return [box('Galeri lainnya', el('p', { class: 'note' }, 'Foto kegiatan otomatis masuk galeri. Tambahkan di sini foto di luar kategori.'), many(data.gallery, 'Tambah foto'))];
   const a = data.activities.find(x => x.id === tab);
   return [
-    box(a.name, field(a, 'name', 'Nama kegiatan'), field(a, 'intro', 'Penjelasan singkat', true), single(a, 'cover', 'Gambar besar'), many(a.photos, 'Foto dokumentasi')),
+    box(a.name, field(a, 'name', 'Nama kegiatan'), field(a, 'intro', 'Penjelasan singkat', true), single(a, 'cover', 'Gambar besar'), el('h3', {}, 'Foto dokumentasi'), many(a.photos, 'Tambah foto', a)),
     box('Rincian kegiatan', a.items.map((it, i) => el('div', { class: 'sub-item' }, field(it, 'name', 'Nama'), field(it, 'desc', 'Penjelasan', true),
       el('div', { class: 'row' }, el('button', { type: 'button', class: 'b del', onclick: () => { if (confirm('Hapus rincian ini?')) { a.items.splice(i, 1); change(); render(); } } }, 'Hapus rincian')))),
       el('div', { class: 'row' }, el('button', { type: 'button', class: 'b', onclick: () => { a.items.push({ name: '', desc: '' }); change(); render(); } }, '+ Tambah rincian')))];
@@ -115,39 +116,33 @@ function render() {
   const status = el('span', { role: 'status' }, dirty ? 'Ada perubahan belum dipublikasikan.' : '');
   const save = el('button', { type: 'button', class: 'b main', onclick: () => publish(save, status) }, 'Publikasikan');
   root.replaceChildren(el('h1', {}, 'Admin'),
-    el('div', { class: 'row' }, el('a', { class: 'b', href: '../index.html', target: '_blank' }, 'Lihat website'),
-      el('button', { type: 'button', class: 'b', onclick: () => { if (!dirty || confirm('Perubahan belum disimpan. Keluar?')) { dirty = false; sessionStorage.removeItem('mapala'); login(); } } }, 'Keluar')),
+    el('div', { class: 'row' }, el('a', { class: 'b', href: '/', target: '_blank' }, 'Lihat website'),
+      el('button', { type: 'button', class: 'b', onclick: () => { if (!dirty || confirm('Perubahan belum disimpan. Keluar?')) { dirty = false; sessionStorage.removeItem('mapala-sesi'); token = null; login(); } } }, 'Keluar')),
     el('div', { class: 'tabs' }, tabs.map(([id, name]) => el('button', { type: 'button', 'aria-pressed': String(id === tab), onclick: () => { tab = id; render(); } }, name))),
     ...panel(), el('div', { class: 'save' }, status, save));
   scrollTo({ top: y, behavior: 'instant' });
 }
 
 async function publish(btn, status) {
-  btn.disabled = true; status.textContent = 'Menyimpan…';
+  btn.disabled = true;
   try {
-    const head = (await gh(`git/ref/heads/${cfg.branch}`)).object.sha;
-    const now = await gh(`contents/${FILE}?ref=${head}`);
-    if (now.sha !== loadedSha) throw new Error('Isi website sudah diubah dari tempat lain. Muat ulang halaman, lalu ulangi.');
-    const base = (await gh(`git/commits/${head}`)).tree.sha;
     const used = new Set(allPhotos(data));
-    const json = JSON.stringify(data, null, 2) + '\n';
-    const tree = [{ path: FILE, mode: '100644', type: 'blob', content: json }];
-    for (const [path, url] of pending) {
-      if (!used.has(path)) continue;
-      const blob = await gh('git/blobs', 'POST', { content: url.split(',')[1], encoding: 'base64' });
-      tree.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
+    const queue = [...pending].filter(([path]) => used.has(path));
+    const files = [];
+    for (const [n, [path, url]] of queue.entries()) {
+      status.textContent = `Mengunggah foto ${n + 1} dari ${queue.length}…`;
+      files.push({ path, sha: (await api({ action: 'blob', data: url.split(',')[1] })).sha });
     }
-    for (const path of new Set(oldPhotos)) // hapus file foto yang tidak dipakai lagi
-      if (path.startsWith('assets/uploads/') && !used.has(path)) tree.push({ path, mode: '100644', type: 'blob', sha: null });
-    const t = await gh('git/trees', 'POST', { base_tree: base, tree });
-    const c = await gh('git/commits', 'POST', { message: 'Update konten dari admin', tree: t.sha, parents: [head] });
-    await gh(`git/refs/heads/${cfg.branch}`, 'PATCH', { sha: c.sha });
-    loadedSha = (await gh(`contents/${FILE}?ref=${c.sha}`)).sha;
-    oldPhotos = [...used]; dirty = false;
-    status.textContent = 'Tersimpan. Website diperbarui setelah Vercel selesai deploy.';
-  } catch (err) { status.textContent = err.message; }
+    status.textContent = 'Menyimpan…';
+    ({ sha: loadedSha } = await api({ action: 'publish', content: data, sha: loadedSha, files }));
+    queue.forEach(([path, url]) => previews.set(path, url));
+    pending.clear(); dirty = false;
+    status.textContent = 'Tersimpan. Tampil di website dalam 1–2 menit.';
+  } catch (err) {
+    status.textContent = err.message;
+    if (err.status === 401) alert(err.message + ' Buka admin di tab baru untuk masuk lagi.');
+  }
   btn.disabled = false;
 }
 
-const saved = JSON.parse(sessionStorage.getItem('mapala') || 'null');
-if (saved) { cfg = saved; load().then(render, e => login(e.message)); } else login();
+if (token) load().then(render, e => login(e.message)); else login();

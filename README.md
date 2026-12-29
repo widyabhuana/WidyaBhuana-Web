@@ -1,30 +1,30 @@
 # Mapala Widya Bhuana
 
-## Struktur
+## Alamat halaman
 
-    index.html, kegiatan.html, galeri.html   halaman website
-    admin/                                   halaman admin
-    data/content.json                        semua teks dan daftar foto
-    assets/css, assets/js, assets/img        tampilan, skrip, logo
-    assets/uploads/                          foto dari admin
+`/`, `/galeri`, `/petualangan`, `/olahraga-alam`, `/konservasi`, `/sosial`, `/pendidikan`, `/organisasi`, `/admin`
 
 ## Pasang
 
-Upload semua isi folder ini ke halaman utama repo GitHub. Vercel deploy otomatis.
+1. Upload semua isi folder ini ke halaman utama repo GitHub.
+2. Buat token: https://github.com/settings/personal-access-tokens/new
+   Pilih **Only select repositories** (repo website ini), izin **Contents: Read and write**.
+3. Di Vercel: **Settings > Environment Variables**, tambahkan:
 
-## Membuat token untuk admin (sekali saja)
+   | Nama | Isi |
+   |---|---|
+   | ADMIN_USER | username admin |
+   | ADMIN_PASS | password admin (pakai yang panjang) |
+   | GITHUB_TOKEN | token dari langkah 2 |
 
-1. Buka https://github.com/settings/personal-access-tokens/new
-2. Repository access: **Only select repositories**, pilih repo website ini.
-3. Permissions: tambahkan **Contents** dengan akses **Read and write**.
-4. Generate, lalu salin token.
+4. **Redeploy**, lalu buka `/admin`.
 
-## Memakai admin
+## Domain
 
-Buka `https://DOMAIN/admin/`, isi `username/nama-repo` dan token, ubah isi, lalu **Publikasikan**.
+Ganti di Vercel: **Settings > Domains**. Sitemap otomatis mengikuti.
 
 ## Penting
 
-- Setelah memakai admin, jangan upload ulang `data/content.json` dan folder `assets/uploads` dari zip lama. Isian Anda akan tertimpa.
-- Token seperti kata sandi. Jangan disimpan di repo atau dibagikan.
-- Membuka file langsung dari komputer (klik dua kali) tidak menampilkan isi. Gunakan lewat Vercel.
+- Jangan menulis password atau token di file repo.
+- Setelah memakai admin, jangan timpa `data/content.json` dan `assets/uploads` dengan zip lama.
+- Gambar gunung adalah ilustrasi, bukan peta topografi asli.
