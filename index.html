@@ -2,18 +2,23 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Website Mapala Widya Bhuana IDB Bali: profil, kegiatan, galeri, dan informasi keanggotaan.">
 <title>Mapala Widya Bhuana</title>
 <link rel="icon" href="/assets/img/logo.webp">
-<link rel="stylesheet" href="/css/style.css">
+<link rel="preload" href="/assets/fonts/head-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/body-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
-<header><a class="brand" href="/"><img src="/assets/img/logo.webp" alt="">Widya Bhuana</a>
-<nav><a href="/#kegiatan">Kegiatan</a><a href="/galeri">Galeri</a><a href="/#gabung">Gabung</a></nav></header>
+<header class="top"><nav class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo.webp" alt="Mapala" width="40" height="40"><span>Widya Bhuana</span></a>
+  <div class="links"><a href="/#kegiatan">Kegiatan</a><a href="/galeri">Galeri</a><a href="/#gabung">Gabung</a></div>
+</nav></header>
 <main id="app"></main>
-<footer>Mapala Widya Bhuana · IDB Bali</footer>
-<dialog id="zoom"><img alt=""></dialog>
-<script src="/js/data.js"></script>
-<script src="/js/main.js"></script>
+<footer><div class="wrap"><span>Mapala Widya Bhuana · IDB Bali</span><span id="kontak"></span></div></footer>
+<dialog class="viewer"></dialog>
+<script src="/js/data.js" defer></script>
+<script src="/js/main.js" defer></script>
 </body>
 </html>
