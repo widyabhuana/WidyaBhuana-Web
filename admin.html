@@ -1,83 +1,3 @@
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Dashboard Widya Bhuana</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Source+Sans+3:wght@400;600&display=swap">
-<style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:#f6f3ea;color:#1c2118;font:16px/1.5 'Source Sans 3',sans-serif}
-h1,h3,.brand,.list b{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;line-height:1.15;margin:0}
-h1{font-size:42px;padding-bottom:10px;margin-bottom:28px;border-bottom:2px solid #1c2118}
-h3{font-size:24px}
-button{padding:9px 16px;border:1px solid #1c2118;border-radius:3px;background:transparent;color:inherit;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer}
-.main{background:#d9691e;border-color:#d9691e;color:#fff}
-.danger{color:#a32015;border-color:#d9b3a6}
-label{display:block;margin-top:16px;font-size:14px;font-weight:600}
-input:not([type=file]),textarea{display:block;width:100%;margin-top:4px;padding:11px 12px;border:1px solid #d6cfba;border-radius:3px;background:#fffdf7;color:#1c2118;font:400 16px 'Source Sans 3',sans-serif}
-textarea{min-height:96px;resize:vertical}
-
-#login{max-width:340px;margin:15vh auto;padding:0 16px}
-#login img{height:64px}
-#login button{width:100%;margin-top:20px}
-
-header{position:sticky;top:0;z-index:2;background:#1b2915;color:#f3efdf}
-.wrap{max-width:760px;margin:auto;padding:0 16px}
-.top{display:flex;align-items:center;gap:12px;padding-top:12px}
-.top img{height:40px}
-.brand{flex:1;font-size:24px}
-#state,.top a{font-size:13px;color:#b9c4a8}
-nav{display:flex;gap:24px;overflow-x:auto;margin-top:6px}
-nav button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 0;color:#b9c4a8}
-nav button.on{color:#fff;border-bottom-color:#d9691e}
-nav button:last-child{margin-left:auto}
-
-main{padding-top:28px;padding-bottom:80px}
-.box{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid #ddd6c1}
-.box>button{margin-top:14px}
-.item{margin-top:12px;padding-bottom:14px;border-bottom:1px solid #ddd6c1}
-.item button{margin-top:10px}
-.list button{display:flex;width:100%;align-items:center;gap:16px;padding:14px 0;border:0;border-bottom:1px solid #ddd6c1;border-radius:0;text-align:left}
-.list img{width:100px;height:75px;object-fit:cover;border-radius:3px;flex:none}
-.list span{flex:1;min-width:0;font-weight:400;color:#5d604f}
-.list b{display:block;font-size:24px;color:#1c2118}
-.list i{font-style:normal;font-size:22px;color:#d9691e}
-.drop input{display:block;margin-top:8px;max-width:100%}
-.photos{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.photos div{display:flex;flex-direction:column;gap:6px}
-.photos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
-#msg{position:fixed;right:16px;bottom:16px;z-index:3;margin:0;max-width:90vw;padding:10px 16px;border-radius:3px;background:#1c2118;color:#fff}
-#msg:empty{display:none}
-</style>
-</head>
-<body>
-<form id="login">
-  <img src="/assets/img/logo.webp" alt="">
-  <h1>Dashboard</h1>
-  <label>Username<input id="u" autocomplete="username" autocapitalize="none" required></label>
-  <label>Password<input id="p" type="password" autocomplete="current-password" required></label>
-  <button class="main">Masuk</button>
-</form>
-<div id="panel" hidden>
-  <header><div class="wrap">
-    <div class="top">
-      <img src="/assets/img/logo.webp" alt="">
-      <span class="brand">Widya Bhuana</span>
-      <span id="state"></span>
-      <a href="/" target="_blank">Lihat web</a>
-    </div>
-    <nav id="nav"></nav>
-  </div></header>
-  <main id="app" class="wrap"></main>
-</div>
-<p id="msg" aria-live="polite"></p>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/js/data.js"></script>
-<script>
 const sb=supabase.createClient(URL_SB,'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
 const $=id=>document.getElementById(id);
 let data,tab='Kegiatan',open=null,cari='',busy=false,version=0,saved=0,timer,jeda,menyimpan=false;
@@ -105,4 +25,125 @@ async function simpan(){
 const btn=(t,fn,className='')=>el('button',{type:'button',textContent:t,onclick:fn,className});
 const input=(label,value,oninput,long)=>el('label',{},label,el(long?'textarea':'input',{value,oninput}));
 const field=(label,o,k,long)=>input(label,o[k]||'',e=>{o[k]=e.target.value;touch()},long);
-const box=(t,...kids)=>el('section',{className:'box'},el('h3',{textContent:t}),...
+const box=(t,...kids)=>el('section',{className:'box'},el('h3',{textContent:t}),...kids);
+const go=(t,a=null)=>{tab=t;open=a;history.pushState({tab:t,id:a&&a.id},'');render();scrollTo(0,0)};
+
+addEventListener('click',()=>{
+  if(history.state)return;
+  history.replaceState({dasar:true},'');
+  history.pushState({tab:'Kegiatan'},'');
+},true);
+onpopstate=e=>{
+  if(!data)return;
+  let s=e.state||{};
+  if(s.dasar){s={tab:'Kegiatan'};history.pushState(s,'')}
+  tab=s.tab||'Kegiatan';
+  open=data.activities.find(a=>a.id===s.id)||null;
+  render();scrollTo(0,0);
+};
+
+async function enter(){
+  say('Memuat data...');
+  try{data=await muat()}catch(e){return say('Data gagal dimuat: '+e.message)}
+  $('login').hidden=true;$('panel').hidden=false;say('');render();
+}
+$('login').onsubmit=async e=>{
+  e.preventDefault();say('Memeriksa...');
+  let u=$('u').value.trim().toLowerCase();
+  if(!u.includes('@'))u+='@admin.local';
+  const{error}=await sb.auth.signInWithPassword({email:u,password:$('p').value});
+  if(error)return say('Gagal masuk: '+error.message);
+  enter();
+};
+sb.auth.getSession().then(r=>{if(r.data.session)enter()});
+onbeforeunload=e=>{if(version!==saved||busy)e.preventDefault()};
+
+async function upload(files,list){
+  if(busy)return say('Tunggu unggahan sebelumnya selesai.',true);
+  busy=true;
+  let n=0,fail=0;
+  for(const f of files){
+    say('Mengunggah '+(++n)+' dari '+files.length+'...');
+    try{
+      const img=await createImageBitmap(f),s=Math.min(1,1600/Math.max(img.width,img.height));
+      const c=el('canvas',{width:img.width*s,height:img.height*s}),g=c.getContext('2d');
+      g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      g.drawImage(img,0,0,c.width,c.height);
+      const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));
+      const name=crypto.randomUUID()+'.jpg';
+      const{error}=await sb.storage.from('foto').upload(name,blob,{contentType:'image/jpeg'});
+      if(error)throw error;
+      list.push('/media/'+name);version++;
+    }catch(e){fail++}
+  }
+  busy=false;render();jadwal();
+  say((n-fail)+' foto terunggah'+(fail?', '+fail+' gagal':''),true);
+}
+
+function photos(list,a){
+  return el('div',{},
+    el('label',{className:'drop'},'Pilih foto (boleh banyak sekaligus)',
+      el('input',{type:'file',multiple:true,accept:'image/*',onchange:e=>upload([...e.target.files],list)})),
+    el('div',{className:'photos'},...list.map((p,i)=>el('div',{},
+      el('img',{src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
+      ...(a?[btn(a.cover===p?'✓ Sampul':'Jadikan sampul',()=>{a.cover=p;change()},a.cover===p?'main':'')]:[]),
+      btn('Hapus',()=>{
+        if(!confirm('Hapus foto ini?'))return;
+        list.splice(i,1);if(a&&a.cover===p)a.cover='';change();
+      },'danger')))));
+}
+
+function kegiatan(){
+  const list=el('div',{className:'list'});
+  const draw=()=>{
+    const q=cari.toLowerCase();
+    const hasil=data.activities.filter(a=>
+      [a.name,a.intro,...a.items.flatMap(i=>[i.name,i.desc])].join(' ').toLowerCase().includes(q));
+    list.replaceChildren(...hasil.map(a=>{
+      const foto=a.cover||a.photos[0];
+      return el('button',{type:'button',onclick:()=>go('Kegiatan',a)},
+        el('img',{src:foto?src(foto):DUMMY,alt:''}),
+        el('span',{},el('b',{textContent:a.name}),a.intro),
+        el('i',{textContent:'→'}));
+    }));
+    if(!hasil.length)list.append('Tidak ditemukan.');
+  };
+  draw();
+  return [el('input',{type:'search',placeholder:'Cari kegiatan...',ariaLabel:'Cari kegiatan',value:cari,
+    oninput:e=>{cari=e.target.value;draw()}}),list];
+}
+
+function detail(a){
+  return [btn('← Semua kegiatan',()=>go('Kegiatan')),
+    box('Informasi',field('Nama kegiatan',a,'name'),field('Deskripsi singkat',a,'intro',true)),
+    box('Aktivitas',...a.items.map((it,i)=>el('div',{className:'item'},
+        field('Nama aktivitas',it,'name'),field('Penjelasan',it,'desc',true),
+        btn('Hapus aktivitas',()=>{if(confirm('Hapus aktivitas ini?')){a.items.splice(i,1);change()}},'danger'))),
+      btn('+ Tambah aktivitas',()=>{a.items.push({name:'',desc:''});change()})),
+    box('Foto',photos(a.photos,a))];
+}
+
+function beranda(s){
+  const nama=input('Nama organisasi',[s.title1,s.title2].filter(Boolean).join('\n'),e=>{
+    const[a,...b]=e.target.value.split('\n');
+    s.title1=a;s.title2=b.join(' ');touch();
+  },true);
+  return [box('Bagian atas',nama,field('Kalimat pembuka',s,'subtitle')),
+    box('Tentang kami',field('Judul',s,'aboutTitle'),field('Isi',s,'about',true)),
+    box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
+}
+
+function render(){
+  $('nav').replaceChildren(
+    ...['Beranda','Kegiatan','Galeri','Kontak'].map(t=>btn(t,()=>go(t),tab===t?'on':'')),
+    btn('Keluar',async()=>{
+      if(version!==saved&&!confirm('Perubahan belum tersimpan. Tetap keluar?'))return;
+      clearTimeout(jeda);saved=version;await sb.auth.signOut();location.reload();
+    }));
+  const s=data.site;
+  const body=tab==='Kegiatan'?(open?detail(open):kegiatan())
+    :tab==='Galeri'?[box('Foto galeri',photos(data.gallery))]
+    :tab==='Beranda'?beranda(s)
+    :[box('Kontak',field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
+  $('app').replaceChildren(el('h1',{textContent:open&&tab==='Kegiatan'?open.name:tab}),...body);
+}
