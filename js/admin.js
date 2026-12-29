@@ -13,7 +13,22 @@ const btn=(t,fn,className='')=>el('button',{type:'button',textContent:t,onclick:
 const field=(label,o,k,long)=>el('label',{},label,
   el(long?'textarea':'input',{value:o[k]||'',oninput:e=>{o[k]=e.target.value;touch()}}));
 const box=(t,...kids)=>el('div',{className:'box'},el('h3',{textContent:t}),...kids);
-const go=(t,a=null)=>{tab=t;open=a;render();scrollTo(0,0)};
+const go=(t,a=null)=>{tab=t;open=a;history.pushState({tab:t,id:a&&a.id},'');render();scrollTo(0,0)};
+
+addEventListener('click',()=>{
+  if(history.state)return;
+  history.replaceState({dasar:true},'');
+  history.pushState({tab:'Kegiatan'},'');
+},true);
+
+onpopstate=e=>{
+  if(!data)return;
+  let s=e.state||{};
+  if(s.dasar){s={tab:'Kegiatan'};history.pushState(s,'')}
+  tab=s.tab||'Kegiatan';
+  open=data.activities.find(a=>a.id===s.id)||null;
+  render();scrollTo(0,0);
+};
 
 async function enter(){
   say('Memuat data...');
