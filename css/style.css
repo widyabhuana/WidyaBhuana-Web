@@ -25,3 +25,11 @@ footer{padding:24px;text-align:center;background:#1b2a14;color:#cfd8c0}
 dialog{border:0;padding:0;background:none}
 dialog img{max-width:92vw;max-height:88vh;display:block}
 dialog::backdrop{background:#000d}
+/* Teks nama gunung & gambar gunung di judul dihilangkan */
+.spot,.band .peak{display:none!important}
+
+/* Judul kegiatan: garis topo polos, tidak kepotong */
+.band{background:#1c2b16 repeating-radial-gradient(circle at 85% 120%,transparent 0 26px,#c9d3b022 26px 27px)}
+
+/* Kartu kontak: tenda */
+.cta{background:#1c2b16 url(/assets/img/cta-tenda.svg) right bottom/min(460px,100%) no-repeat;padding:64px 40px 180px}
