@@ -77,3 +77,13 @@ dialog img{display:block;width:min(420px,84vw);border-radius:10px}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 @media(max-width:860px){.head .ico{width:110px;height:110px;right:-10px}.head .w{padding-top:48px}}
 .head{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='none' stroke='white' stroke-opacity='.09'%3E%3Cpath d='M260 300C260 248 328 276 340 300S284 348 260 300Z'/%3E%3Cpath d='M228 300C228 206 350 257 372 300S271 386 228 300Z'/%3E%3Cpath d='M196 300C196 165 373 238 404 300S258 425 196 300Z'/%3E%3Cpath d='M164 300C164 123 395 218 436 300S246 463 164 300Z'/%3E%3Cpath d='M132 300C132 82 418 199 468 300S233 502 132 300Z'/%3E%3Cpath d='M100 300C100 40 440 180 500 300S220 540 100 300Z'/%3E%3Cpath d='M68 300C68 -2 462 161 532 300S207 578 68 300Z'/%3E%3Cpath d='M36 300C36 -43 485 142 564 300S194 617 36 300Z'/%3E%3Cpath d='M4 300C4 -85 507 122 596 300S182 655 4 300Z'/%3E%3Cpath d='M-28 300C-28 -126 530 103 628 300S169 694 -28 300Z'/%3E%3C/svg%3E");background-position:center}
+
+/* halaman kegiatan */
+.detail{padding-top:32px}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.split h1{font-size:clamp(2rem,4vw,3rem)}.lead{color:var(--m);font-size:1.1rem;margin-top:12px}
+.split dl{margin-top:24px}.split dt{font-weight:800;border-top:1px solid #e6e9e1;padding-top:14px}.split dd{color:var(--m);font-size:15px;margin:2px 0 14px}
+.photos.big{display:block;margin:0}.photos.big button{display:block;width:100%;aspect-ratio:4/3;border-radius:20px;animation:none}
+.noimg{aspect-ratio:4/3;border-radius:20px;background:var(--s);display:grid;place-content:center;justify-items:center;gap:12px;color:var(--m);font-size:14px}
+.noimg svg{width:96px;height:96px;fill:none;stroke:var(--g);stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.35}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:28px}}
