@@ -105,7 +105,7 @@ function kegiatan(){
     grid.replaceChildren(...hasil.map(a=>{
       const foto=a.cover||a.photos[0];
       return el('button',{type:'button',onclick:()=>go('Kegiatan',a)},
-        foto?el('img',{className:'cover',src:src(foto),alt:''}):el('span',{className:'cover'}),
+        el('img',{className:'cover',src:foto?src(foto):DUMMY,alt:''}),
         el('b',{textContent:a.name}),
         el('small',{textContent:a.items.length+' aktivitas · '+a.photos.length+' foto'}));
     }));
