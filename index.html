@@ -6,20 +6,16 @@
 <title>Mapala Widya Bhuana</title>
 <meta name="description" content="Website Mapala Widya Bhuana IDB Bali: profil, kegiatan, galeri, dan informasi keanggotaan.">
 <link rel="icon" href="/assets/img/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/hero.css">
 </head>
 <body data-page="home">
 <header class="top"><nav class="wrap"><a class="brand" href="/"><img src="/assets/img/logo.webp" alt="Logo Widya Bhuana" width="40" height="40"><span>Widya Bhuana</span></a><div class="links"><a href="/#kegiatan">Kegiatan</a><a href="/galeri">Galeri</a><a href="/#gabung">Gabung</a></div></nav></header>
 <main id="app"></main>
-<footer id="foot"><div id="kontak"></div></footer>
-<dialog class="viewer"></dialog>
-<script src="/js/data.js"></script>
-<script>
-const lapor=p=>document.getElementById('app').textContent='Error: '+p;
-fetch('/assets/js/main.js')
-  .then(r=>{if(!r.ok)throw new Error('main.js tidak ditemukan ('+r.status+')');return r.text()})
-  .then(kode=>new Function(kode)())
-  .catch(e=>lapor(e.message));
-</script>
+<footer id="foot"></footer>
+<script src="/assets/js/common.js"></script>
+<script src="/assets/js/main.js"></script>
+<script src="/assets/js/hero.js"></script>
 </body>
 </html>
