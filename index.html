@@ -77,11 +77,31 @@ dialog img{display:block;max-width:90vw;max-height:76vh;border-radius:8px;margin
 @media(max-width:900px){.tentang,.dua{grid-template-columns:1fr;gap:24px}.kartu{grid-template-columns:repeat(2,1fr)}.galeri{grid-template-columns:repeat(3,1fr)}.logo{width:200px;margin:auto;order:-1}}
 @media(max-width:600px){.kartu{grid-template-columns:1fr}.galeri{grid-template-columns:repeat(2,1fr)}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Logo lebih besar dan bervolume */
+.logo{width:min(400px,80vw);padding:16px;margin-right:2%;box-shadow:0 28px 55px #0009,0 8px 18px #0007,inset 0 6px 16px #0008;transition:transform .4s,box-shadow .4s}
+.logo:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 38px 65px #000a,0 10px 22px #0007,inset 0 6px 16px #0008}
+
+/* Teks dan tombol hero */
+.hero h1{text-shadow:0 4px 0 #0006,0 12px 24px #0008}
+.btn{box-shadow:0 4px 0 #0007,0 10px 20px #0005}
+.btn.utama{box-shadow:0 4px 0 #9a4a10,0 10px 20px #0006}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0007}
+
+/* Kartu, foto, dan kotak kontak */
+.foto{box-shadow:0 14px 28px #1a201430,0 3px 8px #1a201422}
+.gelap.gabung{box-shadow:0 22px 40px #1a201455}
+.hero,.judul{box-shadow:0 12px 28px #1a201440}
+header{box-shadow:0 4px 16px #1a201418}
+
+@media(max-width:900px){.logo{width:260px;margin:auto}}
+
+/* Cahaya hover lebih lebar dengan tepi lembut */
+.topo.nyala{stroke:#eda23f;stroke-opacity:1;stroke-width:1.4;-webkit-mask-image:radial-gradient(circle 360px at var(--x,-999px) var(--y,-999px),#000 0,#000b 25%,#0006 55%,#0002 80%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--x,-999px) var(--y,-999px),#000 0,#000b 25%,#0006 55%,#0002 80%,transparent 100%)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="/"><img src="/assets/img/logo.webp" alt=""><span>Widya Bhuana</span></a>
+  <a class="brand" href="/" aria-label="Widya Bhuana"><img src="/assets/img/logo.webp" alt=""><span>Widya Bhuana</span></a>
   <nav><a href="/?p=kegiatan">Kegiatan</a><a href="/?p=galeri">Galeri</a><a href="/?p=gabung">Gabung</a></nav>
 </div></header>
 <main id="app"></main>
@@ -185,8 +205,7 @@ function gabung(s) {
     ? el('a', { class: 'btn utama', href: 'https://wa.me/' + nomor, target: '_blank', rel: 'noopener' }, 'Hubungi Humas')
     : el('span', { class: 'btn' }, 'Nomor Humas segera tersedia');
   const box = el('div', { class: 'gelap gabung muncul' }, el('div', {}, el('h2', {}, s.ctaTitle), el('p', {}, s.ctaText), tombol));
-  box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 170 100" aria-hidden="true"><circle cx="135" cy="20" r="10" fill="#e9dfc0"/><path d="M40 90L85 25L130 90Z" fill="#c9692a"/><path d="M85 25L70 90H100Z" fill="#3a2415"/><path d="M22 89q-6-14 4-22q0 9 6 12q5 6 0 10z" fill="#e8842f"/><path d="M0 90H170" stroke="#c9d3b0" stroke-opacity=".4"/></svg>');
-  return el('section', { class: 'wrap sec' }, box);
+  box.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 300 150" aria-hidden="true"><circle cx="222" cy="38" r="17" fill="#e9e4cf"/><path d="M60 140L150 62L175 82L205 58L300 140Z" fill="#3c4d31"/><path d="M0 140L95 45L107 53L119 44L215 140Z" fill="#7d8a6a"/><path d="M95 45L107 53L119 44L139 64L124 60L112 71L101 59L77 63Z" fill="#e9e4cf"/><path d="M0 140H300" stroke="#c9d3b0" stroke-opacity=".45"/></svg>');  return el('section', { class: 'wrap sec' }, box);
 }
 
 fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data => {
@@ -197,12 +216,12 @@ fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data
   if (a) {
     const list = [a.cover, ...a.photos].filter(Boolean);
     const cover = gambar(a.cover);
-    if (a.cover) cover.onclick = () => buka(list, 0);
+    if (a.cover) { cover.onclick = () => buka(list, 0); cover.style.cursor = 'pointer'; }
     isi = [judul(a.name), el('div', { class: 'wrap sec' },
       el('div', { class: 'tabs' }, act.map(x => el('a', x === a ? { href: '/?k=' + x.id, 'aria-current': 'page' } : { href: '/?k=' + x.id }, x.name))),
       el('div', { class: 'dua' }, cover, el('div', {}, el('h2', {}, 'Tentang kegiatan'), el('p', {}, a.intro),
         a.items.map((i, n) => el('details', n ? { name: 'sub' } : { name: 'sub', open: '' }, el('summary', {}, i.name), el('p', {}, i.desc))))),
-      kepala('Dokumentasi'), galeri(a.photos))];
+      kepala('Dokumentasi'), galeri(a.photos.filter(Boolean)))];
   } else if (p === 'kegiatan') {
     isi = [judul('Kegiatan'), el('section', { class: 'wrap sec' }, el('div', { class: 'tabs' }), kartu(act))];
   } else if (p === 'galeri') {
@@ -228,9 +247,10 @@ fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data
       gabung(s)];
   }
   app.append(...isi);
-  if (p) document.querySelector('nav a[href="/?p=' + p + '"]')?.setAttribute('aria-current', 'page');
+  const menu = p || (a ? 'kegiatan' : '');
+  if (menu) document.querySelector('nav a[href="/?p=' + menu + '"]')?.setAttribute('aria-current', 'page');
   amati();
-}).catch(() => app.append(el('p', { class: 'wrap sec' }, 'Data gagal dimuat. Periksa data/content.json.')));
+}).catch(err => { console.error(err); app.append(el('p', { class: 'wrap sec' }, 'Data gagal dimuat. Periksa data/content.json.')); });
 
 // Muncul halus saat digulir
 function amati() {
