@@ -64,7 +64,7 @@ details[open] summary::after{transform:rotate(45deg)}
 details p{color:#5d6152;padding-bottom:16px}
 .galeri{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .galeri .foto{aspect-ratio:1}
-.{border-radius:14px;padding:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.gabung{border-radius:14px;padding:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
 .gabung p{margin:8px 0 20px;color:#d7d8c6}
 .gabung>div{flex:1 1 300px}
 .gabung svg{width:min(280px,100%);height:auto;margin-left:auto}
@@ -98,12 +98,28 @@ header{box-shadow:0 4px 16px #1a201418}
 /* Cahaya hover lebih lebar dengan tepi lembut */
 .topo.nyala{stroke:#eda23f;stroke-opacity:1;stroke-width:1.4;-webkit-mask-image:radial-gradient(circle 360px at var(--x,-999px) var(--y,-999px),#000 0,#000b 25%,#0006 55%,#0002 80%,transparent 100%);mask-image:radial-gradient(circle 360px at var(--x,-999px) var(--y,-999px),#000 0,#000b 25%,#0006 55%,#0002 80%,transparent 100%)}
 #gabung{scroll-margin-top:68px}
+
+/* Tombol Daftar di header */
+header .nav-daftar {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:9px 24px; border-radius:8px;
+  background:#b84c0c; color:#fff8ed; font-weight:700;
+  border:1px solid #a84008;
+  box-shadow:0 3px 0 #853907, 0 5px 12px #1a201420;
+  transition:background .2s, transform .2s, box-shadow .2s;
+}
+header .nav-daftar:hover {
+  background:#a83f08; transform:translateY(-2px);
+  box-shadow:0 5px 0 #853907, 0 8px 14px #1a201425;
+}
+header .nav-daftar:focus-visible {outline:3px solid #1c2b16; outline-offset:4px}
+header .nav-daftar:active {transform:translateY(2px);box-shadow:0 1px 0 #853907}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a class="brand" href="/" aria-label="Widya Bhuana"><img alt=""><span>Widya Bhuana</span></a>
-  <a href="#gabung">Gabung</a>
+  <a class="nav-daftar" href="#gabung">Daftar</a>
 </div></header>
 <main id="app"></main>
 <footer><div class="wrap">Salam Lestari. Mapala Widya Bhuana, IDB Bali</div></footer>
@@ -244,7 +260,7 @@ fetch('/data/content.json', { cache: 'no-cache' }).then(r => r.json()).then(data
     });
     isi = [judul('Galeri'), el('section', { class: 'wrap sec' }, chips, isiFoto)];
   } else if (p === 'gabung') {
-    isi = [judul('Gabung'), el('div', { class: 'wrap' }, el('div', { class: 'tabs' })), gabung(s)];
+    isi = [judul('Daftar'), el('div', { class: 'wrap' }, el('div', { class: 'tabs' })), gabung(s)];
   } else {
     isi = [hero(s),
       el('section', { class: 'wrap tentang muncul' }, el('div', {}, el('h2', {}, s.aboutTitle), el('small', {}, 'IDB Bali · Sejak 2015')), el('p', {}, s.about)),
