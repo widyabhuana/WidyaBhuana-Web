@@ -8,264 +8,211 @@
 <link rel="icon" href="/assets/img/logo.webp">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#f5f3ea;color:#1b2a14;line-height:1.5}
-header{background:#1b2a14;color:#f5f0e0;padding:14px 16px}
-header div{max-width:760px;margin:auto;display:flex;align-items:center;gap:10px;font-weight:700}
-header img{width:36px;height:36px;border-radius:50%}
-main{max-width:760px;margin:auto;padding:20px 16px 100px}
-#login{max-width:360px;margin:40px auto;background:#fff;padding:24px;border-radius:14px;border:1px solid #e2ddcb}
-#login h1{margin:0 0 16px;font-size:24px}
-label{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
-input,textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid #d6d0bb;border-radius:8px;font:inherit;font-weight:400;background:#fffdf8}
-textarea{min-height:90px;resize:vertical}
+[hidden]{display:none!important}
+body{margin:0;background:#f5f3ea;color:#1b2a14;font-family:system-ui,sans-serif;line-height:1.5}
+.brand{font-weight:900;text-transform:uppercase}
+.brand i{color:#d9691e;font-style:normal}
+#login{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:392px;margin:auto;padding:16px}
+#login .brand{font-size:36px}
+label{display:block;font-size:12px;font-weight:600;color:#66705a;margin-bottom:14px}
+input,textarea{display:block;width:100%;margin-top:5px;padding:12px 16px;border:1px solid #d9d3be;border-radius:12px;background:#fffdf8;color:#1b2a14;font:15px system-ui,sans-serif}
+textarea{min-height:100px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid #d9691e;border-color:transparent}
-button{padding:9px 14px;border:1px solid #cfc8b0;border-radius:8px;background:#fff;color:#1b2a14;font:inherit;font-size:14px;cursor:pointer}
-button.main{background:#d9691e;border-color:#d9691e;color:#fff;font-weight:600}
-details{background:#fff;border:1px solid #e2ddcb;border-radius:12px;padding:16px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:700;font-size:17px}
-details[open] summary{margin-bottom:16px}
-section{border-left:3px solid #6b8a3a;padding:2px 0 8px 12px;margin-bottom:16px}
-h3{margin:22px 0 8px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
-.grid div{display:flex;flex-wrap:wrap;gap:4px;align-content:start}
-.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
-.grid button{padding:4px 8px;font-size:12px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fffdf8;border-top:1px solid #e2ddcb;padding:12px 16px;text-align:center}
-.bar button{width:100%;max-width:728px}
-#msg{position:fixed;left:16px;right:16px;bottom:76px;max-width:728px;margin:auto;background:#1b2a14;color:#fff;padding:10px 14px;border-radius:8px;text-align:center}
+button{padding:10px 18px;border:1px solid #d3ccb4;border-radius:99px;background:none;color:#1b2a14;font:14px system-ui,sans-serif;cursor:pointer}
+button.main{background:#d9691e;border-color:#d9691e;color:#fff;font-weight:700}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:16px;background:#1b2a14;color:#f5f0e0}
+nav,.chips{display:flex;gap:6px;overflow-x:auto}
+nav button{color:#f5f0e0;border-color:#4a5a3c;white-space:nowrap}
+nav button.on{background:#f5f0e0;color:#1b2a14}
+.chips{margin:14px 0 30px}
+.chips button{white-space:nowrap}
+.chips button.on{border-color:#d9691e;background:#fbeadb}
+main{max-width:940px;margin:auto;padding:24px 16px 110px}
+h1{font-size:clamp(34px,7vw,52px);margin:0;line-height:1.15}
+.sub{color:#77806a;margin:4px 0 22px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.row input{margin:0;border-radius:99px}
+.row button{white-space:nowrap}
+.sec{border-bottom:1px solid #ddd7c2;padding-bottom:10px;margin:24px 0 14px}
+.sec h2{margin:0;font-size:20px;margin-right:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.cards button{text-align:left;border-radius:16px;background:#fffdf8;padding:16px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.cards button:hover{border-color:#d9691e}
+.cards small{color:#77806a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.box{background:#fffdf8;border:1px solid #ddd7c2;border-radius:16px;padding:20px;margin-bottom:14px}
+.box h2{font-size:18px;margin:0 0 14px}
+input[type=file]{border:2px dashed #c9c2a8;padding:22px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.grid button{padding:4px 10px;font-size:12px;margin:2px}
+#save{position:fixed;right:20px;bottom:20px;box-shadow:0 6px 18px #0003}
+#msg{position:fixed;left:16px;right:16px;bottom:84px;max-width:420px;margin:auto;background:#1b2a14;color:#fff;padding:10px 16px;border-radius:12px;text-align:center}
 #msg:empty{display:none}
-[hidden]{display:none}
 </style>
 </head>
-<style>
-main{max-width:1040px}
-#app:not(:empty){display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
-nav h4{margin:16px 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#77806a}
-nav button{display:flex;justify-content:space-between;width:100%;border:0;background:none;text-align:left;padding:9px 12px;margin:2px 0}
-nav button:hover{background:#ebe7d8}
-nav button.on{background:#1b2a14;color:#fff;font-weight:600}
-nav small{opacity:.7;margin-left:8px}
-.card{background:#fff;border:1px solid #e2ddcb;border-radius:14px;padding:20px;margin-bottom:16px}
-.card h2{margin:0;font-size:19px}
-.card>p{margin:2px 0 16px;color:#6d7560;font-size:14px}
-input[type=file]{border:2px dashed #c9c2a8;background:#faf8f0;padding:22px;text-align:center;cursor:pointer}
-.bar button{max-width:1008px}
-@media(max-width:720px){
-#app:not(:empty){display:block}
-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px}
-nav h4{display:none}
-nav button{width:auto;white-space:nowrap;background:#fff;border:1px solid #ddd7c2}
-}
-</style>
-<script>
-let tab = 'beranda';
-const WEB = {
-  beranda: ['Beranda', 'Judul di bagian paling atas website',
-    [['title1','Judul baris 1'],['title2','Judul baris 2'],['subtitle','Subjudul']]],
-  tentang: ['Tentang', 'Cerita singkat organisasi',
-    [['aboutTitle','Judul'],['about','Isi',1]]],
-  ajakan: ['Ajakan gabung', 'Kalimat untuk mengajak mahasiswa bergabung',
-    [['ctaTitle','Judul'],['ctaText','Teks',1]]],
-  kontak: ['Kontak', 'Nomor WhatsApp diawali 62',
-    [['whatsapp','WhatsApp'],['instagram','Instagram'],['email','Email']]]
-};
-const card = (title, hint, ...kids) => el('div', {className:'card'},
-  el('h2', {textContent:title}), el('p', {textContent:hint}), ...kids);
-
-function render() {
-  const link = (id, text, count) => {
-    const b = btn(text, () => { tab = id; render(); scrollTo(0, 0); }, tab === id ? 'on' : '');
-    if (count !== undefined) b.append(el('small', {textContent:count}));
-    return b;
-  };
-  const nav = el('nav', {},
-    el('h4', {textContent:'Website'}),
-    ...Object.entries(WEB).map(([id, v]) => link(id, v[0])),
-    el('h4', {textContent:'Kegiatan'}),
-    ...data.activities.map(a => link(a.id, a.name, a.photos.length)),
-    el('h4', {textContent:'Foto'}),
-    link('galeri', 'Galeri', data.gallery.length));
-
-  const page = el('div');
-  const a = data.activities.find(x => x.id === tab);
-  if (WEB[tab]) {
-    const [title, hint, fields] = WEB[tab];
-    page.append(card(title, hint, ...fields.map(([k, l, long]) => field(l, data.site, k, long))));
-  } else if (a) {
-    page.append(
-      card(a.name, 'Nama dan deskripsi kegiatan',
-        field('Nama kegiatan', a, 'name'), field('Deskripsi', a, 'intro', 1)),
-      card('Daftar aktivitas', 'Poin yang tampil di halaman kegiatan',
-        ...a.items.map((it, i) => el('section', {},
-          field('Judul', it, 'name'), field('Penjelasan', it, 'desc', 1),
-          btn('Hapus', () => { if (confirm('Hapus aktivitas ini?')) { a.items.splice(i, 1); render(); } }))),
-        btn('+ Tambah aktivitas', () => { a.items.push({name:'', desc:''}); render(); })),
-      card('Foto', 'Bisa pilih banyak foto sekaligus', photos(a.photos, a)));
-  } else {
-    page.append(card('Galeri', 'Bisa pilih banyak foto sekaligus', photos(data.gallery)));
-  }
-  $('app').replaceChildren(nav, page,
-    el('div', {className:'bar'}, btn('Simpan perubahan', save, 'main')));
-}
-</script>
 <body>
-<header><div><img src="/assets/img/logo.webp" alt="">Admin Mapala Widya Bhuana</div></header>
-<main>
 <form id="login">
-  <h1>Masuk</h1>
-  <label>Username<input id="u" autocomplete="username" required></label>
+  <div class="brand">Mapala<i>.</i></div>
+  <p class="sub">Panel admin</p>
+  <label>Email<input id="u" type="email" autocomplete="username" required></label>
   <label>Password<input id="p" type="password" autocomplete="current-password" required></label>
   <button class="main">Masuk</button>
 </form>
-<div id="app"></div>
-</main>
+<div id="panel" hidden>
+  <header><div class="brand">Mapala<i>.</i></div><nav id="nav"></nav></header>
+  <main id="app"></main>
+  <button id="save" class="main" type="button">Simpan perubahan</button>
+</div>
 <p id="msg" aria-live="polite"></p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const URL_SB = 'https://nlialixmtuytyyxqtajc.supabase.co';
-const KEY_SB = 'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3';
-const sb = supabase.createClient(URL_SB, KEY_SB);
-const PUB = URL_SB + '/storage/v1/object/public/foto/';
-const $ = id => document.getElementById(id);
-const say = t => $('msg').textContent = t;
-let data;
+const URL_SB='https://nlialixmtuytyyxqtajc.supabase.co';
+const sb=supabase.createClient(URL_SB,'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
+const PUB=URL_SB+'/storage/v1/object/public/foto/';
+const $=id=>document.getElementById(id);
+const say=t=>$('msg').textContent=t;
+let data,tab='kegiatan',edit=null,filter='semua',dirty=false;
 
-const act = (id, name, intro, items) => ({id, name, intro, cover:'', photos:[],
-  items: items.map(([n, d]) => ({name:n, desc:d}))});
-const AWAL = {
-  site: {
-    title1:'Mapala', title2:'Widya Bhuana',
-    subtitle:'Unit Kegiatan Mahasiswa pecinta alam IDB Bali.', heroImage:'',
-    aboutTitle:'Tentang Kami',
-    about:'Sejak 9 Oktober 2015, menjadi wadah mahasiswa untuk berpetualang, melestarikan alam, dan mengabdi.',
-    ctaTitle:'Bergabung Bersama Kami', ctaText:'Terbuka khusus untuk mahasiswa IDB Bali.',
-    whatsapp:'6285883517384', instagram:'https://www.instagram.com/widya_bhuana/',
-    email:'widyabhuanaidb@gmail.com', campus:'https://www.idbbali.ac.id/'
-  },
-  activities: [
-    act('petualangan','Petualangan','Menjelajah alam terbuka sambil melatih fisik, mental, dan kerja sama tim.',[
-      ['Pendakian','Perjalanan menuju puncak gunung dengan persiapan fisik, perlengkapan, dan manajemen perjalanan.'],
-      ['Berkemah','Bermalam di alam terbuka sambil belajar mendirikan tenda, memasak, dan mengelola perkemahan.'],
-      ['Travelling','Perjalanan untuk mengenal tempat, alam, dan budaya setempat.']]),
-    act('olahraga-alam','Olahraga Alam','Aktivitas yang menuntut teknik, ketahanan, dan disiplin keselamatan.',[
-      ['Panjat tebing','Memanjat dinding atau tebing dengan peralatan pengaman.'],
-      ['Rappelling & prusik','Teknik turun dan naik menggunakan tali.'],
-      ['Arus deras','Kegiatan di sungai berarus yang mengandalkan kekompakan tim.']]),
-    act('konservasi','Konservasi','Wujud kepedulian terhadap kelestarian lingkungan.',[
-      ['Tanam mangrove','Penanaman bibit mangrove untuk membantu melindungi kawasan pesisir.'],
-      ['Lomba foto lingkungan','Mengajak peserta menyuarakan isu lingkungan lewat foto.'],
-      ['Penelitian','Pengamatan dan pencatatan kondisi alam.']]),
-    act('sosial','Sosial','Kegiatan yang memberi manfaat langsung bagi masyarakat.',[
-      ['Pengabdian masyarakat','Membantu dan berkegiatan bersama warga.'],
-      ['Search and Rescue','Keterampilan pencarian dan pertolongan.']]),
-    act('pendidikan','Pendidikan','Pembekalan dasar bagi anggota baru.',[
-      ['BEOC (Diklatsar)','Pendidikan dan latihan dasar sebagai bekal sebelum berkegiatan di alam.']]),
-    act('organisasi','Organisasi','Kegiatan yang menjaga roda organisasi tetap berjalan.',[
-      ['Publikasi & dokumentasi','Mengabadikan dan membagikan cerita kegiatan.'],
-      ['Dana usaha','Usaha mandiri untuk mendukung pendanaan kegiatan.'],
-      ['Ormawa Expo','Memperkenalkan organisasi kepada mahasiswa.'],
-      ['Musyawarah & rapat','Forum untuk merencanakan, mengevaluasi, dan mengambil keputusan.']])
-  ],
-  gallery: []
-};
+const act=(id,name,intro,list)=>({id,name,intro,cover:'',photos:[],
+  items:list.split(';').map(x=>{const[n,d]=x.split('|');return{name:n,desc:d}})});
+const AWAL={
+site:{title1:'Mapala',title2:'Widya Bhuana',subtitle:'Unit Kegiatan Mahasiswa pecinta alam IDB Bali.',heroImage:'',
+aboutTitle:'Tentang Kami',about:'Sejak 9 Oktober 2015, menjadi wadah mahasiswa untuk berpetualang, melestarikan alam, dan mengabdi.',
+ctaTitle:'Bergabung Bersama Kami',ctaText:'Terbuka khusus untuk mahasiswa IDB Bali.',whatsapp:'6285883517384',
+instagram:'https://www.instagram.com/widya_bhuana/',email:'widyabhuanaidb@gmail.com',campus:'https://www.idbbali.ac.id/'},
+activities:[
+act('petualangan','Petualangan','Menjelajah alam terbuka sambil melatih fisik, mental, dan kerja sama tim.','Pendakian|Perjalanan menuju puncak gunung dengan persiapan fisik, perlengkapan, dan manajemen perjalanan.;Berkemah|Bermalam di alam terbuka sambil belajar mendirikan tenda, memasak, dan mengelola perkemahan.;Travelling|Perjalanan untuk mengenal tempat, alam, dan budaya setempat.'),
+act('olahraga-alam','Olahraga Alam','Aktivitas yang menuntut teknik, ketahanan, dan disiplin keselamatan.','Panjat tebing|Memanjat dinding atau tebing dengan peralatan pengaman.;Rappelling & prusik|Teknik turun dan naik menggunakan tali.;Arus deras|Kegiatan di sungai berarus yang mengandalkan kekompakan tim.'),
+act('konservasi','Konservasi','Wujud kepedulian terhadap kelestarian lingkungan.','Tanam mangrove|Penanaman bibit mangrove untuk membantu melindungi kawasan pesisir.;Lomba foto lingkungan|Mengajak peserta menyuarakan isu lingkungan lewat foto.;Penelitian|Pengamatan dan pencatatan kondisi alam.'),
+act('sosial','Sosial','Kegiatan yang memberi manfaat langsung bagi masyarakat.','Pengabdian masyarakat|Membantu dan berkegiatan bersama warga.;Search and Rescue|Keterampilan pencarian dan pertolongan.'),
+act('pendidikan','Pendidikan','Pembekalan dasar bagi anggota baru.','BEOC (Diklatsar)|Pendidikan dan latihan dasar sebagai bekal sebelum berkegiatan di alam.'),
+act('organisasi','Organisasi','Kegiatan yang menjaga roda organisasi tetap berjalan.','Publikasi & dokumentasi|Mengabadikan dan membagikan cerita kegiatan.;Dana usaha|Usaha mandiri untuk mendukung pendanaan kegiatan.;Ormawa Expo|Memperkenalkan organisasi kepada mahasiswa.;Musyawarah & rapat|Forum untuk merencanakan, mengevaluasi, dan mengambil keputusan.')],
+gallery:[]};
 
-const el = (tag, props = {}, ...kids) => {
-  const e = Object.assign(document.createElement(tag), props);
-  e.append(...kids);
-  return e;
-};
-const btn = (text, fn, cls = '') => el('button', {type:'button', textContent:text, onclick:fn, className:cls});
-const field = (label, obj, key, long) => el('label', {}, label,
-  el(long ? 'textarea' : 'input', {value: obj[key] || '', oninput: e => obj[key] = e.target.value}));
-const show = p => p.startsWith('/media/') ? PUB + p.slice(7) : (p.startsWith('http') || p.startsWith('/') ? p : '/' + p);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const btn=(text,fn,cls='')=>el('button',{type:'button',textContent:text,onclick:fn,className:cls});
+const field=(label,obj,key,long)=>el('label',{},label,el(long?'textarea':'input',
+  {value:obj[key]||'',oninput:e=>{obj[key]=e.target.value;dirty=true}}));
+const box=(title,...kids)=>el('div',{className:'box'},el('h2',{textContent:title}),...kids);
+const head=(title,sub)=>[el('h1',{textContent:title}),el('p',{className:'sub',textContent:sub})];
+const show=p=>p.startsWith('/media/')?PUB+p.slice(7):(p.startsWith('http')||p.startsWith('/')?p:'/'+p);
+const change=()=>{dirty=true;render()};
+function go(t,e=null){tab=t;edit=e;render();scrollTo(0,0)}
 
-$('login').onsubmit = async e => {
-  e.preventDefault();
-  say('Memeriksa...');
-  const email = $('u').value.trim().toLowerCase() + '@admin.local';
-  const {error} = await sb.auth.signInWithPassword({email, password: $('p').value});
-  if (error) return say('Gagal masuk: ' + error.message);
-  try { await load(); } catch (err) { return say('Data gagal dimuat: ' + err.message); }
-  $('login').hidden = true;
-  say('');
-  render();
-};
-
-async function load() {
-  const r = await fetch(PUB + 'content.json?t=' + Date.now());
-  if (r.status === 400 || r.status === 404) { data = structuredClone(AWAL); return; }
-  if (!r.ok) throw new Error('kode ' + r.status);
-  data = await r.json();
+async function enter(){
+  try{
+    const r=await fetch(PUB+'content.json?t='+Date.now());
+    if(r.status===400||r.status===404)data=structuredClone(AWAL);
+    else if(r.ok)data=await r.json();
+    else throw new Error('kode '+r.status);
+  }catch(err){return say('Data gagal dimuat: '+err.message)}
+  $('login').hidden=true;$('panel').hidden=false;say('');render();
 }
+$('login').onsubmit=async e=>{
+  e.preventDefault();say('Memeriksa...');
+  const{error}=await sb.auth.signInWithPassword({email:$('u').value.trim(),password:$('p').value});
+  if(error)return say('Gagal masuk: '+error.message);
+  enter();
+};
+sb.auth.getSession().then(r=>{if(r.data.session)enter()});
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
 
-async function shrink(file) {
-  const img = await createImageBitmap(file);
-  const s = Math.min(1, 1600 / Math.max(img.width, img.height));
-  const c = el('canvas', {width: img.width * s, height: img.height * s});
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  return new Promise(ok => c.toBlob(ok, 'image/jpeg', 0.82));
+async function shrink(file){
+  const img=await createImageBitmap(file);
+  const s=Math.min(1,1600/Math.max(img.width,img.height));
+  const c=el('canvas',{width:img.width*s,height:img.height*s});
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));
 }
-
-async function upload(files, list) {
-  let n = 0, fail = 0;
-  for (const f of files) {
-    say('Mengunggah ' + (++n) + '/' + files.length);
-    try {
-      const name = crypto.randomUUID() + '.jpg';
-      const {error} = await sb.storage.from('foto').upload(name, await shrink(f), {contentType:'image/jpeg'});
-      if (error) throw error;
-      list.push('/media/' + name);
-    } catch (err) { fail++; }
+async function upload(files,list){
+  let n=0,fail=0;
+  for(const f of files){
+    say('Mengunggah '+(++n)+'/'+files.length);
+    try{
+      const name=crypto.randomUUID()+'.jpg';
+      const{error}=await sb.storage.from('foto').upload(name,await shrink(f),{contentType:'image/jpeg'});
+      if(error)throw error;
+      list.push('/media/'+name);
+    }catch(err){fail++}
   }
-  render();
-  say((n - fail) + ' foto terunggah' + (fail ? ', ' + fail + ' gagal' : '') + '. Klik Simpan.');
+  change();
+  say((n-fail)+' foto terunggah'+(fail?', '+fail+' gagal':'')+'. Klik Simpan.');
 }
-
-function photos(list, activity) {
-  const grid = el('div', {className:'grid'});
-  list.forEach((p, i) => {
-    const box = el('div', {}, el('img', {src: show(p), alt:''}),
-      btn('Hapus', () => { list.splice(i, 1); if (activity && activity.cover === p) activity.cover = ''; render(); }));
-    if (i) box.append(btn('Geser', () => { [list[i-1], list[i]] = [list[i], list[i-1]]; render(); }));
-    if (activity) box.append(btn(activity.cover === p ? 'Utama ✓' : 'Jadikan utama', () => { activity.cover = p; render(); }));
-    grid.append(box);
+function photos(list,a){
+  const grid=el('div',{className:'grid'});
+  list.forEach((p,i)=>{
+    const item=el('div',{},el('img',{src:show(p),alt:''}),
+      btn('Hapus',()=>{list.splice(i,1);if(a&&a.cover===p)a.cover='';change()}));
+    if(i)item.append(btn('Geser',()=>{[list[i-1],list[i]]=[list[i],list[i-1]];change()}));
+    if(a)item.append(btn(a.cover===p?'Utama ✓':'Jadikan utama',()=>{a.cover=p;change()}));
+    grid.append(item);
   });
-  return el('div', {}, el('input', {type:'file', multiple:true, accept:'image/*',
-    onchange: e => upload([...e.target.files], list)}), grid);
+  return el('div',{},el('input',{type:'file',multiple:true,accept:'image/*',
+    onchange:e=>upload([...e.target.files],list)}),grid);
+}
+function add(a){const it={name:'',desc:''};a.items.push(it);dirty=true;go('kegiatan',{a,it})}
+
+function render(){
+  $('nav').replaceChildren(
+    ...[['kegiatan','Kegiatan'],['galeri','Galeri'],['teks','Teks Web'],['kontak','Kontak']]
+      .map(([id,t])=>btn(t,()=>go(id),tab===id?'on':'')),
+    btn('Keluar',async()=>{
+      if(dirty&&!confirm('Belum disimpan. Tetap keluar?'))return;
+      dirty=false;await sb.auth.signOut();location.reload();
+    }));
+  const app=$('app'),s=data.site,acts=data.activities;
+
+  if(tab==='kegiatan'&&edit){
+    const{a,it}=edit,back=btn('← Kembali',()=>go('kegiatan'));
+    if(it)app.replaceChildren(back,...head(it.name||'Aktivitas baru',a.name),
+      box('Detail aktivitas',field('Judul',it,'name'),field('Penjelasan',it,'desc',1),
+        btn('Hapus aktivitas',()=>{if(confirm('Hapus aktivitas ini?')){a.items.splice(a.items.indexOf(it),1);dirty=true;go('kegiatan')}})));
+    else app.replaceChildren(back,...head(a.name,a.photos.length+' foto'),
+      box('Info kategori',field('Nama',a,'name'),field('Deskripsi',a,'intro',1)),
+      box('Foto',photos(a.photos,a)));
+  }else if(tab==='kegiatan'){
+    const list=el('div');let q='';
+    const draw=()=>list.replaceChildren(...acts.filter(a=>filter==='semua'||a.id===filter).map(a=>{
+      const cards=a.items.filter(i=>(i.name+' '+i.desc).toLowerCase().includes(q)).map(it=>
+        el('button',{type:'button',onclick:()=>go('kegiatan',{a,it})},
+          el('b',{textContent:it.name||'(tanpa judul)'}),el('small',{textContent:it.desc})));
+      return el('section',{},
+        el('div',{className:'row sec'},el('h2',{textContent:a.name}),
+          btn('Info & foto ('+a.photos.length+')',()=>go('kegiatan',{a})),btn('+ Tambah',()=>add(a))),
+        el('div',{className:'cards'},...cards));
+    }));
+    const chip=(id,text,n)=>btn(text+' '+n,()=>{filter=id;render()},filter===id?'on':'');
+    const total=acts.reduce((n,a)=>n+a.items.length,0);
+    app.replaceChildren(...head('Kegiatan',total+' aktivitas · '+acts.length+' kategori'),
+      el('div',{className:'row'},
+        el('input',{placeholder:'Cari aktivitas...',oninput:e=>{q=e.target.value.toLowerCase();draw()}}),
+        btn('+ Aktivitas baru',()=>add(acts.find(a=>a.id===filter)||acts[0]),'main')),
+      el('div',{className:'chips'},chip('semua','Semua',total),...acts.map(a=>chip(a.id,a.name,a.items.length))),
+      list);
+    draw();
+  }else if(tab==='galeri'){
+    app.replaceChildren(...head('Galeri',data.gallery.length+' foto'),box('Foto galeri',photos(data.gallery)));
+  }else if(tab==='teks'){
+    app.replaceChildren(...head('Teks Web','Tulisan di halaman utama'),
+      box('Beranda',field('Judul baris 1',s,'title1'),field('Judul baris 2',s,'title2'),field('Subjudul',s,'subtitle')),
+      box('Tentang',field('Judul',s,'aboutTitle'),field('Isi',s,'about',1)),
+      box('Ajakan gabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',1)));
+  }else{
+    app.replaceChildren(...head('Kontak','WhatsApp diawali 62'),
+      box('Kontak',field('WhatsApp',s,'whatsapp'),field('Instagram',s,'instagram'),field('Email',s,'email')));
+  }
 }
 
-function render() {
-  const open = [...document.querySelectorAll('#app details')].map(d => d.open);
-  const s = data.site;
-  const site = el('details', {}, el('summary', {textContent:'Teks website'}));
-  [['title1','Judul baris 1'],['title2','Judul baris 2'],['subtitle','Subjudul'],['aboutTitle','Judul Tentang'],
-   ['about','Isi Tentang',1],['ctaTitle','Judul ajakan'],['ctaText','Teks ajakan',1],['whatsapp','WhatsApp'],
-   ['instagram','Instagram'],['email','Email']].forEach(([k, l, long]) => site.append(field(l, s, k, long)));
-
-  const acts = data.activities.map(a => {
-    const d = el('details', {}, el('summary', {textContent: a.name}),
-      field('Nama kegiatan', a, 'name'), field('Deskripsi', a, 'intro', 1));
-    a.items.forEach((it, i) => d.append(el('section', {},
-      field('Judul', it, 'name'), field('Penjelasan', it, 'desc', 1),
-      btn('Hapus poin', () => { if (confirm('Hapus poin ini?')) { a.items.splice(i, 1); render(); } }))));
-    d.append(btn('+ Tambah poin', () => { a.items.push({name:'', desc:''}); render(); }),
-      el('h3', {textContent:'Foto'}), photos(a.photos, a));
-    return d;
-  });
-
-  const gallery = el('details', {}, el('summary', {textContent:'Galeri'}), photos(data.gallery));
-  $('app').replaceChildren(site, ...acts, gallery, el('div', {className:'bar'}, btn('Simpan', save, 'main')));
-  document.querySelectorAll('#app details').forEach((d, i) => d.open = !!open[i]);
-}
-
-async function save() {
+$('save').onclick=async()=>{
   say('Menyimpan...');
-  const file = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
-  const {error} = await sb.storage.from('foto').upload('content.json', file,
-    {upsert:true, cacheControl:'0', contentType:'application/json'});
-  say(error ? 'Gagal menyimpan: ' + error.message : 'Tersimpan.');
-}
+  const file=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const{error}=await sb.storage.from('foto').upload('content.json',file,
+    {upsert:true,cacheControl:'0',contentType:'application/json'});
+  if(!error)dirty=false;
+  say(error?'Gagal menyimpan: '+error.message:'Tersimpan.');
+  if(!error)setTimeout(()=>say(''),2500);
+};
 </script>
 </body>
 </html>
