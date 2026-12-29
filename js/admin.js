@@ -1,6 +1,6 @@
 const sb=supabase.createClient(URL_SB,'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
 const $=id=>document.getElementById(id);
-let data,tab='Kegiatan',open=null,filter='',cari='',busy=false,version=0,saved=0,timer,jeda,menyimpan=false;
+let data,tab='Kegiatan',open=null,cari='',busy=false,version=0,saved=0,timer,jeda,menyimpan=false;
 
 const say=(t,hilang)=>{clearTimeout(timer);$('msg').textContent=t;if(hilang)timer=setTimeout(()=>say(''),4000)};
 const info=t=>$('state').textContent=t;
@@ -124,11 +124,11 @@ function detail(a){
 }
 
 function beranda(s){
-  const judul=input('Nama organisasi',[s.title1,s.title2].filter(Boolean).join(' '),e=>{
-    const[a,...b]=e.target.value.trim().split(/\s+/);
+  const nama=input('Nama organisasi',[s.title1,s.title2].filter(Boolean).join('\n'),e=>{
+    const[a,...b]=e.target.value.split('\n');
     s.title1=a;s.title2=b.join(' ');touch();
-  });
-  return [box('Bagian atas',judul,field('Kalimat pembuka',s,'subtitle')),
+  },true);
+  return [box('Bagian atas',nama,field('Kalimat pembuka',s,'subtitle')),
     box('Tentang kami',field('Judul',s,'aboutTitle'),field('Isi',s,'about',true)),
     box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
 }
