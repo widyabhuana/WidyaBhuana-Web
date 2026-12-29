@@ -18,12 +18,16 @@ act('organisasi','Organisasi','Kegiatan yang menjaga roda organisasi tetap berja
 gallery:[]};
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const DUMMY='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#e2dcc6"/><path d="M60 228L160 72l50 75 35-45 95 126z" fill="#a9a68c"/></svg>');
+
 async function muat(){
   const r=await fetch(PUB+'content.json?t='+Date.now());
   let d;
   if(r.status===400||r.status===404)d=structuredClone(AWAL);
   else if(!r.ok)throw new Error('kode '+r.status);
   else d=await r.json();
-  if(!document.getElementById('login')&&!d.gallery.length)d.gallery=Array(12).fill(DUMMY);
+  if(!document.getElementById('login')){
+    if(!d.gallery.length)d.gallery=Array(12).fill(DUMMY);
+    d.activities.forEach(a=>{if(!a.cover&&!a.photos.length)a.cover=DUMMY});
+  }
   return d;
 }
