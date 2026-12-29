@@ -1,49 +1,90 @@
-const app=document.getElementById('app'),zoom=document.getElementById('zoom');
-const text=(tag,t,className='')=>el(tag,{textContent:t,className});
-const link=(t,href,className='btn')=>el('a',{textContent:t,href,className});
-const section=(id,...kids)=>el('section',{id,className:'wrap'},...kids);
-function hero(...kids){
-  const h=el('div',{className:'hero'});
-  h.innerHTML='<svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200L250 150L420 60L520 30L550 45L580 25L700 110L800 160L1000 185V220H0Z" fill="#2b3f22" stroke="#a9b897"/></svg>';
-  h.append(el('div',{className:'inner'},...kids));
-  return h;
-}
-const gallery=list=>list.length?el('div',{className:'photos'},...list.map(p=>
-  el('img',{src:src(p),alt:'Dokumentasi',loading:'lazy',onclick:()=>{zoom.firstElementChild.src=src(p);zoom.showModal()}})))
-  :text('p','Foto belum tersedia.');
-zoom.onclick=()=>zoom.close();
+const app=document.getElementById('app'),viewer=document.querySelector('.viewer');
+const h=(tag,cls,...kids)=>el(tag,{className:cls},...kids);
+const t=(tag,text,cls='')=>el(tag,{textContent:text,className:cls});
+const a=(text,href,cls='')=>el('a',{textContent:text,href,className:cls});
+const img=(url,cls='',alt='')=>el('img',{src:url,className:cls,alt,loading:'lazy',decoding:'async'});
+const button=(cls,fn,...kids)=>el('button',{type:'button',className:cls,onclick:fn},...kids);
 
+let list=[],pos=0;
+const big=el('img',{alt:'Foto diperbesar'});
+const step=n=>{pos=(pos+n+list.length)%list.length;big.src=src(list[pos])};
+const view=(l,i)=>{list=l;pos=i;step(0);viewer.showModal()};
+viewer.append(big,h('div','bar',button('',()=>step(-1),'‹'),button('',()=>viewer.close(),'Tutup'),button('',()=>step(1),'›')));
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()};
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+
+const grid=l=>l.length
+  ?h('div','photos'+(l.length>4?' full':''),...l.map((p,i)=>button('frame',()=>view(l,i),img(src(p),'','Foto '+(i+1)))))
+  :t('p','Foto menyusul.','lead');
+const cover=(p,cls)=>p?h('div','frame '+cls,img(src(p))):h('div','empty '+cls,t('span','Foto menyusul'));
+const head=(title,more)=>h('div','sec-head',t('h2',title),...(more?[more]:[]));
+const band=title=>h('div','band',img('/assets/img/gunung-batur.svg','peak'),h('div','wrap',t('h1',title)));
+
+function peak(){
+  const x=document.createElement('template');
+  x.innerHTML='<svg class="peak" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 265C160 250 320 190 450 90C540 30 590 15 640 12L668 22L700 8C750 22 810 90 865 140C915 175 960 195 1000 202V300H0Z" fill="#2b4022" stroke="#a9b897" stroke-width="2"/></svg>';
+  return x.content.firstChild;
+}
+
+function home(d){
+  const s=d.site,wa=m=>'https://wa.me/'+s.whatsapp+'?text='+encodeURIComponent(m);
+  const all=[...d.gallery,...d.activities.flatMap(x=>x.photos)];
+  return [
+    h('section','hero',peak(),h('div','wrap hero-in',
+      h('div','',el('h1',{},s.title1,el('br'),s.title2),t('p',s.subtitle),
+        h('div','actions',a('Bergabung','/#gabung','btn'),a('Lihat kegiatan','/#kegiatan','btn line'))),
+      el('img',{className:'hero-logo',src:'/assets/img/logo.webp',alt:'Logo Widya Bhuana',width:250,height:250}))),
+    h('section','wrap about reveal',h('div','',t('h2',s.aboutTitle),t('small','Sejak 9 Oktober 2015')),t('p',s.about)),
+    el('section',{id:'kegiatan',className:'wrap sec'},head('Kegiatan'),h('div','cards',...d.activities.map(x=>
+      el('a',{className:'card reveal',href:'/'+x.id},cover(x.cover||x.photos[0],'card-photo'),t('h3',x.name),t('p',x.intro))))),
+    h('section','wrap sec reveal',head('Galeri',a('Semua foto →','/galeri','more')),grid(all.slice(0,8))),
+    el('section',{id:'gabung',className:'wrap sec'},h('div','cta reveal',t('h2',s.ctaTitle),t('p',s.ctaText),
+      h('div','actions',a('Daftar lewat WhatsApp',wa('Halo, saya ingin gabung Mapala'),'btn'),
+        a('Chat Humas untuk kerja sama',wa('Halo Humas, kami ingin mengajak kerja sama'),'btn line'))))
+  ];
+}
+
+function activity(d,x){
+  const c=x.cover||x.photos[0];
+  return [band(x.name),h('div','wrap page',
+    h('nav','tabs',...d.activities.map(y=>{const l=a(y.name,'/'+y.id);if(y===x)l.ariaCurrent='page';return l})),
+    h('div','split',c?button('frame cover',()=>view([c],0),img(src(c),'',x.name)):cover('','cover'),
+      h('div','',t('h2',x.name),t('p',x.intro,'lead'),h('div','acc',...x.items.map((it,i)=>
+        el('details',{open:i===0},t('summary',it.name),t('p',it.desc)))))),
+    head('Foto'),grid(x.photos))];
+}
+
+function galeri(d){
+  const all=[...d.gallery,...d.activities.flatMap(x=>x.photos)];
+  const box=h('div','',grid(all));
+  const tabs=h('div','tabs',...[['Semua',all],...d.activities.map(x=>[x.name,x.photos])].map(([name,l],i)=>{
+    const b=button('',()=>{[...tabs.children].forEach(k=>k.ariaPressed=String(k===b));box.replaceChildren(grid(l))},name);
+    b.ariaPressed=String(i===0);
+    return b;
+  }));
+  return [band('Galeri'),h('div','wrap page',tabs,box)];
+}
+
+const seen=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}
+}));
+
+let shown='';
 function render(d){
-  const s=d.site,page=location.pathname.slice(1);
-  const wa=m=>'https://wa.me/'+s.whatsapp+'?text='+encodeURIComponent(m);
-  const a=d.activities.find(x=>x.id===page);
-  if(page==='galeri'){
-    app.replaceChildren(section('galeri',text('h1','Galeri'),
-      gallery([...d.gallery,...d.activities.flatMap(x=>x.photos)])));
-  }else if(a){
-    app.replaceChildren(
-      hero(el('div',{},text('h1',a.name),text('p',a.intro))),
-      section('isi',el('div',{className:'cards'},...a.items.map(i=>
-        el('div',{className:'card'},text('h3',i.name),text('p',i.desc))))),
-      section('foto',text('h2','Foto'),gallery(a.photos)));
-  }else{
-    app.replaceChildren(
-      hero(el('div',{},el('h1',{},s.title1,el('br'),s.title2),text('p',s.subtitle),
-          link('Gabung sekarang',wa('Halo, saya ingin gabung Mapala'),'btn main'),
-          link('Lihat kegiatan','/#kegiatan')),
-        el('img',{className:'logo',src:'/assets/img/logo.webp',alt:'Logo'})),
-      section('tentang',text('h2',s.aboutTitle),text('p',s.about)),
-      section('kegiatan',text('h2','Kegiatan'),el('div',{className:'cards'},...d.activities.map(x=>{
-        const c=link('','/'+x.id,'card'),img=x.cover||x.photos[0];
-        if(img)c.append(el('img',{src:src(img),alt:''}));
-        c.append(text('h3',x.name),text('p',x.intro));
-        return c;
-      }))),
-      section('gabung',text('h2',s.ctaTitle),text('p',s.ctaText),
-        link('Daftar lewat WhatsApp',wa('Halo, saya ingin gabung Mapala'),'btn main'),
-        link('Chat Humas untuk kerja sama',wa('Halo Humas, kami ingin mengajak kerja sama')),
-        el('p',{},link('Instagram',s.instagram,''),' · ',link(s.email,'mailto:'+s.email,''))));
-  }
+  const now=JSON.stringify(d);
+  if(now===shown)return;
+  shown=now;
+  const page=location.pathname.slice(1),x=d.activities.find(y=>y.id===page);
+  app.replaceChildren(...(page==='galeri'?galeri(d):x?activity(d,x):home(d)));
+  document.title=(x?x.name+' | ':page==='galeri'?'Galeri | ':'')+'Mapala Widya Bhuana';
+  document.getElementById('kontak').replaceChildren(
+    a('Instagram',d.site.instagram),a('Email','mailto:'+d.site.email),a('IDB Bali','https://www.idbbali.ac.id/'));
+  app.querySelectorAll('.reveal').forEach(e=>seen.observe(e));
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
-muat().then(render).catch(()=>render(AWAL));
+
+let saved;
+try{saved=JSON.parse(localStorage.getItem('isi'))}catch(e){}
+if(saved)render(saved);
+muat().then(d=>{try{localStorage.setItem('isi',JSON.stringify(d))}catch(e){}render(d)})
+  .catch(()=>{if(!saved)render(AWAL)});
