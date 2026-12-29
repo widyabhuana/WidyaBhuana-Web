@@ -574,29 +574,19 @@
   }
 
   /* Ponsel */
-@media (max-width: 600px) {
-  /* Header halaman Galeri dan Kegiatan */
-  .judul .wrap {
-    padding-block: 28px;
-  }
+  @media (max-width: 600px) {
+    .kartu {
+      grid-template-columns: 1fr;
+    }
 
-  .judul h1 {
-    font-size: clamp(2rem, 8vw, 2.6rem);
-    line-height: 1.15;
-  }
+    .galeri {
+      grid-template-columns: repeat(2, 1fr);
+    }
 
-  .kartu {
-    grid-template-columns: 1fr;
+    .brand span {
+      display: none;
+    }
   }
-
-  .galeri {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .brand span {
-    display: none;
-  }
-}
 
   @media (prefers-reduced-motion: reduce) {
     *,
