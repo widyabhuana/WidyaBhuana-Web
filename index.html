@@ -626,35 +626,75 @@ const sumber = p => /^https:/.test(p) ? p : '/' + p.replace(/^\/+/, '');
 function topo(box, pusat) {
   const ns = 'http://www.w3.org/2000/svg';
   const lapis = ['topo', 'topo nyala'].map(c => {
-    const s = document.createElementNS(ns, 'svg');
-    s.setAttribute('class', c);
-    s.setAttribute('aria-hidden', 'true');
-    s.append(document.createElementNS(ns, 'path'));
-    return s;
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', c);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.append(document.createElementNS(ns, 'path'));
+    return svg;
   });
+
   box.prepend(...lapis);
-  new ResizeObserver(() => {
-    const b = box.getBoundingClientRect(), [cx, cy, awal] = pusat(b);
+
+  // Gambar ulang garis hanya ketika ukuran section berubah.
+  const gambarUlang = () => {
+    const b = box.getBoundingClientRect();
+    const [cx, cy, awal] = pusat(b);
     let d = '';
+
     for (let i = 0, R = awal; R < b.width * 1.2; i++, R += 26) {
       for (let k = 0; k <= 120; k++) {
         const t = k / 120 * Math.PI * 2;
-        const r = R * (1 + .065 * Math.sin(3 * t + i * .18) + .04 * Math.sin(5 * t - i * .12 + 1));
-        d += (k ? 'L' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ' ' + (cy + r * Math.sin(t)).toFixed(1);
+        const r = R * (
+          1 +
+          .065 * Math.sin(3 * t + i * .18) +
+          .04 * Math.sin(5 * t - i * .12 + 1)
+        );
+        d += (k ? 'L' : 'M') +
+          (cx + r * Math.cos(t)).toFixed(1) + ' ' +
+          (cy + r * Math.sin(t)).toFixed(1);
       }
       d += 'Z';
     }
-    lapis.forEach(s => s.firstChild.setAttribute('d', d));
-  }).observe(box);
-  box.onpointermove = box.onpointerdown = e => {
+
+    lapis.forEach(svg => svg.firstChild.setAttribute('d', d));
+  };
+
+  new ResizeObserver(gambarUlang).observe(box);
+  gambarUlang();
+
+  const nyala = lapis[1];
+  const matikan = () => {
+    nyala.style.setProperty('--x', '-999px');
+    nyala.style.setProperty('--y', '-999px');
+  };
+
+  const posisikan = e => {
     const b = box.getBoundingClientRect();
-    lapis[1].style.setProperty('--x', e.clientX - b.left + 'px');
-    lapis[1].style.setProperty('--y', e.clientY - b.top + 'px');
+    nyala.style.setProperty('--x', `${e.clientX - b.left}px`);
+    nyala.style.setProperty('--y', `${e.clientY - b.top}px`);
   };
-  box.onpointerleave = () => {
-    lapis[1].style.setProperty('--x', '-999px');
-    lapis[1].style.setProperty('--y', '-999px');
-  };
+
+  // Desktop: cahaya mengikuti cursor selama hover.
+  box.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') posisikan(e);
+  });
+
+  box.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse') matikan();
+  });
+
+  // Touch: nyala ketika disentuh, lalu padam saat jari dilepas.
+  box.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') posisikan(e);
+  }, { passive: true });
+
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(eventName => {
+    box.addEventListener(eventName, matikan, { passive: true });
+  });
+
+  // Browser tertentu tidak mengirim pointerup ketika gesture berubah menjadi scroll.
+  // Karena itu, setiap scroll juga langsung membersihkan posisi cahaya.
+  window.addEventListener('scroll', matikan, { passive: true });
 }
 
 // Penampil foto: tombol, panah keyboard, geser di HP
