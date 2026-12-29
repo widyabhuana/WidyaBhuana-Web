@@ -1,20 +1,17 @@
-/* Font */
-body,h1,h2,h3,summary,.brand,button{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
-h1,h2,h3,summary,.brand,.card h3{text-transform:none;letter-spacing:-.01em}
-h1,h2{font-weight:700;line-height:1.15}
-h3,summary,.brand{font-weight:600}
-h1{font-size:clamp(2.6rem,5vw,4rem)}
-h2{font-size:clamp(1.8rem,3vw,2.4rem)}
-h3{font-size:1.35rem}
+/* Topo dipudarkan di sisi teks */
+.topo:not(.nyala){-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 40%,#000 70%);mask-image:linear-gradient(90deg,rgba(0,0,0,.2) 40%,#000 70%)}
+.hero-in>div{text-shadow:0 1px 10px #1c2b16,0 0 24px #1c2b16}
+.hero-in .btn{text-shadow:none}
 
-/* Hero */
-.hero{background:#1c2b16;min-height:520px;align-items:center}
-.hero>.peak,.hero>.spot{display:none}
-.hero-in{z-index:1;align-items:center;padding-block:64px}
-.hero-logo{width:min(300px,100%);aspect-ratio:1;object-fit:contain;justify-self:center;align-self:center;border-radius:50%;border:7px solid #4c6b2c;background:#2b4022;padding:22px}
+/* Kartu Bergabung */
+.cta{background:#1c2b16 url(/assets/img/cta-gunung.svg) center bottom/cover;border-radius:14px;padding:64px 40px 150px}
 
-/* Garis gunung */
-.topo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#c9d3b0;stroke-width:1.2;stroke-opacity:.24}
-.topo.nyala{stroke:#e8842f;stroke-opacity:.9;-webkit-mask-image:radial-gradient(circle 170px at var(--x,-999px) var(--y,-999px),#000,transparent);mask-image:radial-gradient(circle 170px at var(--x,-999px) var(--y,-999px),#000,transparent)}
+/* Gerak halus */
+.card{transition:translate .4s var(--ease),opacity .7s var(--ease)}
+.card:hover{translate:0 -5px}
+.frame{border-radius:10px}
+.photos>*{transition:translate .35s var(--ease),opacity .7s var(--ease)}
+.photos>button:hover{translate:0 -4px}
 
-@media(max-width:900px){.hero-in{padding-block:36px 48px}.hero-logo{width:200px;justify-self:center}}
+@media(max-width:900px){.topo:not(.nyala){-webkit-mask-image:linear-gradient(#000 25%,rgba(0,0,0,.2) 55%);mask-image:linear-gradient(#000 25%,rgba(0,0,0,.2) 55%)}}
+@media(max-width:600px){.cta{background-position:70% bottom}}
