@@ -1,7 +1,6 @@
 const sb=supabase.createClient(URL_SB,'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
 const $=id=>document.getElementById(id);
 let data,tab='Kegiatan',open=null,filter='',cari='',busy=false,version=0,saved=0,timer,jeda,menyimpan=false;
-$('save').hidden=true;
 
 const say=(t,hilang)=>{clearTimeout(timer);$('msg').textContent=t;if(hilang)timer=setTimeout(()=>say(''),4000)};
 const info=t=>$('state').textContent=t;
@@ -18,15 +17,15 @@ async function simpan(){
     new Blob([JSON.stringify(data)],{type:'application/json'}),
     {upsert:true,cacheControl:'0',contentType:'application/json'});
   menyimpan=false;
-  if(error){info('● Gagal menyimpan');return say('Gagal menyimpan: '+error.message)}
+  if(error){info('Gagal menyimpan');return say('Gagal menyimpan: '+error.message)}
   saved=v;
   if(version===saved)info('Tersimpan ✓');else jadwal();
 }
 
 const btn=(t,fn,className='')=>el('button',{type:'button',textContent:t,onclick:fn,className});
-const field=(label,o,k,long)=>el('label',{},label,
-  el(long?'textarea':'input',{value:o[k]||'',oninput:e=>{o[k]=e.target.value;touch()}}));
-const box=(t,...kids)=>el('div',{className:'box'},el('h3',{textContent:t}),...kids);
+const input=(label,value,oninput,long)=>el('label',{},label,el(long?'textarea':'input',{value,oninput}));
+const field=(label,o,k,long)=>input(label,o[k]||'',e=>{o[k]=e.target.value;touch()},long);
+const box=(t,...kids)=>el('section',{className:'box'},el('h3',{textContent:t}),...kids);
 const go=(t,a=null)=>{tab=t;open=a;history.pushState({tab:t,id:a&&a.id},'');render();scrollTo(0,0)};
 
 addEventListener('click',()=>{
@@ -67,8 +66,7 @@ async function upload(files,list){
     say('Mengunggah '+(++n)+' dari '+files.length+'...');
     try{
       const img=await createImageBitmap(f),s=Math.min(1,1600/Math.max(img.width,img.height));
-      const c=el('canvas',{width:img.width*s,height:img.height*s});
-      const g=c.getContext('2d');
+      const c=el('canvas',{width:img.width*s,height:img.height*s}),g=c.getContext('2d');
       g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
       g.drawImage(img,0,0,c.width,c.height);
       const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));
@@ -84,12 +82,11 @@ async function upload(files,list){
 
 function photos(list,a){
   return el('div',{},
-    el('label',{},'Tambah foto (boleh banyak sekaligus)',
+    el('label',{className:'drop'},'Pilih foto (boleh banyak sekaligus)',
       el('input',{type:'file',multiple:true,accept:'image/*',onchange:e=>upload([...e.target.files],list)})),
-    el('small',{textContent:list.length?list.length+' foto':'Belum ada foto.'}),
     el('div',{className:'photos'},...list.map((p,i)=>el('div',{},
       el('img',{src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
-      ...(a?[btn(a.cover===p?'✓ Sampul':'Jadikan sampul',()=>{a.cover=p;change()},a.cover===p?'on':'')]:[]),
+      ...(a?[btn(a.cover===p?'✓ Sampul':'Jadikan sampul',()=>{a.cover=p;change()},a.cover===p?'main':'')]:[]),
       btn('Hapus',()=>{
         if(!confirm('Hapus foto ini?'))return;
         list.splice(i,1);if(a&&a.cover===p)a.cover='';change();
@@ -97,52 +94,63 @@ function photos(list,a){
 }
 
 function kegiatan(){
-  const grid=el('div',{className:'cards'}),chips=el('div',{className:'chips'});
+  const list=el('div',{className:'list'}),chips=el('div',{className:'chips'});
   const draw=()=>{
     const q=cari.toLowerCase();
     const hasil=data.activities.filter(a=>(!filter||a.id===filter)&&
       [a.name,a.intro,...a.items.flatMap(i=>[i.name,i.desc])].join(' ').toLowerCase().includes(q));
-    grid.replaceChildren(...hasil.map(a=>{
+    list.replaceChildren(...hasil.map(a=>{
       const foto=a.cover||a.photos[0];
       return el('button',{type:'button',onclick:()=>go('Kegiatan',a)},
-        el('img',{className:'cover',src:foto?src(foto):DUMMY,alt:''}),
-        el('b',{textContent:a.name}),
-        el('small',{textContent:a.intro}));    }));
-    if(!hasil.length)grid.append('Tidak ditemukan.');
+        el('img',{src:foto?src(foto):DUMMY,alt:''}),
+        el('span',{},el('b',{textContent:a.name}),a.intro),
+        el('i',{textContent:'→'}));
+    }));
+    if(!hasil.length)list.append('Tidak ditemukan.');
     chips.replaceChildren(...[{id:'',name:'Semua'},...data.activities].map(a=>
       btn(a.name,()=>{filter=a.id;draw()},filter===a.id?'on':'')));
   };
   draw();
   return [el('input',{type:'search',placeholder:'Cari kegiatan...',ariaLabel:'Cari kegiatan',value:cari,
-    oninput:e=>{cari=e.target.value;draw()}}),chips,grid];
+    oninput:e=>{cari=e.target.value;draw()}}),chips,list];
 }
 
 function detail(a){
   return [btn('← Semua kegiatan',()=>go('Kegiatan')),
-    el('h2',{textContent:a.name}),
-    box('Info kegiatan',field('Nama kegiatan',a,'name'),field('Deskripsi singkat',a,'intro',true)),
-    box('Daftar aktivitas',...a.items.map((it,i)=>el('div',{className:'item'},
+    box('Informasi',field('Nama kegiatan',a,'name'),field('Deskripsi singkat',a,'intro',true)),
+    box('Aktivitas',...a.items.map((it,i)=>el('div',{className:'item'},
         field('Nama aktivitas',it,'name'),field('Penjelasan',it,'desc',true),
         btn('Hapus aktivitas',()=>{if(confirm('Hapus aktivitas ini?')){a.items.splice(i,1);change()}},'danger'))),
       btn('+ Tambah aktivitas',()=>{a.items.push({name:'',desc:''});change()})),
     box('Foto',photos(a.photos,a))];
 }
 
+function beranda(s){
+  const judul=input('Nama organisasi',[s.title1,s.title2].filter(Boolean).join(' '),e=>{
+    const[a,...b]=e.target.value.trim().split(/\s+/);
+    s.title1=a;s.title2=b.join(' ');touch();
+  });
+  return [box('Bagian atas',judul,field('Kalimat pembuka',s,'subtitle')),
+    box('Tentang kami',field('Judul',s,'aboutTitle'),field('Isi',s,'about',true)),
+    box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
+}
+
+const KET={Beranda:'Teks di halaman utama.',Kegiatan:'Pilih kegiatan untuk mengubah isi dan fotonya.',
+  Galeri:'Foto yang tampil di halaman galeri.',Kontak:'Nomor dan akun yang dihubungi pengunjung.'};
+
 function render(){
   $('nav').replaceChildren(
-    ...['Beranda','Kegiatan','Galeri','Kontak'].map(t=>btn(t,()=>go(t),tab===t?'on':'')),
+    ...Object.keys(KET).map(t=>btn(t,()=>go(t),tab===t?'on':'')),
     btn('Keluar',async()=>{
       if(version!==saved&&!confirm('Perubahan belum tersimpan. Tetap keluar?'))return;
       clearTimeout(jeda);saved=version;await sb.auth.signOut();location.reload();
     }));
   const s=data.site;
-  let body;
-  if(tab==='Kegiatan')body=open?detail(open):kegiatan();
-  else if(tab==='Galeri')body=[box('Foto galeri',photos(data.gallery))];
-  else if(tab==='Beranda')body=[
-    box('Bagian atas',field('Judul baris 1',s,'title1'),field('Judul baris 2',s,'title2'),field('Kalimat pembuka',s,'subtitle')),
-    box('Tentang kami',field('Judul',s,'aboutTitle'),field('Isi',s,'about',true)),
-    box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
-  else body=[box('Kontak',field('Nomor WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
-   $('app').replaceChildren(...(tab==='Kegiatan'&&open?[]:[el('h2',{textContent:tab})]),...body);
+  const body=tab==='Kegiatan'?(open?detail(open):kegiatan())
+    :tab==='Galeri'?[box('Foto galeri',photos(data.gallery))]
+    :tab==='Beranda'?beranda(s)
+    :[box('Kontak',field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
+  $('app').replaceChildren(
+    el('h1',{textContent:open&&tab==='Kegiatan'?open.name:tab}),
+    el('p',{className:'lead',textContent:KET[tab]}),...body);
 }
