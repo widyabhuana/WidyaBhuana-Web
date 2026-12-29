@@ -107,8 +107,7 @@ function kegiatan(){
       return el('button',{type:'button',onclick:()=>go('Kegiatan',a)},
         el('img',{className:'cover',src:foto?src(foto):DUMMY,alt:''}),
         el('b',{textContent:a.name}),
-        el('small',{textContent:a.items.length+' aktivitas · '+a.photos.length+' foto'}));
-    }));
+        el('small',{textContent:a.intro}));    }));
     if(!hasil.length)grid.append('Tidak ditemukan.');
     chips.replaceChildren(...[{id:'',name:'Semua'},...data.activities].map(a=>
       btn(a.name,()=>{filter=a.id;draw()},filter===a.id?'on':'')));
@@ -145,5 +144,5 @@ function render(){
     box('Tentang kami',field('Judul',s,'aboutTitle'),field('Isi',s,'about',true)),
     box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
   else body=[box('Kontak',field('Nomor WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
-  $('app').replaceChildren(...body);
+   $('app').replaceChildren(...(tab==='Kegiatan'&&open?[]:[el('h2',{textContent:tab})]),...body);
 }
