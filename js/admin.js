@@ -66,4 +66,84 @@ async function upload(files,list){
     say('Mengunggah '+(++n)+' dari '+files.length+'...');
     try{
       const img=await createImageBitmap(f),s=Math.min(1,1600/Math.max(img.width,img.height));
-      const c=el('canvas',{width:img.width*s,height:img.height*s
+      const c=el('canvas',{width:img.width*s,height:img.height*s}),g=c.getContext('2d');
+      g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+      g.drawImage(img,0,0,c.width,c.height);
+      const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));
+      const name=crypto.randomUUID()+'.jpg';
+      const{error}=await sb.storage.from('foto').upload(name,blob,{contentType:'image/jpeg'});
+      if(error)throw error;
+      list.push('/media/'+name);version++;
+    }catch(e){fail++}
+  }
+  busy=false;render();jadwal();
+  say((n-fail)+' foto terunggah'+(fail?', '+fail+' gagal':''),true);
+}
+
+function photos(list,a){
+  return el('div',{},
+    el('label',{className:'drop'},'Pilih foto (boleh banyak sekaligus)',
+      el('input',{type:'file',multiple:true,accept:'image/*',onchange:e=>upload([...e.target.files],list)})),
+    el('div',{className:'photos'},...list.map((p,i)=>el('div',{},
+      el('img',{src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
+      ...(a?[btn(a.cover===p?'✓ Sampul':'Jadikan sampul',()=>{a.cover=p;change()},a.cover===p?'main':'')]:[]),
+      btn('Hapus',()=>{
+        if(!confirm('Hapus foto ini?'))return;
+        list.splice(i,1);if(a&&a.cover===p)a.cover='';change();
+      },'danger')))));
+}
+
+function kegiatan(){
+  const list=el('div',{className:'list'});
+  const draw=()=>{
+    const q=cari.toLowerCase();
+    const hasil=data.activities.filter(a=>
+      [a.name,a.intro,...a.items.flatMap(i=>[i.name,i.desc])].join(' ').toLowerCase().includes(q));
+    list.replaceChildren(...hasil.map(a=>{
+      const foto=a.cover||a.photos[0];
+      return el('button',{type:'button',onclick:()=>go('Kegiatan',a)},
+        el('img',{src:foto?src(foto):DUMMY,alt:''}),
+        el('span',{},el('b',{textContent:a.name}),a.intro),
+        el('i',{textContent:'→'}));
+    }));
+    if(!hasil.length)list.append('Tidak ditemukan.');
+  };
+  draw();
+  return [el('input',{type:'search',placeholder:'Cari kegiatan...',ariaLabel:'Cari kegiatan',value:cari,
+    oninput:e=>{cari=e.target.value;draw()}}),list];
+}
+
+function detail(a){
+  return [btn('← Semua kegiatan',()=>go('Kegiatan')),
+    box('Informasi',field('Nama kegiatan',a,'name'),field('Deskripsi singkat',a,'intro',true)),
+    box('Aktivitas',...a.items.map((it,i)=>el('div',{className:'item'},
+        field('Nama aktivitas',it,'name'),field('Penjelasan',it,'desc',true),
+        btn('Hapus aktivitas',()=>{if(confirm('Hapus aktivitas ini?')){a.items.splice(i,1);change()}},'danger'))),
+      btn('+ Tambah aktivitas',()=>{a.items.push({name:'',desc:''});change()})),
+    box('Foto',photos(a.photos,a))];
+}
+
+function beranda(s){
+  const judul=input('Nama organisasi',[s.title1,s.title2].filter(Boolean).join(' '),e=>{
+    const[a,...b]=e.target.value.trim().split(/\s+/);
+    s.title1=a;s.title2=b.join(' ');touch();
+  });
+  return [box('Bagian atas',judul,field('Kalimat pembuka',s,'subtitle')),
+    box('Tentang kami',field('Judul',s,'aboutTitle'),field('Isi',s,'about',true)),
+    box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
+}
+
+function render(){
+  $('nav').replaceChildren(
+    ...['Beranda','Kegiatan','Galeri','Kontak'].map(t=>btn(t,()=>go(t),tab===t?'on':'')),
+    btn('Keluar',async()=>{
+      if(version!==saved&&!confirm('Perubahan belum tersimpan. Tetap keluar?'))return;
+      clearTimeout(jeda);saved=version;await sb.auth.signOut();location.reload();
+    }));
+  const s=data.site;
+  const body=tab==='Kegiatan'?(open?detail(open):kegiatan())
+    :tab==='Galeri'?[box('Foto galeri',photos(data.gallery))]
+    :tab==='Beranda'?beranda(s)
+    :[box('Kontak',field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
+  $('app').replaceChildren(el('h1',{textContent:open&&tab==='Kegiatan'?open.name:tab}),...body);
+}
