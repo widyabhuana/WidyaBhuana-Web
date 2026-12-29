@@ -349,6 +349,9 @@
     border-radius: 10px;
     background: #e6e1cf;
     box-shadow: 0 14px 28px #1a201430, 0 3px 8px #1a201422;
+    transform: scale(1);
+    transform-origin: center;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
   }
 
   .foto img {
@@ -358,23 +361,33 @@
     object-fit: cover;
     transform: scale(1);
     transform-origin: center;
-    transition: transform 0.7s ease;
-    will-change: transform;
+    transition: transform 0.5s ease;
   }
 
-  /* Zoom foto saat pointer berada di atas kartu atau foto galeri */
-  @media (hover: hover) and (pointer: fine) {
-    .kartu a:hover .foto img,
-    .kartu a:focus-visible .foto img,
-    .galeri .foto:hover img,
-    .galeri .foto:focus-visible img,
-    .foto:hover img {
-      transform: scale(1.09) !important;
-    }
+  /* Hover zoom: frame foto dan isi foto ikut membesar. */
+  .kartu a:hover .foto,
+  .kartu a:focus-visible .foto,
+  .galeri .foto:hover,
+  .galeri .foto:focus-visible,
+  button.foto:hover,
+  button.foto:focus-visible {
+    transform: scale(1.045);
+    box-shadow: 0 20px 36px #1a201440, 0 5px 12px #1a201422;
+    position: relative;
+    z-index: 2;
   }
 
-  @media (hover: none) {
-    .foto img { will-change: auto; }
+  .kartu a:hover .foto img,
+  .kartu a:focus-visible .foto img,
+  .galeri .foto:hover img,
+  .galeri .foto:focus-visible img,
+  button.foto:hover img,
+  button.foto:focus-visible img {
+    transform: scale(1.07);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .foto, .foto img { transition: none; }
   }
 
   .kosong {
