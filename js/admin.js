@@ -505,22 +505,28 @@ function pasangVideo(img){
 }
 new MutationObserver(()=>document.querySelectorAll('.foto img').forEach(pasangVideo))
   .observe(document.body,{subtree:true,childList:true});
-/* ===== Urutan galeri: Lainnya di atas, kategori A-Z ===== */
-document.head.append(el('style',{textContent:'.photos>.foto.tetap:not(.memilih){cursor:default}'}));
+/* ===== Galeri: Lainnya terpisah, kegiatan mengikuti tab Kegiatan ===== */
+document.head.append(el('style',{textContent:
+  '.photos>.foto.tetap:not(.memilih){cursor:default}'+
+  '.judul-grup{margin:0 0 20px;padding-bottom:12px;border-bottom:2px solid #1a2014}'+
+  '.judul-grup.bawah{margin-top:56px}'}));
 
 galeriAdmin=function(){
-  const grup=[{nama:'Lainnya',list:data.gallery},
-    ...data.activities.map(a=>({nama:a.name,list:a.photos})).sort((a,b)=>a.nama.localeCompare(b.nama))];
+  const lain={nama:'Lainnya',list:data.gallery};
+  const keg=data.activities.map(a=>({nama:a.name,list:a.photos}));
+  const grup=[lain,...keg];
   if(saring>grup.length)saring=0;
   const satu=grup[saring-1];
-  const foto=(satu?[satu]:grup).flatMap(g=>g.list.map((p,i)=>({list:g.list,nama:g.nama,p,i})));
-  const tab=['Semua',...grup.map(g=>g.nama)].map((n,i)=>btn(n,()=>{saring=i;render()},i===saring?'on':''));
-  const isi=daftarFoto(foto,(satu||grup[0]).list,satu&&satu.list,!satu);
-  if(!satu){
-    const wadah=isi.querySelector('.photos');
-    [...wadah.children].forEach((k,n)=>k.classList.add(n<data.gallery.length?'bisa':'tetap'));
-    geser(wadah,'.bisa',(d,k)=>{tukar(data.gallery,d,k);render()},()=>!wadah.querySelector('.memilih'));
-  }
-  return [el('div',{className:'tabs'},...tab),isi];
-};
+  const ambil=g=>g.list.map((p,i)=>({list:g.list,nama:g.nama,p,i}));
+  const tab=el('div',{className:'tabs'},...['Semua',...grup.map(g=>g.nama)].map((n,i)=>btn(n,()=>{saring=i;render()},i===saring?'on':'')));
+  if(satu)return [tab,daftarFoto(ambil(satu),satu.list,satu.list,false)];
 
+  const bawah=daftarFoto(keg.flatMap(ambil),data.gallery,null,true);
+  bawah.querySelector('.aksi > span').remove();
+  bawah.querySelectorAll('.photos>.foto').forEach(k=>k.classList.add('tetap'));
+  // dibuat terakhir supaya file yang diseret masuk ke Lainnya
+  const atas=daftarFoto(ambil(lain),data.gallery,data.gallery,false);
+  return [tab,
+    el('h2',{className:'judul-grup',textContent:'Lainnya'}),atas,
+    el('h2',{className:'judul-grup bawah',textContent:'Kegiatan'}),bawah];
+};
