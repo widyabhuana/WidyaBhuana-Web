@@ -108,22 +108,24 @@ details::details-content{height:0;overflow:clip;transition:height .4s ease,conte
 details[open]::details-content{height:auto}
 details[open] p{animation:turun .4s ease}
 @keyframes turun{from{opacity:0;transform:translateY(-6px)}}
-/* Deretan foto geser ke samping: foto selalu utuh */
-.galeri.geser{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+/* Deretan foto geser ke samping. --r = jarak antarfoto sekaligus ruang untuk bayangan */
+.galeri{gap:24px}
+.galeri.geser{--r:24px;gap:var(--r);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 3*var(--r))/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:-24px calc(-1*var(--r)) -44px;padding:24px var(--r) 56px;scroll-padding-inline:var(--r)}
 .galeri.geser::-webkit-scrollbar{display:none}
+/* lembutkan tepi supaya bayangan foto berikutnya tidak tampak */
+.galeri.geser{-webkit-mask-image:linear-gradient(90deg,#0000,#000 calc(var(--r)*.7),#000 calc(100% - var(--r)*.7),#0000);mask-image:linear-gradient(90deg,#0000,#000 calc(var(--r)*.7),#000 calc(100% - var(--r)*.7),#0000)}
 .geser>*{scroll-snap-align:start}
-/* ruang di sekeliling supaya foto yang membesar tidak terpotong */
-.galeri.geser{margin:-16px -12px -30px;padding:16px 12px 44px;scroll-padding-inline:12px}
-/* bayangan lebih kecil di deretan geser supaya tepinya tidak terlihat terpotong */
-.galeri.geser .foto{box-shadow:0 6px 10px #1a201426}
-.galeri.geser .foto:hover,.galeri.geser .foto:focus-visible{box-shadow:0 8px 12px #1a201438}
+/* Semua gambar: kecepatan sorot sama. Bayangannya ikut aturan .foto seperti kartu kegiatan */
+.foto,.foto.muncul{transition:opacity .5s,transform .25s,box-shadow .25s}
+.foto img{transition:transform .3s}
 .dua>.foto:hover{transform:scale(1.045);box-shadow:0 20px 36px #1a201440,0 5px 12px #1a201422}
-.nav-geser{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.galeri.geser .foto:focus-visible{outline:3px solid #d9691c;outline-offset:-3px}
+.nav-geser{position:relative;z-index:3;display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .nav-geser[hidden]{display:none}
 .panah{width:40px;height:40px;border:1px solid #d9d3c1;border-radius:50%;background:none;transition:background .2s,color .2s}
 .panah:hover{background:#1c2b16;color:#f4f0e2}
-@media(max-width:900px){.galeri.geser{grid-auto-columns:calc((100% - 24px)/3)}}
-@media(max-width:600px){.galeri.geser{grid-auto-columns:calc((100% - 12px)/2)}}
+@media(max-width:900px){.galeri.geser{grid-auto-columns:calc((100% - 2*var(--r))/3)}}
+@media(max-width:600px){.galeri{gap:16px}.galeri.geser{--r:16px;grid-auto-columns:calc((100% - var(--r))/2)}}
 /* Penampil foto */
 dialog{padding:0;max-width:96vw}
 .bingkai{width:92vw;max-height:76vh;overflow:auto;margin-bottom:12px}
