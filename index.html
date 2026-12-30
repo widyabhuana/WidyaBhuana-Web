@@ -96,6 +96,9 @@ dialog img{display:block;max-width:90vw;max-height:76vh;margin:0 auto 12px;borde
 @media(max-width:900px){.tentang,.dua{grid-template-columns:1fr;gap:24px}.kartu{grid-template-columns:repeat(2,1fr)}.galeri{grid-template-columns:repeat(3,1fr)}.logo{width:260px;margin-inline:auto;order:-1}}
 @media(max-width:600px){.kartu{grid-template-columns:1fr}.galeri{grid-template-columns:repeat(2,1fr)}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Animasi masuk: tirai memudar dari kiri atas ke kanan bawah */
+body::before{content:"";position:fixed;inset:0;z-index:99;background:#1c2b16;pointer-events:none;-webkit-mask:linear-gradient(135deg,#0000 40%,#000 60%) 100% 100%/300% 300%;mask:linear-gradient(135deg,#0000 40%,#000 60%) 100% 100%/300% 300%;animation:sapu 1.4s ease-in-out forwards}
+@keyframes sapu{to{-webkit-mask-position:0 0;mask-position:0 0;visibility:hidden}}
 </style>
 </head>
 <body>
