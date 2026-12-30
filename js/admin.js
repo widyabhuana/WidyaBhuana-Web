@@ -295,14 +295,6 @@ function beranda(s){
     box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
 }
 
-let saring=0;
-document.head.append(el('style',{textContent:
-  '.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}'+
-  '.kecil{position:relative;aspect-ratio:1;cursor:pointer;border-radius:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'+
-  '.kecil img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}'+
-  '.kecil span{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 6px;border-radius:5px;background:#000a;color:#fff;font-size:11px}'+
-  '.kecil.dipilih{outline:3px solid #d9691c;outline-offset:2px}'+
-  '.kecil.dipilih::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;line-height:24px;border-radius:50%;background:#d9691c;color:#fff;text-align:center;font-weight:700}'}));
 
 function galeriAdmin(){
   const grup=[...data.activities.map(a=>({nama:a.name,list:a.photos})),{nama:'Lainnya',list:data.gallery}];
@@ -425,8 +417,8 @@ function galeriAdmin(){
   const satu=grup[saring-1];
   const foto=(satu?[satu]:grup).flatMap(g=>g.list.map((p,i)=>({list:g.list,nama:g.nama,p,i})));
   const tab=['Semua',...grup.map(g=>g.nama)].map((n,i)=>btn(n,()=>{saring=i;render()},i===saring?'on':''));
-  return el('div',{},el('div',{className:'tabs'},...tab),
-    daftarFoto(foto,(satu||grup[grup.length-1]).list,satu&&satu.list,!satu));
+  return [el('div',{className:'tabs'},...tab),
+    daftarFoto(foto,(satu||grup[grup.length-1]).list,satu&&satu.list,!satu)];
 }
 
 // menggantikan photos() yang lama
