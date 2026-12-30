@@ -215,6 +215,12 @@ dialog.viewer::backdrop{background:transparent}
 .galeri:not(.geser)::after{content:"";flex:999 1 0}
 @media(max-width:600px){.galeri:not(.geser) .foto{--t:140px}}
 
+/* Galeri geser: lebar foto mengikuti bentuk asli */
+.galeri.geser{display:flex;align-items:flex-start}
+.galeri.geser .foto{flex:0 0 auto;width:auto;height:240px;min-width:120px;max-width:100%;aspect-ratio:auto}
+.galeri.geser .foto img{width:auto;height:100%;max-width:100%;object-fit:cover}
+@media(max-width:600px){.galeri.geser .foto{height:160px}}
+
 </style>
 </head>
 <body>
