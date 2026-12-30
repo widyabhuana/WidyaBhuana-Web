@@ -263,6 +263,17 @@ footer{padding-inline:max(40px,calc((100% - 1500px)/2 + 40px))}
   section.hero .logo{order:-1;margin:0}
   section.hero .teks p{margin-inline:auto}
 }
+/* Hero lebar menengah: teks kiri, logo kanan */
+@media(min-width:701px) and (max-width:900px){
+  section.hero .wrap{flex-wrap:nowrap}
+  section.hero .logo{order:0;margin:0;width:260px;flex:none}
+}
+/* Hero layar kecil: logo di atas, teks di bawah */
+@media(max-width:700px){
+  section.hero .wrap{flex-direction:column;flex-wrap:nowrap;justify-content:center;text-align:center}
+  section.hero .logo{order:-1;margin:0}
+  section.hero .teks p{margin-inline:auto}
+}
 
 </style>
 </head>
