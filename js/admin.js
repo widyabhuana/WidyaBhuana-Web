@@ -505,3 +505,22 @@ function pasangVideo(img){
 }
 new MutationObserver(()=>document.querySelectorAll('.foto img').forEach(pasangVideo))
   .observe(document.body,{subtree:true,childList:true});
+/* ===== Urutan galeri: Lainnya di atas, kategori A-Z ===== */
+document.head.append(el('style',{textContent:'.photos>.foto.tetap:not(.memilih){cursor:default}'}));
+
+galeriAdmin=function(){
+  const grup=[{nama:'Lainnya',list:data.gallery},
+    ...data.activities.map(a=>({nama:a.name,list:a.photos})).sort((a,b)=>a.nama.localeCompare(b.nama))];
+  if(saring>grup.length)saring=0;
+  const satu=grup[saring-1];
+  const foto=(satu?[satu]:grup).flatMap(g=>g.list.map((p,i)=>({list:g.list,nama:g.nama,p,i})));
+  const tab=['Semua',...grup.map(g=>g.nama)].map((n,i)=>btn(n,()=>{saring=i;render()},i===saring?'on':''));
+  const isi=daftarFoto(foto,(satu||grup[0]).list,satu&&satu.list,!satu);
+  if(!satu){
+    const wadah=isi.querySelector('.photos');
+    [...wadah.children].forEach((k,n)=>k.classList.add(n<data.gallery.length?'bisa':'tetap'));
+    geser(wadah,'.bisa',(d,k)=>{tukar(data.gallery,d,k);render()},()=>!wadah.querySelector('.memilih'));
+  }
+  return [el('div',{className:'tabs'},...tab),isi];
+};
+
