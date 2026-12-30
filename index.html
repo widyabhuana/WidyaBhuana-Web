@@ -390,7 +390,8 @@ function gabung(s){
   const tombol=nomor
     ?el('a',{class:'btn utama',href:'https://wa.me/'+nomor,target:'_blank',rel:'noopener'},'Hubungi Kami')
     :el('span',{class:'btn utama'},'Hubungi Kami');
-  const box=el('div',{class:'gelap gabung muncul'},el('div',{},el('h2',{},s.ctaTitle),el('p',{},s.ctaText),tombol));
+  const ig=el('a',{class:'ig',href:'https://www.instagram.com/widya_bhuana/',target:'_blank',rel:'noopener',title:'Instagram','aria-label':'Instagram Widya Bhuana'});
+  const box=el('div',{class:'gelap gabung muncul'},el('div',{},el('h2',{},s.ctaTitle),el('p',{},s.ctaText),tombol,ig));
   box.insertAdjacentHTML('beforeend','<svg viewBox="0 0 300 150" aria-hidden="true"><circle cx="205" cy="45" r="22" fill="#ff9311"/><path d="M10 132L105 40L150 84L185 58L290 132" fill="none" stroke="#f4f0e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
   return el('section',{class:'wrap sec',id:'gabung'},box);
 }
