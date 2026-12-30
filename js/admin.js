@@ -197,55 +197,40 @@ document.head.append(el('style',{textContent:
   '.photos>.foto.dipilih{outline:3px solid #d9691c;outline-offset:4px;border-radius:10px}'+
   '.foto.dipilih::after{content:"✓";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:#d9691c;color:#fff;text-align:center;line-height:30px;font-weight:700}'}));
 
-document.head.append(el('style',{textContent:
-  '.photos>.foto{flex-basis:calc(var(--r,1.33)*240px)}'+
-  '.photos .asal{font-size:13px;color:#5d6152}'}));
-
-function daftarFoto(foto,tujuan,urut,label){
+function photos(list){
   const terpilih=new Set();
   let mode=false;
-  const tambah=pilih('+ Tambah foto',p=>tujuan.push(p),true);
+  const tambah=pilih('+ Tambah foto',p=>list.push(p),true);
   const mulai=btn('Pilih',()=>{mode=true;segarkan()});
-  const semua=btn('Pilih semua',()=>{foto.forEach(f=>terpilih.add(f));segarkan()});
+  const semua=btn('Pilih semua',()=>{list.forEach((p,i)=>terpilih.add(i));segarkan()});
   const hapus=btn('Hapus',()=>{
     if(!confirm('Hapus '+terpilih.size+' foto?'))return;
-    [...terpilih].sort((a,b)=>b.i-a.i).forEach(f=>f.list.splice(f.i,1));
+    for(let i=list.length-1;i>=0;i--)if(terpilih.has(i))list.splice(i,1);
     change();
   },'danger');
   const batal=btn('Batal',()=>{mode=false;terpilih.clear();segarkan()});
 
-  const kartu=foto.map(f=>el('div',{className:'foto',onclick:()=>{
+  const kartu=list.map((p,i)=>el('div',{className:'kecil',onclick:()=>{
       if(!mode)return;
-      terpilih.has(f)?terpilih.delete(f):terpilih.add(f);
+      terpilih.has(i)?terpilih.delete(i):terpilih.add(i);
       segarkan();
     }},
-    el('img',{onload:ukur,src:src(f.p),alt:'Foto '+(f.i+1),loading:'lazy'}),
-    ...(label&&f.nama?[el('span',{className:'asal',textContent:f.nama})]:[]),
-    btn('Hapus',()=>{
-      if(!confirm('Hapus foto ini?'))return;
-      f.list.splice(f.i,1);change();
-    },'danger')));
+    el('img',{src:src(p),alt:'Foto '+(i+1),loading:'lazy'})));
 
+  const ket=el('p',{className:'petunjuk'});
   const segarkan=()=>{
-    kartu.forEach((k,n)=>{
-      k.classList.toggle('memilih',mode);
-      k.classList.toggle('dipilih',terpilih.has(foto[n]));
-      k.querySelector('.danger').hidden=mode;
-    });
+    kartu.forEach((k,i)=>k.classList.toggle('dipilih',terpilih.has(i)));
     tambah.hidden=mode;
-    mulai.hidden=mode||!foto.length;
+    mulai.hidden=mode||!list.length;
     semua.hidden=hapus.hidden=batal.hidden=!mode;
     hapus.textContent='Hapus ('+terpilih.size+')';
     hapus.disabled=!terpilih.size;
+    ket.textContent=mode?'Klik foto untuk memilih.':list.length?'Tarik foto untuk mengatur urutan.':'';
   };
-  const wadah=el('div',{className:'photos'},...kartu);
-  if(urut)geser(wadah,'.foto',(d,k)=>{tukar(urut,d,k);render()},()=>!mode);
+  const wadah=el('div',{className:'mini'},...kartu);
+  geser(wadah,'.kecil',(d,k)=>{tukar(list,d,k);render()},()=>!mode);
   segarkan();
-  return el('div',{},el('div',{className:'aksi bar'},tambah,mulai,semua,hapus,batal),wadah);
-}
-
-function photos(list){
-  return daftarFoto(list.map((p,i)=>({list,p,i})),list,list);
+  return el('div',{},el('div',{className:'aksi bar'},tambah,mulai,semua,hapus,batal),ket,wadah);
 }
 
 function kegiatan(){
@@ -311,16 +296,37 @@ function beranda(s){
 }
 
 let saring=0;
+document.head.append(el('style',{textContent:
+  '.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}'+
+  '.kecil{position:relative;aspect-ratio:1;cursor:pointer;border-radius:10px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'+
+  '.kecil img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}'+
+  '.kecil span{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 12px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 6px;border-radius:5px;background:#000a;color:#fff;font-size:11px}'+
+  '.kecil.dipilih{outline:3px solid #d9691c;outline-offset:2px}'+
+  '.kecil.dipilih::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;line-height:24px;border-radius:50%;background:#d9691c;color:#fff;text-align:center;font-weight:700}'}));
 
 function galeriAdmin(){
   const grup=[...data.activities.map(a=>({nama:a.name,list:a.photos})),{nama:'Lainnya',list:data.gallery}];
   if(saring>grup.length)saring=0;
   const satu=grup[saring-1];
-  const foto=(satu?[satu]:grup).flatMap(g=>g.list.map((p,i)=>({list:g.list,nama:g.nama,p,i})));
-  const tab=['Semua',...grup.map(g=>g.nama)].map((n,i)=>btn(n,()=>{saring=i;render()},i===saring?'on':''));
-  return [el('div',{className:'tabs'},...tab),
-    daftarFoto(foto,(satu||grup[grup.length-1]).list,satu&&satu.list,!satu)];
-}
+  const foto=(satu?[satu]:grup).flatMap(g=>g.list.map((p,i)=>({g,p,i})));
+  const terpilih=new Set();
+  let mode=false;
+
+  const tambah=pilih('+ Tambah foto',p=>(satu||grup[grup.length-1]).list.push(p),true);
+  const mulai=btn('Pilih',()=>{mode=true;segarkan()});
+  const semua=btn('Pilih semua',()=>{foto.forEach(f=>terpilih.add(f));segarkan()});
+  const hapus=btn('Hapus',()=>{
+    if(!confirm('Hapus '+terpilih.size+' foto?'))return;
+    [...terpilih].sort((a,b)=>b.i-a.i).forEach(f=>f.g.list.splice(f.i,1));
+    change();
+  },'danger');
+  const batal=btn('Batal',()=>{mode=false;terpilih.clear();segarkan()});
+
+  const kartu=foto.map(f=>el('div',{className:'kecil',onclick:()=>{
+      if(!mode)return;
+      terpilih.has(f)?terpilih.delete(f):terpilih.add(f);
+      segarkan();
+    }},
     el('img',{src:src(f.p),alt:'Foto '+f.g.nama,loading:'lazy'}),
     ...(satu?[]:[el('span',{textContent:f.g.nama})])));
 
@@ -363,4 +369,68 @@ function render(){
   };
   $('app').replaceChildren(el('h1',{textContent:open&&tab==='Kegiatan'?open.name:tab}),
     el('p',{className:'bantu',textContent:bantu[tab]+' Perubahan tersimpan otomatis.'}),...body);
+}
+/* ===== Tambahan: foto dokumentasi dan galeri ===== */
+var saring=0;
+document.head.append(el('style',{textContent:
+  '.photos>.foto{flex-basis:calc(var(--r,1.33)*240px)}'+
+  '.photos .asal{font-size:13px;color:#5d6152}'}));
+
+function daftarFoto(foto,tujuan,urut,label){
+  const terpilih=new Set();
+  let mode=false;
+  const tambah=pilih('+ Tambah foto',p=>tujuan.push(p),true);
+  const mulai=btn('Pilih',()=>{mode=true;segarkan()});
+  const semua=btn('Pilih semua',()=>{foto.forEach(f=>terpilih.add(f));segarkan()});
+  const hapus=btn('Hapus',()=>{
+    if(!confirm('Hapus '+terpilih.size+' foto?'))return;
+    [...terpilih].sort((a,b)=>b.i-a.i).forEach(f=>f.list.splice(f.i,1));
+    change();
+  },'danger');
+  const batal=btn('Batal',()=>{mode=false;terpilih.clear();segarkan()});
+
+  const kartu=foto.map(f=>el('div',{className:'foto',onclick:()=>{
+      if(!mode)return;
+      terpilih.has(f)?terpilih.delete(f):terpilih.add(f);
+      segarkan();
+    }},
+    el('img',{onload:ukur,src:src(f.p),alt:'Foto '+(f.i+1),loading:'lazy'}),
+    ...(label?[el('span',{className:'asal',textContent:f.nama})]:[]),
+    btn('Hapus',()=>{
+      if(!confirm('Hapus foto ini?'))return;
+      f.list.splice(f.i,1);change();
+    },'danger')));
+
+  const segarkan=()=>{
+    kartu.forEach((k,n)=>{
+      k.classList.toggle('memilih',mode);
+      k.classList.toggle('dipilih',terpilih.has(foto[n]));
+      k.querySelector('.danger').hidden=mode;
+    });
+    tambah.hidden=mode;
+    mulai.hidden=mode||!foto.length;
+    semua.hidden=hapus.hidden=batal.hidden=!mode;
+    hapus.textContent='Hapus ('+terpilih.size+')';
+    hapus.disabled=!terpilih.size;
+  };
+  const wadah=el('div',{className:'photos'},...kartu);
+  if(urut)geser(wadah,'.foto',(d,k)=>{tukar(urut,d,k);render()},()=>!mode);
+  segarkan();
+  return el('div',{},el('div',{className:'aksi bar'},tambah,mulai,semua,hapus,batal),wadah);
+}
+
+function galeriAdmin(){
+  const grup=[...data.activities.map(a=>({nama:a.name,list:a.photos})),{nama:'Lainnya',list:data.gallery}];
+  if(saring>grup.length)saring=0;
+  const satu=grup[saring-1];
+  const foto=(satu?[satu]:grup).flatMap(g=>g.list.map((p,i)=>({list:g.list,nama:g.nama,p,i})));
+  const tab=['Semua',...grup.map(g=>g.nama)].map((n,i)=>btn(n,()=>{saring=i;render()},i===saring?'on':''));
+  return el('div',{},el('div',{className:'tabs'},...tab),
+    daftarFoto(foto,(satu||grup[grup.length-1]).list,satu&&satu.list,!satu));
+}
+
+// menggantikan photos() yang lama
+function photos(list){
+  if(list===data.gallery)return galeriAdmin();
+  return daftarFoto(list.map((p,i)=>({list,p,i})),list,list);
 }
