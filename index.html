@@ -205,6 +205,17 @@ header{z-index:50;transform:translateZ(0)}
   .ig:hover,.ig:active,.ig:focus{color:#f4f0e2;transform:none}
 }
 .viewer .v-bar b{display:none!important}
+/* ===== Preview lebih besar, foto/video vertikal utuh ===== */
+.galeri.geser .foto{min-width:0}
+.galeri.geser .foto video{width:auto!important;max-width:100%}
+.viewer .v-count:empty{display:none}
+.v-bar{padding:8px 12px}
+.v-stage{inset:4px 72px;touch-action:pan-x pan-y}
+@media(max-width:600px){
+  .galeri.geser .foto{height:240px;max-width:85%}
+  .v-stage{inset:0 0 72px}
+  .v-stage img,.v-stage video{border-radius:0!important}
+}
 </style>
 </head>
 <body>
@@ -514,6 +525,43 @@ function pasangVideo(img){
 new MutationObserver(()=>document.querySelectorAll('.foto img,.viewer img').forEach(pasangVideo))
   .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
 document.querySelectorAll('.foto img').forEach(pasangVideo);
+/* ===== Zoom cubit di preview ===== */
+{
+  let cubit=null;
+  const jarak=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  const normal=img=>{img.removeAttribute('style');img.classList.remove('besar');delete img.dataset.cubit};
+  addEventListener('touchstart',e=>{
+    const img=e.target.closest('.v-stage')?.querySelector('img');
+    if(!img||!img.offsetWidth||e.touches.length!==2)return;
+    if(!img.classList.contains('besar'))img.dataset.dasar=img.offsetWidth;
+    cubit={img,d:jarak(e.touches),w:img.offsetWidth};
+  },{passive:true});
+  addEventListener('touchmove',e=>{
+    if(!cubit||e.touches.length!==2)return;
+    e.preventDefault();
+    const{img,d,w}=cubit,dasar=+img.dataset.dasar||w;
+    const baru=Math.min(dasar*4,w*jarak(e.touches)/d);
+    if(baru<=dasar*1.02)return normal(img);
+    img.style.maxWidth=img.style.maxHeight='none';
+    img.style.width=baru+'px';
+    img.classList.add('besar');
+    img.dataset.cubit=1;
+  },{passive:false});
+  // saat sedang zoom, geser jari tidak pindah foto
+  addEventListener('touchend',e=>{
+    const img=e.target.closest('.v-stage')?.querySelector('img');
+    if(!img)return;
+    if(cubit||img.classList.contains('besar'))e.stopPropagation();
+    if(!e.touches.length)cubit=null;
+  },true);
+  // ketuk sekali setelah cubit: kembali ke ukuran awal
+  addEventListener('click',e=>{
+    const img=e.target;
+    if(!img.matches('.v-stage img')||!img.dataset.cubit||!img.style.width)return;
+    e.stopPropagation();
+    normal(img);
+  },true);
+}
 </script>
 </body>
 </html>
