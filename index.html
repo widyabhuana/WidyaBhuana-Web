@@ -437,7 +437,7 @@ function gabung(s){
 }
 
 function tampilkan(data){
-  const s=data.site,act=data.activities,p=halaman==='kegiatan'||halaman==='galeri'?halaman:null,a=act.find(x=>x.id===halaman);  const semua=[...act.flatMap(x=>[x.cover,...x.photos]),...data.gallery].filter(Boolean);
+  const s=data.site,act=data.activities,p=halaman==='kegiatan'||halaman==='galeri'?halaman:null,a=act.find(x=>x.id===halaman);  const semua=[...data.gallery,...[...act].sort((a,b)=>a.name.localeCompare(b.name)).flatMap(x=>x.photos)].filter(Boolean);
   let isi;
   if(a){
     const list=[a.cover,...a.photos].filter(Boolean),cover=gambar(a.cover);
