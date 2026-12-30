@@ -384,7 +384,34 @@ function tombolFoto(list,i){
   b.onclick=()=>buka(list,i);
   return b;
 }
-// Tombol panah, muncul hanya kalau foto lebih banyak dari lebar layar
+
+// Galeri geser: diseret pakai mouse, di HP cukup swipe
+function deret(strip){
+  let x0=null,s0=0,diseret=false;
+  strip.onpointerdown=e=>{
+    diseret=false;
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    x0=e.clientX;
+    s0=strip.scrollLeft;
+  };
+  addEventListener('pointermove',e=>{
+    if(x0===null)return;
+    const jarak=e.clientX-x0;
+    if(Math.abs(jarak)>5){diseret=true;strip.classList.add('diseret')}
+    if(diseret)strip.scrollLeft=s0-jarak;
+  });
+  const lepas=()=>{x0=null;strip.classList.remove('diseret')};
+  addEventListener('pointerup',lepas);
+  addEventListener('pointercancel',lepas);
+  // setelah menyeret, foto jangan ikut terbuka
+  strip.addEventListener('click',e=>{
+    if(diseret){e.preventDefault();e.stopPropagation();diseret=false}
+  },true);
+  // cegah gambar "terangkat" saat diseret
+  strip.ondragstart=e=>e.preventDefault();
+  return el('div',{},strip);
+}
+
 const galeri=(list,geser)=>el('div',{class:geser?'galeri geser':'galeri'},list.length
   ?list.map((p,i)=>tombolFoto(list,i))
   :[1,2,3,4].map(()=>el('div',{class:'foto kosong muncul'})));
