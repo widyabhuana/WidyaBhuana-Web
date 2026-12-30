@@ -108,9 +108,19 @@ details::details-content{height:0;overflow:clip;transition:height .4s ease,conte
 details[open]::details-content{height:auto}
 details[open] p{animation:turun .4s ease}
 @keyframes turun{from{opacity:0;transform:translateY(-6px)}}
-/* Deretan foto geser ke samping */
-.galeri.geser{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(72%,300px);overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 24px;scroll-padding-inline:4px;-webkit-overflow-scrolling:touch}
+/* Deretan foto geser ke samping: foto selalu utuh */
+.galeri.geser{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.galeri.geser::-webkit-scrollbar{display:none}
 .geser>*{scroll-snap-align:start}
+.galeri.geser .foto:hover,.galeri.geser .foto:focus-visible{transform:none;box-shadow:none}
+.galeri.geser .foto{box-shadow:none}
+.galeri.geser .foto:focus-visible{outline:3px solid #d9691c;outline-offset:-3px}
+.nav-geser{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.nav-geser[hidden]{display:none}
+.panah{width:40px;height:40px;border:1px solid #d9d3c1;border-radius:50%;background:none;transition:background .2s,color .2s}
+.panah:hover{background:#1c2b16;color:#f4f0e2}
+@media(max-width:900px){.galeri.geser{grid-auto-columns:calc((100% - 24px)/3)}}
+@media(max-width:600px){.galeri.geser{grid-auto-columns:calc((100% - 12px)/2)}}
 /* Penampil foto */
 dialog{padding:0;max-width:96vw}
 .bingkai{width:92vw;max-height:76vh;overflow:auto;margin-bottom:12px}
@@ -223,6 +233,17 @@ function tombolFoto(list,i){
   b.onclick=()=>buka(list,i);
   return b;
 }
+// Tombol panah, muncul hanya kalau foto lebih banyak dari lebar layar
+function deret(strip){
+  const panah=(teks,arah,label)=>{
+    const b=el('button',{class:'panah','aria-label':label},teks);
+    b.onclick=()=>strip.scrollBy({left:arah*(strip.clientWidth+12),behavior:'smooth'});
+    return b;
+  };
+  const nav=el('div',{class:'nav-geser'},panah('←',-1,'Foto sebelumnya'),panah('→',1,'Foto berikutnya'));
+  new ResizeObserver(()=>{nav.hidden=strip.scrollWidth<=strip.clientWidth+1}).observe(strip);
+  return el('div',{},strip,nav);
+}
 const galeri=(list,geser)=>el('div',{class:geser?'galeri geser':'galeri'},list.length
   ?list.map((p,i)=>tombolFoto(list,i))
   :[1,2,3,4].map(()=>el('div',{class:'foto kosong muncul'})));
@@ -268,7 +289,7 @@ function tampilkan(data){
       el('div',{class:'tabs'},act.map(x=>el('a',x===a?{href:'/?k='+x.id,'aria-current':'page'}:{href:'/?k='+x.id},x.name))),
       el('div',{class:'dua'},cover,el('div',{},el('h2',{},'Tentang kegiatan'),el('p',{},a.intro),
         a.items.map((i,n)=>el('details',n?{name:'sub'}:{name:'sub',open:''},el('summary',{},i.name),el('p',{},i.desc))))),
-      kepala('Dokumentasi'),galeri(a.photos.filter(Boolean),true))];
+      kepala('Dokumentasi'),deret(galeri(a.photos.filter(Boolean),true)))];
   }else if(p==='kegiatan'){
     isi=[judul('Kegiatan'),el('section',{class:'wrap sec'},el('div',{class:'tabs'}),kartu(act))];
   }else if(p==='galeri'){
@@ -290,7 +311,7 @@ function tampilkan(data){
     isi=[hero(s),
       el('section',{class:'wrap tentang muncul'},el('div',{},el('h2',{},s.aboutTitle),el('small',{},'IDB Bali · Sejak 2015')),el('p',{},s.about)),
       el('section',{class:'wrap sec'},kepala('Kegiatan'),kartu(act)),
-      el('section',{class:'wrap sec'},kepala('Galeri',el('a',{href:'/?p=galeri'},'Buka galeri →')),galeri(semua.slice(0,8),true)),
+      el('section',{class:'wrap sec'},kepala('Galeri',el('a',{href:'/?p=galeri'},'Buka galeri →')),deret(galeri(semua.slice(0,8),true))),
       gabung(s)];
   }
   app.append(...isi);
