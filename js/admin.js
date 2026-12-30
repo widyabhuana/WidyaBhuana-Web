@@ -92,23 +92,35 @@ function pilih(teks,pasang,banyak,className='main'){
 
 const petunjuk=t=>el('p',{className:'petunjuk',textContent:t});
 
+// Gambar yang bisa diklik (tanpa tulisan tombol)
+const gambarKlik=(url,label,onclick)=>el('button',{type:'button',className:'klik',onclick,ariaLabel:label,title:label},
+  el('img',{src:url,alt:label}));
+
+// Klik gambar = langsung pilih foto baru
+function gantiFoto(url,label,pasang,className){
+  const f=el('input',{type:'file',accept:'image/*',hidden:true,
+    onchange:e=>{upload([...e.target.files],pasang);e.target.value=''}});
+  return el('div',{className},gambarKlik(url,label,()=>f.click()),f);
+}
+
 // Kotak untuk satu gambar utama
 function utama(judul,ket,o,k,kosong){
   return box(judul,petunjuk(ket),
-    el('img',{className:'utama',src:o[k]?src(o[k]):kosong,alt:judul}),
-    el('div',{className:'aksi'},
-      pilih(o[k]?'📷 Ganti foto':'📷 Pilih foto',p=>o[k]=p),
-      ...(o[k]?[btn('Hapus foto',()=>{if(confirm('Hapus foto ini dari web?')){o[k]='';change()}},'danger')]:[])));
+    gantiFoto(o[k]?src(o[k]):kosong,'Klik untuk ganti gambar',p=>o[k]=p,'utama'),
+    ...(o[k]?[el('div',{className:'aksi'},
+      btn('Hapus foto',()=>{if(confirm('Hapus foto ini dari web?')){o[k]='';change()}},'danger'))]:[]));
 }
 
-function photos(list,a){
+// Smart ratio: lebar tiap foto mengikuti bentuk aslinya
+const ukur=e=>{const i=e.target;i.closest('.foto').style.setProperty('--r',i.naturalWidth/i.naturalHeight)};
+
+function photos(list){
   return el('div',{className:'photos'},
-    ...list.map((p,i)=>el('div',{},
-      el('img',{src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
-      ...(a?[btn(a.cover===p?'✓ Foto utama':'Jadikan foto utama',()=>{a.cover=p;change()},a.cover===p?'main':'')]:[]),
+    ...list.map((p,i)=>el('div',{className:'foto'},
+      el('img',{onload:ukur,src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
       btn('Hapus',()=>{
         if(!confirm('Hapus foto ini?'))return;
-        list.splice(i,1);if(a&&a.cover===p)a.cover='';change();
+        list.splice(i,1);change();
       },'danger'))),
     pilih('+ Tambah foto',p=>list.push(p),true,'tambah'));
 }
@@ -119,16 +131,10 @@ function kegiatan(){
     const q=cari.toLowerCase();
     const hasil=data.activities.filter(a=>
       [a.name,a.intro,...a.items.flatMap(i=>[i.name,i.desc])].join(' ').toLowerCase().includes(q));
-    list.replaceChildren(...hasil.map(a=>{
-      const foto=a.cover||a.photos[0];
-      return el('article',{},
-        el('img',{src:foto?src(foto):DUMMY,alt:''}),
-        el('b',{textContent:a.name}),
-        el('span',{textContent:a.intro}),
-        el('div',{className:'aksi'},
-          pilih('📷 Ganti foto',p=>a.cover=p),
-          btn('✏️ Ubah isi',()=>go('Kegiatan',a))));
-    }));
+    list.replaceChildren(...hasil.map(a=>el('article',{},
+      gambarKlik(a.cover?src(a.cover):DUMMY,'Ubah '+a.name,()=>go('Kegiatan',a)),
+      el('b',{textContent:a.name}),
+      el('span',{textContent:a.intro}))));
     if(!hasil.length)list.append('Tidak ditemukan.');
   };
   draw();
@@ -149,15 +155,13 @@ function aktivitas(a,it,i){
 }
 
 function detail(a){
-  const foto=a.cover||a.photos[0];
   return [
     el('div',{className:'tabs'},...data.activities.map(x=>btn(x.name,()=>go('Kegiatan',x),x===a?'on':''))),
     el('div',{className:'dua'},
       el('div',{},
-        el('img',{className:'sampul',src:foto?src(foto):DUMMY,alt:'Foto utama'}),
-        el('div',{className:'aksi'},
-          pilih('📷 Ganti foto utama',p=>a.cover=p),
-          ...(a.cover?[btn('Hapus foto utama',()=>{if(confirm('Hapus foto utama?')){a.cover='';change()}},'danger')]:[]))),
+        gantiFoto(a.cover?src(a.cover):DUMMY,'Klik untuk ganti cover',p=>a.cover=p,'sampul'),
+        ...(a.cover?[el('div',{className:'aksi'},
+          btn('Hapus cover',()=>{if(confirm('Hapus cover?')){a.cover='';change()}},'danger'))]:[])),
       el('div',{},
         el('h2',{textContent:'Tentang kegiatan'}),
         input('Nama kegiatan',a.name||'',e=>{a.name=e.target.value;$('app').querySelector('h1').textContent=a.name;touch()}),
@@ -166,7 +170,7 @@ function detail(a){
         el('div',{className:'aksi'},
           btn('+ Tambah aktivitas',()=>{const it={name:'',desc:''};a.items.push(it);terbuka.add(it);change()})))),
     el('h2',{className:'kepala',textContent:'Dokumentasi'}),
-    photos(a.photos,a)
+    photos(a.photos)
   ];
 }
 
@@ -194,8 +198,8 @@ function render(){
     :tab==='Beranda'?beranda(s)
     :[box('Kontak',petunjuk('Nomor ini dipakai tombol Hubungi Kami di web.'),field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
   const bantu={
-    Beranda:'Ubah gambar dan tulisan di halaman depan.',
-    Kegiatan:open?'Susunannya sama dengan di web. Tekan bagian yang mau diubah.':'Tekan "Ganti foto" untuk mengganti foto kartu, atau "Ubah isi" untuk tulisan dan dokumentasi.',
+    Beranda:'Klik gambar untuk menggantinya, atau ubah tulisan di bawahnya.',
+    Kegiatan:open?'Klik cover untuk menggantinya. Foto dokumentasi terpisah, ada di bagian bawah.':'Klik cover kegiatan untuk mengubah cover, tulisan, dan dokumentasi.',
     Galeri:'Tambah atau hapus foto galeri.',
     Kontak:'Ubah nomor WhatsApp, Instagram, dan email.'
   };
