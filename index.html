@@ -7,6 +7,7 @@
 <script>history.scrollRestoration='manual'</script>
 <title>Mapala Widya Bhuana</title>
 <link rel="icon">
+<img src="data:image/webp;base64,ISI_HASILNYA" alt="" width="40" height="40" decoding="sync">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=block">
 <style>
 /* ===== Dasar ===== */
@@ -242,7 +243,7 @@ main{min-height:100vh}
 const app=document.getElementById('app'),q=new URLSearchParams(location.search),ps={passive:true};
 const halaman=q.get('k')||q.get('p')||decodeURIComponent(location.pathname.replace(/^\/|\/$/g,''));
 if(q.get('k')||q.get('p'))history.replaceState(null,'','/'+halaman+location.hash);
-document.querySelector('.brand img').src=document.querySelector('link[rel=icon]').href=LOGO;
+document.querySelector('link[rel=icon]').href=LOGO;
 
 function el(tag,attrs,...kids){
   const n=document.createElement(tag);
