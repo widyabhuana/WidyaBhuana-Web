@@ -1,6 +1,6 @@
 const sb=supabase.createClient(URL_SB,'sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
 const $=id=>document.getElementById(id);
-let data,tab='Kegiatan',open=null,cari='',busy=false,version=0,saved=0,timer,jeda,menyimpan=false;
+let data,tab='Kegiatan',open=null,cari='',busy=false,version=0,saved=0,timer,jeda,menyimpan=false,seret=false;
 
 const say=(t,hilang)=>{clearTimeout(timer);$('msg').textContent=t;if(hilang)timer=setTimeout(()=>say(''),4000)};
 const info=t=>$('state').textContent=t;
@@ -27,6 +27,82 @@ const input=(label,value,oninput,long)=>el('label',{},label,el(long?'textarea':'
 const field=(label,o,k,long)=>input(label,o[k]||'',e=>{o[k]=e.target.value;touch()},long);
 const box=(t,...kids)=>el('section',{className:'box'},el('h3',{textContent:t}),...kids);
 const go=(t,a=null)=>{tab=t;open=a;history.pushState({tab:t,id:a&&a.id},'');render();scrollTo(0,0)};
+
+// Geser urutan: tekan, tarik, lepas
+document.head.append(el('style',{textContent:
+  '.list>article,.photos>.foto{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}'+
+  '.angkat{position:relative;z-index:4;opacity:.92;cursor:grabbing!important}'+
+  '.angkat img{box-shadow:0 24px 44px #1a201455!important}'}));
+addEventListener('touchmove',e=>{if(seret)e.preventDefault()},{passive:false});
+
+const tukar=(list,dari,ke)=>{list.splice(ke,0,...list.splice(dari,1));touch()};
+
+function geser(wadah,sel,pindah,boleh=()=>true){
+  const items=()=>[...wadah.children].filter(c=>c.matches(sel));
+  wadah.addEventListener('dragstart',e=>e.preventDefault());
+  wadah.addEventListener('contextmenu',e=>{if(e.target.closest(sel))e.preventDefault()});
+  wadah.addEventListener('pointerdown',e=>{
+    const it=e.target.closest(sel);
+    if(!it||e.button||!e.isPrimary||seret||e.target.closest('.danger')||!boleh())return;
+    const sentuh=e.pointerType!=='mouse',x0=e.clientX,y0=e.clientY;
+    let x=x0,y=y0,ox,oy,awal,terakhir,tunggu,aktif=false;
+    const ikut=()=>{
+      it.style.transform='';
+      const r=it.getBoundingClientRect();
+      it.style.transform=`translate(${x-ox-r.left}px,${y-oy-r.top}px) scale(1.04)`;
+    };
+    const mulai=()=>{
+      const r=it.getBoundingClientRect();
+      ox=x0-r.left;oy=y0-r.top;awal=items().indexOf(it);
+      aktif=seret=true;it.classList.add('angkat');ikut();
+    };
+    const gerak=v=>{
+      if(v.pointerId!==e.pointerId)return;
+      x=v.clientX;y=v.clientY;
+      if(!aktif){
+        const jauh=Math.hypot(x-x0,y-y0);
+        if(sentuh){if(jauh>8)selesai(v)}else if(jauh>6)mulai();
+        return;
+      }
+      if(y<150)scrollBy(0,-12);else if(y>innerHeight-70)scrollBy(0,12);
+      ikut();
+      const t=items().find(c=>{
+        if(c===it)return false;
+        const r=c.getBoundingClientRect();
+        return x>r.left&&x<r.right&&y>r.top&&y<r.bottom;
+      });
+      if(!t){terakhir=null;return}
+      if(t===terakhir||t.getAnimations().length)return;
+      terakhir=t;
+      const lain=items().filter(c=>c!==it),lama=lain.map(c=>c.getBoundingClientRect()),urut=items();
+      wadah.insertBefore(it,urut.indexOf(it)<urut.indexOf(t)?t.nextSibling:t);
+      lain.forEach((c,i)=>{
+        const r=c.getBoundingClientRect(),dx=lama[i].left-r.left,dy=lama[i].top-r.top;
+        if(dx||dy)c.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:220,easing:'ease'});
+      });
+      ikut();
+    };
+    const selesai=v=>{
+      if(v.pointerId!==e.pointerId)return;
+      clearTimeout(tunggu);
+      removeEventListener('pointermove',gerak);
+      removeEventListener('pointerup',selesai);
+      removeEventListener('pointercancel',selesai);
+      if(!aktif)return;
+      seret=false;it.classList.remove('angkat');it.style.transform='';
+      // supaya setelah digeser tidak ikut terklik
+      const tahan=c=>{c.stopPropagation();c.preventDefault()};
+      addEventListener('click',tahan,{capture:true,once:true});
+      setTimeout(()=>removeEventListener('click',tahan,{capture:true}),50);
+      const ke=items().indexOf(it);
+      if(ke!==awal)pindah(awal,ke);
+    };
+    addEventListener('pointermove',gerak);
+    addEventListener('pointerup',selesai);
+    addEventListener('pointercancel',selesai);
+    if(sentuh)tunggu=setTimeout(mulai,300);
+  });
+}
 
 addEventListener('click',()=>{
   if(history.state)return;
@@ -115,14 +191,16 @@ function utama(judul,ket,o,k,kosong){
 const ukur=e=>{const i=e.target;i.closest('.foto').style.setProperty('--r',i.naturalWidth/i.naturalHeight)};
 
 function photos(list){
-  return el('div',{className:'photos'},
+  const wadah=el('div',{className:'photos'},
     ...list.map((p,i)=>el('div',{className:'foto'},
       el('img',{onload:ukur,src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
       btn('Hapus',()=>{
         if(!confirm('Hapus foto ini?'))return;
-        list.splice(i,1);change();
+        list.splice(list.indexOf(p),1);change();
       },'danger'))),
     pilih('+ Tambah foto',p=>list.push(p),true,'tambah'));
+  geser(wadah,'.foto',(d,k)=>tukar(list,d,k));
+  return wadah;
 }
 
 function kegiatan(){
@@ -138,6 +216,8 @@ function kegiatan(){
     if(!hasil.length)list.append('Tidak ditemukan.');
   };
   draw();
+  // urutan hanya bisa digeser saat kotak cari kosong
+  geser(list,'article',(d,k)=>tukar(data.activities,d,k),()=>!cari);
   return [el('input',{type:'search',placeholder:'Cari kegiatan...',ariaLabel:'Cari kegiatan',value:cari,
     oninput:e=>{cari=e.target.value;draw()}}),list];
 }
@@ -194,13 +274,13 @@ function render(){
     }));
   const s=data.site;
   const body=tab==='Kegiatan'?(open?detail(open):kegiatan())
-    :tab==='Galeri'?[box('Foto galeri',petunjuk('Tampil di menu Galeri dan bagian Galeri di beranda.'),photos(data.gallery))]
+    :tab==='Galeri'?[box('Foto galeri',petunjuk('Tampil di menu Galeri dan bagian Galeri di beranda. Tekan dan tarik foto untuk mengatur urutan.'),photos(data.gallery))]
     :tab==='Beranda'?beranda(s)
     :[box('Kontak',petunjuk('Nomor ini dipakai tombol Hubungi Kami di web.'),field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
   const bantu={
     Beranda:'Klik gambar untuk menggantinya, atau ubah tulisan di bawahnya.',
-    Kegiatan:open?'Klik cover untuk menggantinya. Foto dokumentasi terpisah, ada di bagian bawah.':'Klik cover kegiatan untuk mengubah cover, tulisan, dan dokumentasi.',
-    Galeri:'Tambah atau hapus foto galeri.',
+    Kegiatan:open?'Klik cover untuk menggantinya. Foto dokumentasi terpisah, ada di bagian bawah.':'Klik cover kegiatan untuk mengubah isinya. Tekan dan tarik kartu untuk mengatur urutan.',
+    Galeri:'Tambah, hapus, atau geser foto galeri.',
     Kontak:'Ubah nomor WhatsApp, Instagram, dan email.'
   };
   $('app').replaceChildren(el('h1',{textContent:open&&tab==='Kegiatan'?open.name:tab}),
