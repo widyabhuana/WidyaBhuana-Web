@@ -257,10 +257,13 @@ footer{padding-inline:max(40px,calc((100% - 1500px)/2 + 40px))}
   footer{padding-inline:24px}
 }
 
-/* layar sedang: teks kiri, logo kanan */
-@media(min-width:601px) and (max-width:900px){
-  .hero .wrap{flex-wrap:nowrap}
-  .hero .logo{order:0;margin-inline:0;flex:none;width:min(300px,38vw)}
+/* layar sedang: teks kiri, logo kanan, susunan teks tetap */
+@media(min-width:481px) and (max-width:900px){
+  .hero .wrap{flex-wrap:nowrap;gap:20px;padding-inline:24px}
+  .hero .teks{flex:1;min-width:0}
+  .hero h1{font-size:clamp(1.7rem,5.4vw,3.4rem);white-space:nowrap}
+  .hero .btn{white-space:nowrap;margin-right:4px;padding:10px 14px;font-size:13px}
+  .hero .logo{order:0;margin-inline:0;flex:none;width:min(300px,36vw)}
 }
 
 </style>
