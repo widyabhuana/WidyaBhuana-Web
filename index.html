@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f3ea">
+<script>history.scrollRestoration='manual'</script>
 <title>Mapala Widya Bhuana</title>
 <link rel="icon">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=block">
@@ -199,9 +201,15 @@ dialog.viewer::backdrop{background:transparent}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* header selalu di lapisan teratas */
+html{background:#f6f3ea;color-scheme:light}
+header{z-index:50;transform:translateZ(0)}
+
+/* HP: ikon Instagram tetap putih saat disentuh */
+.ig{-webkit-tap-highlight-color:transparent}
 @media(hover:none){
-  .topo.nyala,.topo.jalan{display:none}
-  dialog.viewer{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,16,10,.94)}
+  .ig:hover,.ig:active,.ig:focus{color:#f4f0e2;transform:none}
 }
 </style>
 </head>
