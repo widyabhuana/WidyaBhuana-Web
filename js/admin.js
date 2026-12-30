@@ -200,7 +200,7 @@ document.head.append(el('style',{textContent:
 function photos(list){
   const terpilih=new Set();
   let mode=false;
-  const tambah=pilih('+ Tambah foto',p=>list.push(p),true);
+  const tambah=pilih('+ Tambah',p=>list.push(p),true);
   const mulai=btn('Pilih',()=>{mode=true;segarkan()});
   const semua=btn('Pilih semua',()=>{list.forEach((p,i)=>terpilih.add(i));segarkan()});
   const hapus=btn('Hapus',()=>{
@@ -304,7 +304,7 @@ function galeriAdmin(){
   const terpilih=new Set();
   let mode=false;
 
-  const tambah=pilih('+ Tambah foto',p=>(satu||grup[grup.length-1]).list.push(p),true);
+  const tambah=pilih('+ Tambah',p=>(satu||grup[grup.length-1]).list.push(p),true);
   const mulai=btn('Pilih',()=>{mode=true;segarkan()});
   const semua=btn('Pilih semua',()=>{foto.forEach(f=>terpilih.add(f));segarkan()});
   const hapus=btn('Hapus',()=>{
@@ -371,7 +371,7 @@ document.head.append(el('style',{textContent:
 function daftarFoto(foto,tujuan,urut,label){
   const terpilih=new Set();
   let mode=false;
-  const tambah=pilih('+ Tambah foto',p=>tujuan.push(p),true);
+  const tambah=pilih('+ Tambah',p=>tujuan.push(p),true);
   const mulai=btn('Pilih',()=>{mode=true;segarkan()});
   const semua=btn('Pilih semua',()=>{foto.forEach(f=>terpilih.add(f));segarkan()});
   const hapus=btn('Hapus',()=>{
