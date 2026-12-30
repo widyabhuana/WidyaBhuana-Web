@@ -266,6 +266,21 @@ footer{padding-inline:max(40px,calc((100% - 1500px)/2 + 40px))}
   .hero .logo{order:0;margin-inline:0;flex:none;width:min(300px,36vw)}
 }
 
+/* === Perbaikan HP === */
+/* matikan transisi antarhalaman (penyebab tampilan tertimpa) */
+@view-transition{navigation:none}
+
+/* tanpa animasi muncul saat ganti kategori */
+.muncul{opacity:1;transform:none}
+
+/* layar sentuh: efek zoom tidak "nyangkut" */
+@media(hover:none){
+  .logo:hover{transform:none;box-shadow:0 28px 55px #0009,0 8px 18px #0007}
+  .logo:active{transform:scale(1.03)}
+  button.foto:hover,.galeri .foto:hover,.kartu a:hover .foto,.dua>.foto:hover{transform:none}
+  button.foto:hover img,.galeri .foto:hover img,.kartu a:hover .foto img{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -403,10 +418,13 @@ function buka(list,i){
 const gambar=path=>path
   ?el('div',{class:'foto'},el('img',{src:sumber(path),alt:'Foto kegiatan',loading:'lazy'}))
   :el('div',{class:'foto kosong'});
+const rasio={}; // bentuk foto yang sudah pernah dimuat
 function tombolFoto(list,i){
   const img=el('img',{src:sumber(list[i]),alt:'Foto '+(i+1),loading:'lazy'});
   const b=el('button',{type:'button',class:'foto muncul'},img);
-  img.onload=()=>b.style.setProperty('--r',img.naturalWidth/img.naturalHeight);
+  const src=sumber(list[i]);
+  if(rasio[src])b.style.setProperty('--r',rasio[src]);
+  img.onload=()=>{rasio[src]=img.naturalWidth/img.naturalHeight;b.style.setProperty('--r',rasio[src])};
   b.onclick=()=>buka(list,i);
   return b;
 }
@@ -517,6 +535,11 @@ function tampilkan(data){
   // tombol Daftar dan Bergabung sama-sama hanya meluncur ke bawah
   document.querySelectorAll('.nav-daftar,.ke-gabung').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();keGabung()}));
   if(location.hash==='#gabung')requestAnimationFrame(keGabung);
+  // halaman galeri dan kegiatan selalu mulai dari atas
+  else if(p||a){
+    history.scrollRestoration='manual';
+    requestAnimationFrame(()=>scrollTo({top:0,behavior:'instant'}));
+  }
   amati();
 }
 
