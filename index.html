@@ -316,8 +316,7 @@ function buka(list,i){
     i=(n+list.length)%list.length;
     z=1;img.removeAttribute('style');img.classList.remove('besar');
     img.src=asli.href=sumber(list[i]);
-    img.alt=nama.textContent='Foto '+(i+1);
-    hitung.textContent=(i+1)+' / '+list.length;
+    img.alt='Foto '+(i+1);
   };
   const tutup=tombol('←','Tutup',()=>d.close());
   tutup.style.order=1;
