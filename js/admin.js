@@ -491,3 +491,17 @@ addEventListener('drop',e=>{
 document.head.append(el('style',{textContent:
   '.lepas{position:fixed;inset:16px;z-index:9;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;border:2px dashed #d9691c;border-radius:14px;background:#f6f3eaee;color:#d9691c;font-size:18px;font-weight:700;pointer-events:none}'+
   '.photos video{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 14px 28px #1a201430}'}));
+/* ===== Tampilkan file video sebagai video ===== */
+function pasangVideo(img){
+  const u=img.getAttribute('src')||'';
+  if(!/\.(mp4|webm|mov)(\?|$)/i.test(u))return;
+  let v=img.nextElementSibling;
+  if(v&&v.tagName==='VIDEO')return;
+  img.style.display='none';
+  v=document.createElement('video');
+  v.src=u;v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;
+  v.onloadedmetadata=()=>v.closest('.foto')?.style.setProperty('--r',v.videoWidth/v.videoHeight);
+  img.after(v);
+}
+new MutationObserver(()=>document.querySelectorAll('.foto img').forEach(pasangVideo))
+  .observe(document.body,{subtree:true,childList:true});
