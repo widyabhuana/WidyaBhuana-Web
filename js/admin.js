@@ -426,3 +426,68 @@ function photos(list){
   if(list===data.gallery)return galeriAdmin();
   return daftarFoto(list.map((p,i)=>({list,p,i})),list,list);
 }
+/* ===== Video dan drag & drop ===== */
+var kirimFoto=kirim;
+kirim=async function(f){
+  if(!f.type.startsWith('video/'))return kirimFoto(f);
+  if(f.size>50*1024*1024)throw Error('video lebih dari 50 MB');
+  const ext=f.type==='video/webm'?'webm':f.type==='video/quicktime'?'mov':'mp4';
+  const name=crypto.randomUUID()+'.'+ext;
+  const{error}=await sb.storage.from('foto').upload(name,f,{contentType:f.type});
+  if(error)throw error;
+  return '/media/'+name;
+};
+
+upload=async function(files,pasang){
+  if(busy)return say('Tunggu unggahan sebelumnya selesai.',true);
+  if(!files.length)return;
+  busy=true;
+  let n=0,gagal=0,sebab='';
+  for(const f of files){
+    say('Mengunggah '+(++n)+' dari '+files.length+'...');
+    try{pasang(await kirim(f));version++}catch(e){gagal++;sebab=e.message}
+  }
+  busy=false;render();jadwal();
+  say((n-gagal)+' file terunggah'+(gagal?', '+gagal+' gagal: '+sebab:''),true);
+};
+
+var pilihAsli=pilih;
+pilih=function(...a){
+  const s=pilihAsli(...a);
+  s.querySelector('input').accept='image/*,video/*';
+  return s;
+};
+
+var sasaran=null,sembunyi;
+var daftarAsli=daftarFoto;
+daftarFoto=function(foto,tujuan,urut,label){
+  const wadah=daftarAsli(foto,tujuan,urut,label);
+  sasaran={wadah,tujuan};
+  return wadah;
+};
+
+var lepas=el('div',{className:'lepas',hidden:true});
+document.body.append(lepas);
+var bawaFile=e=>e.dataTransfer&&[...e.dataTransfer.types].includes('Files');
+addEventListener('dragover',e=>{
+  if(!bawaFile(e))return;
+  e.preventDefault();
+  if(!sasaran||!sasaran.wadah.isConnected)return;
+  const k=data.activities.find(a=>a.photos===sasaran.tujuan);
+  lepas.textContent='Lepas untuk menambah ke '+(k?k.name:'Galeri (Lainnya)');
+  lepas.hidden=false;
+  clearTimeout(sembunyi);
+  sembunyi=setTimeout(()=>lepas.hidden=true,150);
+});
+addEventListener('drop',e=>{
+  if(!bawaFile(e))return;
+  e.preventDefault();
+  lepas.hidden=true;
+  if(!sasaran||!sasaran.wadah.isConnected)return;
+  const tujuan=sasaran.tujuan;
+  upload([...e.dataTransfer.files].filter(f=>/^(image|video)\//.test(f.type)),p=>tujuan.push(p));
+});
+
+document.head.append(el('style',{textContent:
+  '.lepas{position:fixed;inset:16px;z-index:9;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;border:2px dashed #d9691c;border-radius:14px;background:#f6f3eaee;color:#d9691c;font-size:18px;font-weight:700;pointer-events:none}'+
+  '.photos video{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 14px 28px #1a201430}'}));
