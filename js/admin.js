@@ -190,17 +190,51 @@ function utama(judul,ket,o,k,kosong){
 // Smart ratio: lebar tiap foto mengikuti bentuk aslinya
 const ukur=e=>{const i=e.target;i.closest('.foto').style.setProperty('--r',i.naturalWidth/i.naturalHeight)};
 
+// Gaya untuk mode pilih foto
+document.head.append(el('style',{textContent:
+  '.bar{margin:0 0 20px}.bar button:disabled{opacity:.4;cursor:default}'+
+  '.photos>.foto.memilih{position:relative;cursor:pointer}'+
+  '.photos>.foto.dipilih{outline:3px solid #d9691c;outline-offset:4px;border-radius:10px}'+
+  '.foto.dipilih::after{content:"✓";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:#d9691c;color:#fff;text-align:center;line-height:30px;font-weight:700}'}));
+
 function photos(list){
-  const wadah=el('div',{className:'photos'},
-    ...list.map((p,i)=>el('div',{className:'foto'},
-      el('img',{onload:ukur,src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
-      btn('Hapus',()=>{
-        if(!confirm('Hapus foto ini?'))return;
-        list.splice(list.indexOf(p),1);change();
-      },'danger'))),
-    pilih('+ Tambah foto',p=>list.push(p),true,'tambah'));
-  geser(wadah,'.foto',(d,k)=>tukar(list,d,k));
-  return wadah;
+  const asal=[...list],terpilih=new Set();
+  let mode=false;
+  const items=asal.map((p,i)=>el('div',{className:'foto',onclick:()=>{
+      if(!mode)return;
+      terpilih.has(p)?terpilih.delete(p):terpilih.add(p);
+      segarkan();
+    }},
+    el('img',{onload:ukur,src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
+    btn('Hapus',()=>{
+      if(!confirm('Hapus foto ini?'))return;
+      list.splice(list.indexOf(p),1);change();
+    },'danger')));
+  const tambah=pilih('+ Tambah foto',p=>list.push(p),true,'tambah');
+  const mulai=btn('Pilih foto',()=>{mode=true;segarkan()});
+  const semua=btn('Pilih semua',()=>{asal.forEach(p=>terpilih.add(p));segarkan()});
+  const hapus=btn('Hapus',()=>{
+    if(!confirm('Hapus '+terpilih.size+' foto?'))return;
+    for(let i=list.length-1;i>=0;i--)if(terpilih.has(list[i]))list.splice(i,1);
+    change();
+  },'danger');
+  const batal=btn('Batal',()=>{mode=false;terpilih.clear();segarkan()});
+  const segarkan=()=>{
+    items.forEach((it,i)=>{
+      it.classList.toggle('memilih',mode);
+      it.classList.toggle('dipilih',terpilih.has(asal[i]));
+      it.querySelector('.danger').hidden=mode;
+    });
+    tambah.hidden=mode;
+    mulai.hidden=mode||!list.length;
+    semua.hidden=hapus.hidden=batal.hidden=!mode;
+    hapus.textContent='Hapus ('+terpilih.size+')';
+    hapus.disabled=!terpilih.size;
+  };
+  const wadah=el('div',{className:'photos'},...items,tambah);
+  geser(wadah,'.foto',(d,k)=>tukar(list,d,k),()=>!mode);
+  segarkan();
+  return el('div',{},el('div',{className:'aksi bar'},mulai,semua,hapus,batal),wadah);
 }
 
 function kegiatan(){
