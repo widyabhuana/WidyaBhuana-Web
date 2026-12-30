@@ -248,6 +248,15 @@ dialog.viewer::backdrop{background:transparent}
 .foto{box-shadow:0 4px 10px #1a201426}
 .hero,.judul{box-shadow:none}
 
+/* === Tampilan lebih lebar === */
+.wrap{max-width:1500px;padding-inline:40px}
+footer{padding-inline:max(40px,calc((100% - 1500px)/2 + 40px))}
+@media(min-width:901px){.galeri.geser .foto{height:300px}}
+@media(max-width:600px){
+  .wrap{padding-inline:24px}
+  footer{padding-inline:24px}
+}
+
 </style>
 </head>
 <body>
