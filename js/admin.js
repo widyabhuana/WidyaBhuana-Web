@@ -314,37 +314,44 @@ function galeriAdmin(){
   const satu=grup[saring-1];
   const foto=(satu?[satu]:grup).flatMap(g=>g.list.map((p,i)=>({g,p,i})));
   const terpilih=new Set();
+  let mode=false;
 
+  const tambah=pilih('+ Tambah foto',p=>(satu||grup[grup.length-1]).list.push(p),true);
+  const mulai=btn('Pilih',()=>{mode=true;segarkan()});
   const semua=btn('Pilih semua',()=>{foto.forEach(f=>terpilih.add(f));segarkan()});
   const hapus=btn('Hapus',()=>{
     if(!confirm('Hapus '+terpilih.size+' foto?'))return;
     [...terpilih].sort((a,b)=>b.i-a.i).forEach(f=>f.g.list.splice(f.i,1));
     change();
   },'danger');
-  const batal=btn('Batal',()=>{terpilih.clear();segarkan()});
-  const tambah=pilih('+ Tambah foto',p=>(satu||grup[grup.length-1]).list.push(p),true);
+  const batal=btn('Batal',()=>{mode=false;terpilih.clear();segarkan()});
 
   const kartu=foto.map(f=>el('div',{className:'kecil',onclick:()=>{
+      if(!mode)return;
       terpilih.has(f)?terpilih.delete(f):terpilih.add(f);
       segarkan();
     }},
     el('img',{src:src(f.p),alt:'Foto '+f.g.nama,loading:'lazy'}),
     ...(satu?[]:[el('span',{textContent:f.g.nama})])));
 
+  const petunjukPilih=el('p',{className:'petunjuk'});
   const segarkan=()=>{
     kartu.forEach((k,n)=>k.classList.toggle('dipilih',terpilih.has(foto[n])));
+    tambah.hidden=mode;
+    mulai.hidden=mode||!foto.length;
+    semua.hidden=hapus.hidden=batal.hidden=!mode;
     hapus.textContent='Hapus ('+terpilih.size+')';
-    hapus.hidden=batal.hidden=!terpilih.size;
-    semua.hidden=!foto.length;
+    hapus.disabled=!terpilih.size;
+    petunjukPilih.textContent=mode?'Klik foto untuk memilih.':satu?'Tarik foto untuk mengatur urutan.':'';
   };
   const wadah=el('div',{className:'mini'},...kartu);
-  if(satu)geser(wadah,'.kecil',(d,k)=>{tukar(satu.list,d,k);render()});
+  if(satu)geser(wadah,'.kecil',(d,k)=>{tukar(satu.list,d,k);render()},()=>!mode);
   segarkan();
 
   const tab=['Semua',...grup.map(g=>g.nama)].map((n,i)=>btn(n,()=>{saring=i;render()},i===saring?'on':''));
   return [el('div',{className:'tabs'},...tab),
-    el('div',{className:'aksi'},tambah,semua,hapus,batal),
-    el('p',{className:'petunjuk',textContent:'Klik foto untuk memilih.'+(satu?' Tarik untuk mengatur urutan.':'')}),
+    el('div',{className:'aksi bar'},tambah,mulai,semua,hapus,batal),
+    petunjukPilih,
     wadah];
 }
 function render(){
