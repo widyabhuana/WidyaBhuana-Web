@@ -10,24 +10,24 @@
     "whatsapp": "6285883517384", "instagram": "", "email": "", "campus": "", "heroImage": ""
   },
   "activities": [
-    { "id": "petualangan", "name": "Petualangan", "intro": "Belajar mengenal alam lewat perjalanan yang terencana dan aman.", "cover": "", "photos": [], "items": [
-      { "name": "Hutan Gunung", "desc": "Pendakian dan penjelajahan hutan." },
-      { "name": "Travelling", "desc": "Perjalanan untuk mengenal daerah dan masyarakatnya." } ] },
-    { "id": "olahraga-alam", "name": "Olahraga Alam", "intro": "Melatih fisik, mental, dan kerja sama di alam bebas.", "cover": "", "photos": [], "items": [
-      { "name": "Sport Climbing", "desc": "Latihan panjat tebing." },
-      { "name": "Arus Deras", "desc": "Olahraga di sungai berarus." } ] },
-    { "id": "konservasi", "name": "Konservasi", "intro": "Ikut menjaga dan melestarikan lingkungan.", "cover": "", "photos": [], "items": [
-      { "name": "Lingkungan Hidup", "desc": "Kegiatan pelestarian dan kepedulian lingkungan." } ] },
-    { "id": "sosial", "name": "Sosial", "intro": "Hadir dan bermanfaat bagi masyarakat.", "cover": "", "photos": [], "items": [
-      { "name": "Pengabdian Masyarakat", "desc": "Kegiatan bersama dan untuk masyarakat." },
-      { "name": "SAR", "desc": "Pencarian dan pertolongan." } ] },
-    { "id": "pendidikan", "name": "Pendidikan", "intro": "Proses pembinaan dari Calon Anggota hingga Anggota Tetap.", "cover": "", "photos": [], "items": [
-      { "name": "Pendidikan dan Latihan Dasar (BEOC)", "desc": "Syarat untuk menjadi Anggota Tetap." },
-      { "name": "Pelatihan dan Penelitian", "desc": "Mengasah pengetahuan dan keterampilan anggota." } ] },
-    { "id": "organisasi", "name": "Organisasi", "intro": "Menggerakkan roda organisasi.", "cover": "", "photos": [], "items": [
-      { "name": "Humas", "desc": "Hubungan dengan pihak dalam dan luar kampus." },
-      { "name": "Publikasi dan Dokumentasi", "desc": "Mengelola informasi dan dokumentasi kegiatan." },
-      { "name": "Dana Usaha", "desc": "Menggalang dana organisasi." } ] }
+    { "id": "petualangan", "name": "Petualangan", "intro": "Melangkah lebih jauh, mengenal alam lebih dekat. Setiap perjalanan kami rencanakan matang supaya seru, aman, dan penuh cerita.", "cover": "", "photos": [], "items": [
+      { "name": "Hutan Gunung", "desc": "Menyusuri jalur setapak, menembus rimbun hutan, dan mendaki hingga puncak. Di sini kesabaran dan kekompakan benar-benar diuji." },
+      { "name": "Travelling", "desc": "Menjelajah tempat baru, menyapa warga setempat, dan belajar dari budaya serta cerita di setiap daerah." } ] },
+    { "id": "olahraga-alam", "name": "Olahraga Alam", "intro": "Tempat menguji nyali dan tenaga. Alam menjadi arena untuk melatih fisik, mental, dan kerja sama tim.", "cover": "", "photos": [], "items": [
+      { "name": "Sport Climbing", "desc": "Satu pegangan, satu pijakan. Latihan memanjat yang mengasah kekuatan, fokus, dan keberanian." },
+      { "name": "Arus Deras", "desc": "Membaca arus, mendayung serempak, dan menaklukkan jeram. Satu perahu, satu irama." } ] },
+    { "id": "konservasi", "name": "Konservasi", "intro": "Mencintai alam berarti ikut merawatnya. Aksi kecil yang konsisten untuk bumi yang tetap lestari.", "cover": "", "photos": [], "items": [
+      { "name": "Lingkungan Hidup", "desc": "Bergerak bersama menjaga kebersihan dan kelestarian alam, mulai dari sekitar kita." } ] },
+    { "id": "sosial", "name": "Sosial", "intro": "Ilmu dan tenaga kami tidak berhenti di gunung. Kami ingin hadir dan berguna bagi sesama.", "cover": "", "photos": [], "items": [
+      { "name": "Pengabdian Masyarakat", "desc": "Turun langsung, bekerja bersama warga, dan memberi manfaat nyata di tengah masyarakat." },
+      { "name": "SAR", "desc": "Sigap, tenang, dan terlatih. Bekal pencarian dan pertolongan saat ada yang membutuhkan." } ] },
+    { "id": "pendidikan", "name": "Pendidikan", "intro": "Setiap petualang tangguh berawal dari proses. Di sinilah Calon Anggota ditempa hingga menjadi Anggota Tetap.", "cover": "", "photos": [], "items": [
+      { "name": "Pendidikan dan Latihan Dasar (BEOC)", "desc": "Gerbang pertama menuju keluarga besar Widya Bhuana dan syarat untuk menjadi Anggota Tetap." },
+      { "name": "Pelatihan dan Penelitian", "desc": "Belajar tanpa henti untuk memperdalam ilmu dan mengasah keterampilan setiap anggota." } ] },
+    { "id": "organisasi", "name": "Organisasi", "intro": "Di balik setiap ekspedisi ada tim yang menjaga roda organisasi terus berputar.", "cover": "", "photos": [], "items": [
+      { "name": "Humas", "desc": "Wajah dan jembatan organisasi, menjalin relasi di dalam maupun di luar kampus." },
+      { "name": "Publikasi dan Dokumentasi", "desc": "Mengabadikan setiap langkah dan membagikan ceritanya kepada banyak orang." },
+      { "name": "Dana Usaha", "desc": "Ide kreatif yang menjadi bahan bakar agar setiap kegiatan bisa berjalan." } ] }
   ],
   "gallery": []
 }
