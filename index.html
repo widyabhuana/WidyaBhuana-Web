@@ -183,15 +183,24 @@ dialog.viewer::backdrop{background:transparent}
   .viewer .v-next{right:calc(50% - 56px)}
 }
 
-/* ↓↓↓ TEMPEL DI SINI ↓↓↓ */
-/* Posisi ikon tombol */
-.viewer .v-btn{display:flex!important;align-items:center;justify-content:center;padding:0!important;line-height:1!important}
-.viewer .v-btn>*{display:block;margin:0!important;line-height:1}
-.viewer .v-btn svg{width:20px;height:20px}
-.viewer .v-nav{padding-bottom:4px!important}
-/* ↑↑↑ SAMPAI SINI ↑↑↑ */
+/* Ikon tombol penampil */
+.viewer .v-btn{display:flex!important;align-items:center;justify-content:center;padding:0!important}
+.viewer .v-nav{padding-bottom:0!important}
 
-</style>
+.viewer .v-bar .v-btn:first-child,.viewer .v-prev,.viewer .v-next{font-size:0!important}
+.viewer .v-bar .v-btn:first-child>*,.viewer .v-prev>*,.viewer .v-next>*{display:none!important}
+
+.viewer .v-bar .v-btn:first-child::before,.viewer .v-prev::before,.viewer .v-next::before{
+  content:"";width:22px;height:22px;background:currentColor;
+  -webkit-mask:var(--ikon) center/contain no-repeat;mask:var(--ikon) center/contain no-repeat}
+
+/* tutup (X) */
+.viewer .v-bar .v-btn:first-child{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+/* sebelumnya */
+.viewer .v-prev{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 5l-7 7 7 7'/%3E%3C/svg%3E")}
+/* berikutnya */
+.viewer .v-next{--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E")}
+
 </style>
 </head>
 <body>
