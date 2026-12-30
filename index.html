@@ -568,6 +568,28 @@ document.querySelectorAll('.foto img').forEach(pasangVideo);
     normal(img);
   },true);
 }
+/* ===== Ukuran galeri langsung tetap ===== */
+{
+  let bentuk={};
+  try{bentuk=JSON.parse(localStorage.getItem('bentuk'))||{}}catch{}
+  const pasang=()=>document.querySelectorAll('.galeri .foto').forEach(k=>{
+    const r=bentuk[k.querySelector('img')?.getAttribute('src')];
+    if(r)k.style.setProperty('--r',r);
+  });
+  const ingat=(el,w,h)=>{
+    const k=el.closest('.galeri .foto');
+    if(!k||!w||!h)return;
+    bentuk[el.getAttribute('src')]=w/h;
+    k.style.setProperty('--r',w/h);
+    try{localStorage.setItem('bentuk',JSON.stringify(bentuk))}catch{}
+  };
+  document.addEventListener('load',e=>{
+    if(e.target.tagName==='IMG')ingat(e.target,e.target.naturalWidth,e.target.naturalHeight);
+  },true);
+  document.addEventListener('loadedmetadata',e=>ingat(e.target,e.target.videoWidth,e.target.videoHeight),true);
+  new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
+  pasang();
+}
 </script>
 </body>
 </html>
