@@ -7,6 +7,7 @@
 <script>history.scrollRestoration='manual'</script>
 <title>Mapala Widya Bhuana</title>
 <link rel="icon">
+main{min-height:100vh}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=block">
 <style>
 /* ===== Dasar ===== */
@@ -589,6 +590,22 @@ document.querySelectorAll('.foto img').forEach(pasangVideo);
   document.addEventListener('loadedmetadata',e=>ingat(e.target,e.target.videoWidth,e.target.videoHeight),true);
   new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
   pasang();
+}
+/* ===== Video hanya diputar saat terlihat ===== */
+{
+  const lihat=new IntersectionObserver(list=>list.forEach(x=>{
+    if(x.isIntersecting)x.target.play().catch(()=>{});
+    else x.target.pause();
+  }),{threshold:.25});
+  const atur=()=>document.querySelectorAll('.galeri video:not([data-hemat])').forEach(v=>{
+    v.dataset.hemat=1;
+    v.autoplay=false;
+    v.preload='metadata';
+    v.pause();
+    lihat.observe(v);
+  });
+  new MutationObserver(atur).observe(document.body,{childList:true,subtree:true});
+  atur();
 }
 </script>
 </body>
