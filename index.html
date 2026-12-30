@@ -176,6 +176,22 @@ dialog.viewer::backdrop{background:transparent}
   .viewer .v-prev{left:calc(50% - 56px)}
   .viewer .v-next{right:calc(50% - 56px)}
 }
+@media(max-width:600px){
+  .viewer .v-stage{inset:8px 8px 72px}
+  .viewer .v-nav{top:auto;bottom:12px;transform:none}
+  .viewer .v-prev{left:calc(50% - 56px)}
+  .viewer .v-next{right:calc(50% - 56px)}
+}
+
+/* ↓↓↓ TEMPEL DI SINI ↓↓↓ */
+/* Posisi ikon tombol */
+.viewer .v-btn{display:flex!important;align-items:center;justify-content:center;padding:0!important;line-height:1!important}
+.viewer .v-btn>*{display:block;margin:0!important;line-height:1}
+.viewer .v-btn svg{width:20px;height:20px}
+.viewer .v-nav{padding-bottom:4px!important}
+/* ↑↑↑ SAMPAI SINI ↑↑↑ */
+
+</style>
 </style>
 </head>
 <body>
