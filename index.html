@@ -262,7 +262,8 @@ function judul(teks){
   return j;
 }
 function hero(s){
-  const logo=el('img',{class:'logo',src:LOGO,alt:'Logo Mapala Widya Bhuana'});
+  const logo=el('img',{class:'logo',src:s.heroImage?sumber(s.heroImage):LOGO,alt:'Mapala Widya Bhuana'});
+  if(s.heroImage)logo.style.objectFit='cover';
   const h=el('section',{class:'gelap hero'},el('div',{class:'wrap'},el('div',{class:'teks'},
     el('h1',{},s.title1,el('br',{}),s.title2),el('p',{},s.subtitle),
     el('a',{class:'btn utama',href:'/?p=gabung'},'Bergabung'),
@@ -338,8 +339,10 @@ fetch('/data/content.json',{cache:'no-cache'})
   .then(r=>{if(!r.ok)throw Error(r.status);return r.text()})
   .then(t=>{
     const data=JSON.parse(t);
-    try{sessionStorage.setItem('konten',t)}catch{}
+    let tersimpan=false;
+    try{sessionStorage.setItem('konten',t);tersimpan=true}catch{}
     if(!simpan)tampilkan(data);
+    else if(t!==simpan&&tersimpan)location.reload(); // isi diubah admin: tampilkan yang baru
   })
   .catch(err=>{console.error(err);if(!simpan)app.append(el('p',{class:'wrap sec'},'Data gagal dimuat. Periksa data/content.json.'))});
 
