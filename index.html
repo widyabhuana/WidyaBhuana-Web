@@ -257,6 +257,13 @@ footer{padding-inline:max(40px,calc((100% - 1500px)/2 + 40px))}
   footer{padding-inline:24px}
 }
 
+/* Hero: di bawah 900px selalu logo di atas, teks di bawah */
+@media(max-width:900px){
+  section.hero .wrap{flex-direction:column;flex-wrap:nowrap;justify-content:center;text-align:center}
+  section.hero .logo{order:-1;margin:0}
+  section.hero .teks p{margin-inline:auto}
+}
+
 </style>
 </head>
 <body>
