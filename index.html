@@ -96,15 +96,6 @@ dialog img{display:block;max-width:90vw;max-height:76vh;margin:0 auto 12px;borde
 @media(max-width:900px){.tentang,.dua{grid-template-columns:1fr;gap:24px}.kartu{grid-template-columns:repeat(2,1fr)}.galeri{grid-template-columns:repeat(3,1fr)}.logo{width:260px;margin-inline:auto;order:-1}}
 @media(max-width:600px){.kartu{grid-template-columns:1fr}.galeri{grid-template-columns:repeat(2,1fr)}.brand span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-@media (hover: none), (pointer: coarse) {
-  .topo.nyala {
-    stroke: #c9d3b0;
-    stroke-width: .9;
-    stroke-opacity: .08;
-    -webkit-mask-image: linear-gradient(90deg, #0003, #0008 65%, #000);
-    mask-image: linear-gradient(90deg, #0003, #0008 65%, #000);
-  }
-}
 </style>
 </head>
 <body>
@@ -155,13 +146,16 @@ function topo(box,pusat){
   gambarUlang();
 
   const set=(x,y)=>{lapis[1].style.setProperty('--x',x);lapis[1].style.setProperty('--y',y)};
-  const matikan=()=>set('-999px','-999px');
+  let jari=null;
+  const matikan=()=>{jari=null;set('-999px','-999px')};
   const posisikan=e=>{const b=box.getBoundingClientRect();set(`${e.clientX-b.left}px`,`${e.clientY-b.top}px`)};
   box.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')posisikan(e)});
   box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')matikan()});
-  box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')posisikan(e)},ps);
-  ['pointerup','pointercancel','touchend','touchcancel'].forEach(n=>box.addEventListener(n,matikan,ps));
-  window.addEventListener('scroll',matikan,ps);
+  const sentuh=e=>{jari=e.touches[0];posisikan(jari)};
+  box.addEventListener('touchstart',sentuh,ps);
+  box.addEventListener('touchmove',sentuh,ps);
+  ['touchend','touchcancel'].forEach(n=>box.addEventListener(n,matikan,ps));
+  window.addEventListener('scroll',()=>jari?posisikan(jari):matikan(),ps);
 }
 
 // Penampil foto
