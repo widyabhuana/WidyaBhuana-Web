@@ -216,6 +216,12 @@ header{z-index:50;transform:translateZ(0)}
   .v-stage{inset:0 0 72px}
   .v-stage img,.v-stage video{border-radius:0!important}
 }
+/* ===== Galeri HP: dua kolom, ukuran sama di semua kategori ===== */
+@media(max-width:600px){
+  .galeri:not(.geser){display:block;columns:2;column-gap:12px}
+  .galeri:not(.geser) .foto{width:100%;margin-bottom:12px;break-inside:avoid;aspect-ratio:var(--r,1)}
+  .galeri:not(.geser)::after{content:none}
+}
 </style>
 </head>
 <body>
