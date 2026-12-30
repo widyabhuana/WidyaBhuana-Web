@@ -145,8 +145,10 @@ dialog.viewer[open]{display:flex;flex-direction:column}
 .v-count{padding:12px;text-align:center;font-size:13px;color:#5d6152}
 @media(max-width:600px){.v-stage{inset:12px 12px 64px}.v-nav{top:auto;bottom:12px}}
 /* Grid dokumentasi */
-.grid-foto,.grid-foto>div:only-child{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(160px,45%),1fr));gap:12px;width:100%}
-.grid-foto img{display:block;width:100%;height:auto;max-width:none;aspect-ratio:1;object-fit:cover;margin:0;border-radius:10px;cursor:pointer}
+.grid-foto{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:16px;width:100%!important;max-width:none!important;align-self:stretch}
+.grid-foto div:has(img){display:contents!important}
+.grid-foto>*,.grid-foto div:has(img)>*{width:100%!important;height:auto!important;max-width:none!important;margin:0}
+.grid-foto img{display:block;width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer}
 
 /* Rapikan penampil foto */
 .v-bar{background:#fbf9f2;border-bottom:1px solid #d9d3c1}
