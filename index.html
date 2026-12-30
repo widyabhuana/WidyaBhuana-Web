@@ -221,6 +221,20 @@ dialog.viewer::backdrop{background:transparent}
 .galeri.geser .foto img{width:auto;height:100%;max-width:100%;object-fit:cover}
 @media(max-width:600px){.galeri.geser .foto{height:160px}}
 
+/* Ikon − + ↗ supaya pas di tengah */
+.viewer .v-bar .v-btn:nth-last-child(-n+3){font-size:0!important}
+.viewer .v-bar .v-btn:nth-last-child(-n+3)>*{display:none!important}
+.viewer .v-bar .v-btn:nth-last-child(-n+3)::before{
+  content:"";width:22px;height:22px;background:currentColor;
+  -webkit-mask:var(--ikon) center/contain no-repeat;mask:var(--ikon) center/contain no-repeat}
+
+/* perkecil (−) */
+.viewer .v-bar .v-btn:nth-last-child(3){--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E")}
+/* perbesar (+) */
+.viewer .v-bar .v-btn:nth-last-child(2){--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E")}
+/* buka (↗) */
+.viewer .v-bar .v-btn:nth-last-child(1){--ikon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17L17 7M9 7h8v8'/%3E%3C/svg%3E")}
+
 </style>
 </head>
 <body>
