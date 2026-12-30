@@ -85,14 +85,10 @@ details p{padding-bottom:16px;color:#5d6152}
 .gabung>div{flex:1 1 300px}
 .gabung svg{width:min(280px,100%);height:auto;margin-left:auto}
 #gabung{scroll-margin-top:68px}
-footer{max-width:none;margin-top:64px;padding:36px max(24px,calc((100% - 1140px)/2 + 24px));background:#1c2b16;border-top:4px solid #d9691c;color:#f4f0e2}
-.kaki{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
-.kaki-nama{display:flex;align-items:center;gap:14px}
-.kaki img{width:56px;height:56px}
-.kaki strong{display:block;font-size:1.05rem}
-.kaki small{display:block;color:#b9bda6;font-size:13px}
-.salam{color:#eda23f;font-size:1.35rem;font-weight:700}
-@media(max-width:600px){.kaki,.kaki-nama{flex-direction:column;text-align:center}}
+footer{max-width:none;margin-top:48px;padding:28px max(24px,calc((100% - 1140px)/2 + 24px));border-top:1px solid #d9d3c1;color:#5d6152;font-size:14px}
+.kaki{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.kaki strong{color:#1a2014}
+@media(max-width:600px){.kaki{flex-direction:column;align-items:center;text-align:center}}
 
 dialog{margin:auto;border:0;background:none;color:#fff;text-align:center}
 dialog::backdrop{background:#0e1609f2}
@@ -129,9 +125,8 @@ function el(tag,attrs,...kids){
 }
 // Footer
 document.querySelector('footer').replaceChildren(el('div',{class:'kaki'},
-  el('div',{class:'kaki-nama'},el('img',{src:LOGO,alt:''}),
-    el('div',{},el('strong',{},'Mapala Widya Bhuana'),el('small',{},'IDB Bali'))),
-  el('div',{class:'salam'},'Salam Lestari')));
+  el('div',{},el('strong',{},'Mapala Widya Bhuana'),' · IDB Bali'),
+  el('div',{},'Salam Lestari')));
 
 const sumber=p=>/^https:/.test(p)?p:'/'+p.replace(/^\/+/,'');
 
