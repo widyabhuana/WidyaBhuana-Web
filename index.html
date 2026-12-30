@@ -159,7 +159,28 @@ document.querySelector('footer').replaceChildren(el('div',{class:'kaki'},
   el('div',{},el('strong',{},'Mapala Widya Bhuana'),' · IDB Bali'),
   el('div',{},'Salam Lestari')));
 
-const sumber=p=>/^https:/.test(p)?p:'/'+p.replace(/^\/+/,'');
+// Data dan foto diambil dari Supabase, sama dengan yang diubah admin
+let SB='';
+try{SB=sessionStorage.getItem('sb')||''}catch{}
+const BUCKET='/storage/v1/object/public/foto/';
+const sumber=p=>/^https:/.test(p)?p:SB&&/^\/?media\//.test(p)?SB+BUCKET+p.replace(/^\/?media\//,''):'/'+p.replace(/^\/+/,'');
+
+async function ambil(){
+  try{
+    // alamat proyek Supabase dibaca dari file yang juga dipakai admin
+    const js=await (await fetch('/js/data.js',{cache:'no-cache'})).text();
+    const m=js.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i);
+    if(m){
+      SB=m[0];
+      const r=await fetch(SB+BUCKET+'content.json?t='+Date.now(),{cache:'no-store'});
+      if(r.ok)return await r.text();
+    }
+    console.warn('Data Supabase tidak terbaca, memakai data/content.json');
+  }catch(e){console.warn(e)}
+  const r=await fetch('/data/content.json',{cache:'no-cache'});
+  if(!r.ok)throw Error(r.status);
+  return r.text();
+}
 
 // Garis topografi yang mengikuti kursor/sentuhan
 function topo(box,pusat){
@@ -335,12 +356,11 @@ function tampilkan(data){
 let simpan=null;
 try{simpan=sessionStorage.getItem('konten')}catch{}
 if(simpan)tampilkan(JSON.parse(simpan));
-fetch('/data/content.json',{cache:'no-cache'})
-  .then(r=>{if(!r.ok)throw Error(r.status);return r.text()})
+ambil()
   .then(t=>{
     const data=JSON.parse(t);
     let tersimpan=false;
-    try{sessionStorage.setItem('konten',t);tersimpan=true}catch{}
+    try{sessionStorage.setItem('sb',SB);sessionStorage.setItem('konten',t);tersimpan=true}catch{}
     if(!simpan)tampilkan(data);
     else if(t!==simpan&&tersimpan)location.reload(); // isi diubah admin: tampilkan yang baru
   })
