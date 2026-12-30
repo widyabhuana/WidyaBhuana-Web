@@ -392,7 +392,7 @@ const galeri=(list,geser)=>el('div',{class:geser?'galeri geser':'galeri'},list.l
   :[1,2,3,4].map(()=>el('div',{class:'foto kosong muncul'})));
 const kepala=(teks,link)=>el('div',{class:'kepala'},el('h2',{},teks),link);
 const kartu=list=>el('div',{class:'kartu'},list.map(a=>
-  el('a',{class:'muncul',href:'/?k='+a.id},gambar(a.cover),el('h3',{},a.name),el('p',{},a.items.map(i=>i.name).join(', ')))));
+  el('a',{class:'muncul',href:''+a.id},gambar(a.cover),el('h3',{},a.name),el('p',{},a.items.map(i=>i.name).join(', ')))));
 
 function judul(teks){
   const j=el('div',{class:'gelap judul'},el('div',{class:'wrap'},el('h1',{},teks)));
@@ -405,7 +405,7 @@ function hero(s){
   const h=el('section',{class:'gelap hero'},el('div',{class:'wrap'},el('div',{class:'teks'},
     el('h1',{},s.title1,el('br',{}),s.title2),el('p',{},s.subtitle),
     el('a',{class:'btn utama ke-gabung',href:'#gabung'},'Bergabung'),
-    el('a',{class:'btn',href:'/?p=kegiatan'},'Lihat kegiatan')),logo));
+    el('a',{class:'btn',href:'/kegiatan'},'Lihat kegiatan')),logo));
   topo(h,a=>{
     const l=logo.getBoundingClientRect();
     return[l.left-a.left+l.width/2,l.top-a.top+l.height/2,l.width/2+24];
@@ -430,7 +430,7 @@ function tampilkan(data){
     const list=[a.cover,...a.photos].filter(Boolean),cover=gambar(a.cover);
     if(a.cover){cover.onclick=()=>buka(list,0);cover.style.cursor='pointer'}
     isi=[judul(a.name),el('div',{class:'wrap sec'},
-      el('div',{class:'tabs'},act.map(x=>el('a',x===a?{href:'/?k='+x.id,'aria-current':'page'}:{href:'/?k='+x.id},x.name))),
+      el('div',{class:'tabs'},act.map(x=>el('a',x===a?{href:''+x.id,'aria-current':'page'}:{href:''+x.id},x.name))),
       el('div',{class:'dua'},cover,el('div',{},el('h2',{},'Tentang kegiatan'),el('p',{},a.intro),
         a.items.map((i,n)=>el('details',n?{name:'sub'}:{name:'sub',open:''},el('summary',{},i.name),el('p',{},i.desc))))),
       kepala('Dokumentasi'),el('div',{class:'grid-foto'},galeri(a.photos.filter(Boolean))))];
@@ -453,7 +453,7 @@ function tampilkan(data){
     isi=[hero(s),
       el('section',{class:'wrap tentang muncul'},el('div',{},el('h2',{},s.aboutTitle),el('small',{},'IDB Bali · Sejak 2015')),el('p',{},s.about)),
       el('section',{class:'wrap sec'},kepala('Kegiatan'),kartu(act)),
-      el('section',{class:'wrap sec'},kepala('Galeri',el('a',{href:'/?p=galeri'},'Buka galeri →')),deret(galeri(semua.slice(0,8),true))),
+      el('section',{class:'wrap sec'},kepala('Galeri',el('a',{href:'/galeri'},'Buka galeri →')),deret(galeri(semua.slice(0,8),true))),
       gabung(s)];
   }
   app.append(...isi);
