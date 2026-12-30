@@ -205,12 +205,13 @@ dialog.viewer::backdrop{background:transparent}
 /* header selalu di lapisan teratas */
 html{background:#f6f3ea;color-scheme:light}
 header{z-index:50;transform:translateZ(0)}
-
 /* HP: ikon Instagram tetap putih saat disentuh */
 .ig{-webkit-tap-highlight-color:transparent}
 @media(hover:none){
   .ig:hover,.ig:active,.ig:focus{color:#f4f0e2;transform:none}
 }
+/* ikon email, seragam dengan Instagram */
+.ig.email{--ig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20' fill='none' stroke='black' stroke-width='1.3' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='M4 7l8 6 8-6'/%3E%3C/svg%3E")}
 </style>
 </head>
 <body>
@@ -417,7 +418,10 @@ function gabung(s){
     ?el('a',{class:'btn utama',href:'https://wa.me/'+nomor,target:'_blank',rel:'noopener'},'Hubungi Kami')
     :el('span',{class:'btn utama'},'Hubungi Kami');
   const ig=el('a',{class:'ig',href:'https://www.instagram.com/widya_bhuana/',target:'_blank',rel:'noopener',title:'Instagram','aria-label':'Instagram Widya Bhuana'});
-  const box=el('div',{class:'gelap gabung muncul'},el('div',{},el('h2',{},s.ctaTitle),el('p',{},s.ctaText),tombol,ig));
+  // email bisa diubah lewat admin (site.email); jika kosong, pakai alamat bawaan
+  const surel=(s.email||'widyabhuanaidb@gmail.com').trim();
+  const email=el('a',{class:'ig email',href:'mailto:'+surel,title:surel,'aria-label':'Email '+surel});
+  const box=el('div',{class:'gelap gabung muncul'},el('div',{},el('h2',{},s.ctaTitle),el('p',{},s.ctaText),tombol,ig,email));
   box.insertAdjacentHTML('beforeend','<svg viewBox="0 0 300 150" aria-hidden="true"><circle cx="205" cy="45" r="22" fill="#ff9311"/><path d="M10 132L105 40L150 84L185 58L290 132" fill="none" stroke="#f4f0e2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
   return el('section',{class:'wrap sec',id:'gabung'},box);
 }
