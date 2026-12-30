@@ -112,9 +112,12 @@ details[open] p{animation:turun .4s ease}
 .galeri.geser{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .galeri.geser::-webkit-scrollbar{display:none}
 .geser>*{scroll-snap-align:start}
-.galeri.geser .foto:hover,.galeri.geser .foto:focus-visible{transform:none;box-shadow:none}
-.galeri.geser .foto{box-shadow:none}
-.galeri.geser .foto:focus-visible{outline:3px solid #d9691c;outline-offset:-3px}
+/* ruang di sekeliling supaya foto yang membesar tidak terpotong */
+.galeri.geser{margin:-16px -12px -30px;padding:16px 12px 44px;scroll-padding-inline:12px}
+/* bayangan lebih kecil di deretan geser supaya tepinya tidak terlihat terpotong */
+.galeri.geser .foto{box-shadow:0 6px 10px #1a201426}
+.galeri.geser .foto:hover,.galeri.geser .foto:focus-visible{box-shadow:0 8px 12px #1a201438}
+.dua>.foto:hover{transform:scale(1.045);box-shadow:0 20px 36px #1a201440,0 5px 12px #1a201422}
 .nav-geser{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 .nav-geser[hidden]{display:none}
 .panah{width:40px;height:40px;border:1px solid #d9d3c1;border-radius:50%;background:none;transition:background .2s,color .2s}
