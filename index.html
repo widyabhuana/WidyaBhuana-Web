@@ -326,9 +326,10 @@ function buka(list,i){
     hitung.textContent=(i+1)+' / '+list.length;
   };
   const tutup=tombol('←','Tutup',()=>d.close());
+  tutup.style.order=1;
   tutup.style.marginLeft='auto';
   const d=el('dialog',{class:'viewer'},
-    el('div',{class:'v-bar'},nama,tutup),
+    el('div',{class:'v-bar'},tutup,nama),
     el('div',{class:'v-wrap'},panggung,
       tombol('‹','Sebelumnya',()=>ganti(i-1),'v-nav v-prev'),
       tombol('›','Berikutnya',()=>ganti(i+1),'v-nav v-next')),
