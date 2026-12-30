@@ -393,7 +393,7 @@ function hero(s){
   if(s.heroImage)logo.style.objectFit='cover';
   const h=el('section',{class:'gelap hero'},el('div',{class:'wrap'},el('div',{class:'teks'},
     el('h1',{},s.title1,el('br',{}),s.title2),el('p',{},s.subtitle),
-    el('a',{class:'btn utama',href:'/?p=gabung'},'Bergabung'),
+    el('a',{class:'btn utama ke-gabung',href:'#gabung'},'Bergabung'),
     el('a',{class:'btn',href:'/?p=kegiatan'},'Lihat kegiatan')),logo));
   topo(h,a=>{
     const l=logo.getBoundingClientRect();
@@ -439,8 +439,6 @@ function tampilkan(data){
       chips.append(b);
     });
     isi=[judul('Galeri'),el('section',{class:'wrap sec'},chips,isiFoto)];
-  }else if(p==='gabung'){
-    isi=[judul('Daftar'),el('div',{class:'wrap'},el('div',{class:'tabs'})),gabung(s)];
   }else{
     isi=[hero(s),
       el('section',{class:'wrap tentang muncul'},el('div',{},el('h2',{},s.aboutTitle),el('small',{},'IDB Bali · Sejak 2015')),el('p',{},s.about)),
@@ -454,7 +452,8 @@ function tampilkan(data){
   if(!document.getElementById('gabung'))app.append(gabung(s));
 
   const keGabung=()=>document.getElementById('gabung')?.scrollIntoView({behavior:'smooth',block:'start'});
-  document.querySelector('.nav-daftar')?.addEventListener('click',e=>{e.preventDefault();keGabung()});
+  // tombol Daftar dan Bergabung sama-sama hanya meluncur ke bawah
+  document.querySelectorAll('.nav-daftar,.ke-gabung').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();keGabung()}));
   if(location.hash==='#gabung')requestAnimationFrame(keGabung);
   amati();
 }
