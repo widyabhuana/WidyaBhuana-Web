@@ -530,3 +530,33 @@ galeriAdmin=function(){
     el('h2',{className:'judul-grup',textContent:'Galeri'}),atas,
     el('h2',{className:'judul-grup bawah',textContent:'Kegiatan'}),bawah];
 };
+/* ===== Ukuran foto tetap saat ganti tab ===== */
+var bentuk={};
+try{bentuk=JSON.parse(localStorage.getItem('bentuk'))||{}}catch(e){}
+
+function ingat(u,r){
+  if(!u||!r)return;
+  bentuk[u]=r;
+  try{localStorage.setItem('bentuk',JSON.stringify(bentuk))}catch(e){}
+}
+document.addEventListener('load',e=>{
+  const i=e.target;
+  if(i.tagName==='IMG'&&i.closest('.photos'))ingat(i.getAttribute('src'),i.naturalWidth/i.naturalHeight);
+},true);
+document.addEventListener('loadedmetadata',e=>{
+  const v=e.target;
+  if(v.closest('.photos'))ingat(v.getAttribute('src'),v.videoWidth/v.videoHeight);
+},true);
+
+var daftarLama=daftarFoto;
+daftarFoto=function(...a){
+  const hasil=daftarLama(...a);
+  hasil.querySelectorAll('.photos>.foto').forEach(k=>{
+    const r=bentuk[k.querySelector('img').getAttribute('src')];
+    if(r)k.style.setProperty('--r',r);
+  });
+  return hasil;
+};
+
+document.head.append(el('style',{textContent:
+  '.photos>.foto img,.photos>.foto video{aspect-ratio:var(--r,auto)}'}));
