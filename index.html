@@ -208,6 +208,13 @@ dialog.viewer::backdrop{background:transparent}
 .galeri .foto img{object-fit:contain}
 .galeri .foto:hover img,.galeri .foto:focus-visible img{transform:none}
 
+/* Galeri rapi sesuai rasio asli */
+.galeri:not(.geser){display:flex;flex-wrap:wrap;gap:16px}
+.galeri:not(.geser) .foto{--t:220px;flex:var(--r,1) 1 calc(var(--r,1)*var(--t));min-width:0;width:auto;aspect-ratio:var(--r,1)}
+.galeri:not(.geser) .foto img{object-fit:cover}
+.galeri:not(.geser)::after{content:"";flex:999 1 0}
+@media(max-width:600px){.galeri:not(.geser) .foto{--t:140px}}
+
 </style>
 </head>
 <body>
@@ -346,7 +353,9 @@ const gambar=path=>path
   ?el('div',{class:'foto'},el('img',{src:sumber(path),alt:'Foto kegiatan',loading:'lazy'}))
   :el('div',{class:'foto kosong'});
 function tombolFoto(list,i){
-  const b=el('button',{class:'foto muncul'},el('img',{src:sumber(list[i]),alt:'Foto '+(i+1),loading:'lazy'}));
+  const img=el('img',{src:sumber(list[i]),alt:'Foto '+(i+1),loading:'lazy'});
+  const b=el('button',{type:'button',class:'foto muncul'},img);
+  img.onload=()=>b.style.setProperty('--r',img.naturalWidth/img.naturalHeight);
   b.onclick=()=>buka(list,i);
   return b;
 }
