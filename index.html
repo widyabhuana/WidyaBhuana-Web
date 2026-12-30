@@ -227,7 +227,7 @@ function gabung(s){
   return el('section',{class:'wrap sec',id:'gabung'},box);
 }
 
-fetch('/data/content.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+function tampilkan(data){
   const s=data.site,act=data.activities,p=q.get('p'),a=act.find(x=>x.id===q.get('k'));
   const semua=[...act.flatMap(x=>[x.cover,...x.photos]),...data.gallery].filter(Boolean);
   let isi;
@@ -264,13 +264,28 @@ fetch('/data/content.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
       gabung(s)];
   }
   app.append(...isi);
+  // halaman menu langsung tampil, tanpa animasi masuk kedua
+  if(p||a)app.querySelectorAll('.muncul').forEach(n=>n.classList.remove('muncul'));
   if(!document.getElementById('gabung'))app.append(gabung(s));
 
   const keGabung=()=>document.getElementById('gabung')?.scrollIntoView({behavior:'smooth',block:'start'});
   document.querySelector('.nav-daftar')?.addEventListener('click',e=>{e.preventDefault();keGabung()});
   if(location.hash==='#gabung')requestAnimationFrame(keGabung);
   amati();
-}).catch(err=>{console.error(err);app.append(el('p',{class:'wrap sec'},'Data gagal dimuat. Periksa data/content.json.'))});
+}
+
+// Pakai data tersimpan supaya pindah halaman tidak kosong dulu
+let simpan=null;
+try{simpan=sessionStorage.getItem('konten')}catch{}
+if(simpan)tampilkan(JSON.parse(simpan));
+fetch('/data/content.json',{cache:'no-cache'})
+  .then(r=>{if(!r.ok)throw Error(r.status);return r.text()})
+  .then(t=>{
+    const data=JSON.parse(t);
+    try{sessionStorage.setItem('konten',t)}catch{}
+    if(!simpan)tampilkan(data);
+  })
+  .catch(err=>{console.error(err);if(!simpan)app.append(el('p',{class:'wrap sec'},'Data gagal dimuat. Periksa data/content.json.'))});
 
 // Muncul halus saat digulir
 function amati(){
