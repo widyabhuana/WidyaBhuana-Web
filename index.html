@@ -325,9 +325,10 @@ function buka(list,i){
     img.alt=nama.textContent='Foto '+(i+1);
     hitung.textContent=(i+1)+' / '+list.length;
   };
+  const tutup=tombol('←','Tutup',()=>d.close());
+  tutup.style.marginLeft='auto';
   const d=el('dialog',{class:'viewer'},
-    el('div',{class:'v-bar'},tombol('←','Tutup',()=>d.close()),nama,
-      tombol('−','Perkecil',()=>zoom(z-.5)),tombol('+','Perbesar',()=>zoom(z+.5)),asli),
+    el('div',{class:'v-bar'},nama,tutup),
     el('div',{class:'v-wrap'},panggung,
       tombol('‹','Sebelumnya',()=>ganti(i-1),'v-nav v-prev'),
       tombol('›','Berikutnya',()=>ganti(i+1),'v-nav v-next')),
