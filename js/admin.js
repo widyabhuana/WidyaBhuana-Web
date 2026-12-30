@@ -102,16 +102,15 @@ function utama(judul,ket,o,k,kosong){
 }
 
 function photos(list,a){
-  return el('div',{},
-    el('div',{className:'drop'},pilih('+ Tambah foto',p=>list.push(p),true),
-      petunjuk('Boleh pilih banyak foto sekaligus.')),
-    el('div',{className:'photos'},...list.map((p,i)=>el('div',{},
+  return el('div',{className:'photos'},
+    ...list.map((p,i)=>el('div',{},
       el('img',{src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
       ...(a?[btn(a.cover===p?'✓ Foto utama':'Jadikan foto utama',()=>{a.cover=p;change()},a.cover===p?'main':'')]:[]),
       btn('Hapus',()=>{
         if(!confirm('Hapus foto ini?'))return;
         list.splice(i,1);if(a&&a.cover===p)a.cover='';change();
-      },'danger')))));
+      },'danger'))),
+    pilih('+ Tambah foto',p=>list.push(p),true,'tambah'));
 }
 
 function kegiatan(){
@@ -137,15 +136,38 @@ function kegiatan(){
     oninput:e=>{cari=e.target.value;draw()}}),list];
 }
 
+// Halaman edit kegiatan: susunannya sama dengan halaman di web
+const terbuka=new WeakSet();
+function aktivitas(a,it,i){
+  const judul=el('summary',{textContent:it.name||'Aktivitas baru'});
+  return el('details',{open:terbuka.has(it),ontoggle:e=>e.target.open?terbuka.add(it):terbuka.delete(it)},
+    judul,
+    input('Nama aktivitas',it.name||'',e=>{it.name=e.target.value;judul.textContent=it.name||'Aktivitas baru';touch()}),
+    field('Penjelasan',it,'desc',true),
+    el('div',{className:'aksi'},
+      btn('Hapus aktivitas',()=>{if(confirm('Hapus aktivitas ini?')){a.items.splice(i,1);change()}},'danger')));
+}
+
 function detail(a){
-  return [btn('← Semua kegiatan',()=>go('Kegiatan')),
-    utama('Foto utama','Foto besar yang tampil di kartu dan halaman kegiatan ini.',a,'cover',DUMMY),
-    box('Nama dan deskripsi',field('Nama kegiatan',a,'name'),field('Deskripsi singkat',a,'intro',true)),
-    box('Aktivitas',...a.items.map((it,i)=>el('div',{className:'item'},
-        field('Nama aktivitas',it,'name'),field('Penjelasan',it,'desc',true),
-        btn('Hapus aktivitas',()=>{if(confirm('Hapus aktivitas ini?')){a.items.splice(i,1);change()}},'danger'))),
-      btn('+ Tambah aktivitas',()=>{a.items.push({name:'',desc:''});change()})),
-    box('Foto dokumentasi',petunjuk('Tampil di bagian Dokumentasi pada halaman kegiatan.'),photos(a.photos,a))];
+  const foto=a.cover||a.photos[0];
+  return [
+    el('div',{className:'tabs'},...data.activities.map(x=>btn(x.name,()=>go('Kegiatan',x),x===a?'on':''))),
+    el('div',{className:'dua'},
+      el('div',{},
+        el('img',{className:'sampul',src:foto?src(foto):DUMMY,alt:'Foto utama'}),
+        el('div',{className:'aksi'},
+          pilih('📷 Ganti foto utama',p=>a.cover=p),
+          ...(a.cover?[btn('Hapus foto utama',()=>{if(confirm('Hapus foto utama?')){a.cover='';change()}},'danger')]:[]))),
+      el('div',{},
+        el('h2',{textContent:'Tentang kegiatan'}),
+        input('Nama kegiatan',a.name||'',e=>{a.name=e.target.value;$('app').querySelector('h1').textContent=a.name;touch()}),
+        field('Deskripsi singkat',a,'intro',true),
+        el('div',{className:'daftar'},...a.items.map((it,i)=>aktivitas(a,it,i))),
+        el('div',{className:'aksi'},
+          btn('+ Tambah aktivitas',()=>{const it={name:'',desc:''};a.items.push(it);terbuka.add(it);change()})))),
+    el('h2',{className:'kepala',textContent:'Dokumentasi'}),
+    photos(a.photos,a)
+  ];
 }
 
 function beranda(s){
@@ -173,7 +195,7 @@ function render(){
     :[box('Kontak',petunjuk('Nomor ini dipakai tombol Hubungi Kami di web.'),field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
   const bantu={
     Beranda:'Ubah gambar dan tulisan di halaman depan.',
-    Kegiatan:open?'Ubah foto, tulisan, dan dokumentasi kegiatan ini.':'Tekan "Ganti foto" untuk mengganti foto kartu, atau "Ubah isi" untuk tulisan dan dokumentasi.',
+    Kegiatan:open?'Susunannya sama dengan di web. Tekan bagian yang mau diubah.':'Tekan "Ganti foto" untuk mengganti foto kartu, atau "Ubah isi" untuk tulisan dan dokumentasi.',
     Galeri:'Tambah atau hapus foto galeri.',
     Kontak:'Ubah nomor WhatsApp, Instagram, dan email.'
   };
