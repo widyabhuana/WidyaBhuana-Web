@@ -151,16 +151,30 @@ dialog.viewer[open]{display:flex;flex-direction:column}
 .grid-foto img{display:block;width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer}
 
 /* Rapikan penampil foto */
-.v-bar{background:#fbf9f2;border-bottom:1px solid #d9d3c1}
-.v-bar b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.v-btn{padding:0;color:#1a2014;cursor:pointer}
-.v-stage img{background:#fff}
-.v-stage img.besar{max-width:none;max-height:none}
-.v-count{padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+dialog.viewer{background:rgba(12,16,10,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;border:0}
+dialog.viewer::backdrop{background:transparent}
+
+.viewer .v-bar{background:transparent;border:0;padding:12px 16px}
+.viewer .v-bar b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:600}
+
+.viewer .v-btn{width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.45);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.viewer .v-btn:hover{background:#fff;color:#1a2014}
+
+.viewer .v-stage{inset:8px 80px}
+.viewer .v-stage img{background:transparent;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.viewer .v-stage img.besar{max-width:none;max-height:none}
+
+.viewer .v-nav{top:50%;bottom:auto;transform:translateY(-50%)}
+.viewer .v-prev{left:20px;right:auto}
+.viewer .v-next{right:20px;left:auto}
+
+.viewer .v-count{color:#fff;opacity:.8;padding:12px 12px calc(14px + env(safe-area-inset-bottom))}
+
 @media(max-width:600px){
-  .v-stage{inset:12px 12px 72px}
-  .v-prev{left:calc(50% - 52px)}
-  .v-next{right:calc(50% - 52px)}
+  .viewer .v-stage{inset:8px 8px 72px}
+  .viewer .v-nav{top:auto;bottom:12px;transform:none}
+  .viewer .v-prev{left:calc(50% - 56px)}
+  .viewer .v-next{right:calc(50% - 56px)}
 }
 </style>
 </head>
