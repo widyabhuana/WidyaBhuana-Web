@@ -299,6 +299,16 @@ function beranda(s){
     box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
 }
 
+function galeriAdmin(){
+  return [
+    ...data.activities.map(a=>box(a.name,
+      petunjuk('Foto dokumentasi '+a.name+'. Perubahan di sini ikut berlaku di halaman kegiatannya.'),
+      photos(a.photos))),
+    box('Foto lainnya',
+      petunjuk('Foto galeri yang tidak masuk kegiatan mana pun.'),
+      photos(data.gallery))
+  ];
+}
 function render(){
   $('nav').replaceChildren(
     ...['Beranda','Kegiatan','Galeri','Kontak'].map(t=>btn(t,()=>go(t),tab===t?'on':'')),
@@ -308,8 +318,7 @@ function render(){
     }));
   const s=data.site;
   const body=tab==='Kegiatan'?(open?detail(open):kegiatan())
-    :tab==='Galeri'?[box('Foto galeri',petunjuk('Tampil di menu Galeri dan bagian Galeri di beranda. Tekan dan tarik foto untuk mengatur urutan.'),photos(data.gallery))]
-    :tab==='Beranda'?beranda(s)
+    :tab==='Galeri'?galeriAdmin()    :tab==='Beranda'?beranda(s)
     :[box('Kontak',petunjuk('Nomor ini dipakai tombol Hubungi Kami di web.'),field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
   const bantu={
     Beranda:'Klik gambar untuk menggantinya, atau ubah tulisan di bawahnya.',
