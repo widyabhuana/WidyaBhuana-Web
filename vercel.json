@@ -1,6 +1,5 @@
 {
-  "cleanUrls": true,
   "rewrites": [
-    { "source": "/:id(petualangan|olahraga-alam|konservasi|sosial|pendidikan|organisasi)", "destination": "/detail" }
+    { "source": "/:halaman((?!admin)[^./]+)", "destination": "/" }
   ]
 }
