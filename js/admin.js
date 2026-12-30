@@ -58,35 +58,56 @@ $('login').onsubmit=async e=>{
 sb.auth.getSession().then(r=>{if(r.data.session)enter()});
 onbeforeunload=e=>{if(version!==saved||busy)e.preventDefault()};
 
-async function upload(files,list){
+async function kirim(f){
+  const img=await createImageBitmap(f),s=Math.min(1,1600/Math.max(img.width,img.height));
+  const c=el('canvas',{width:img.width*s,height:img.height*s}),g=c.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  g.drawImage(img,0,0,c.width,c.height);
+  const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));
+  const name=crypto.randomUUID()+'.jpg';
+  const{error}=await sb.storage.from('foto').upload(name,blob,{contentType:'image/jpeg'});
+  if(error)throw error;
+  return '/media/'+name;
+}
+
+async function upload(files,pasang){
   if(busy)return say('Tunggu unggahan sebelumnya selesai.',true);
+  if(!files.length)return;
   busy=true;
   let n=0,fail=0;
   for(const f of files){
     say('Mengunggah '+(++n)+' dari '+files.length+'...');
-    try{
-      const img=await createImageBitmap(f),s=Math.min(1,1600/Math.max(img.width,img.height));
-      const c=el('canvas',{width:img.width*s,height:img.height*s}),g=c.getContext('2d');
-      g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
-      g.drawImage(img,0,0,c.width,c.height);
-      const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',0.82));
-      const name=crypto.randomUUID()+'.jpg';
-      const{error}=await sb.storage.from('foto').upload(name,blob,{contentType:'image/jpeg'});
-      if(error)throw error;
-      list.push('/media/'+name);version++;
-    }catch(e){fail++}
+    try{pasang(await kirim(f));version++}catch(e){fail++}
   }
   busy=false;render();jadwal();
-  say((n-fail)+' foto terunggah'+(fail?', '+fail+' gagal':''),true);
+  say((n-fail)+' foto terunggah'+(fail?', '+fail+' gagal (coba foto JPG atau PNG)':''),true);
+}
+
+// Tombol yang langsung membuka pilihan foto
+function pilih(teks,pasang,banyak,className='main'){
+  const f=el('input',{type:'file',accept:'image/*',multiple:!!banyak,hidden:true,
+    onchange:e=>{upload([...e.target.files],pasang);e.target.value=''}});
+  return el('span',{},btn(teks,()=>f.click(),className),f);
+}
+
+const petunjuk=t=>el('p',{className:'petunjuk',textContent:t});
+
+// Kotak untuk satu gambar utama
+function utama(judul,ket,o,k,kosong){
+  return box(judul,petunjuk(ket),
+    el('img',{className:'utama',src:o[k]?src(o[k]):kosong,alt:judul}),
+    el('div',{className:'aksi'},
+      pilih(o[k]?'📷 Ganti foto':'📷 Pilih foto',p=>o[k]=p),
+      ...(o[k]?[btn('Hapus foto',()=>{if(confirm('Hapus foto ini dari web?')){o[k]='';change()}},'danger')]:[])));
 }
 
 function photos(list,a){
   return el('div',{},
-    el('label',{className:'drop'},'Pilih foto (boleh banyak sekaligus)',
-      el('input',{type:'file',multiple:true,accept:'image/*',onchange:e=>upload([...e.target.files],list)})),
+    el('div',{className:'drop'},pilih('+ Tambah foto',p=>list.push(p),true),
+      petunjuk('Boleh pilih banyak foto sekaligus.')),
     el('div',{className:'photos'},...list.map((p,i)=>el('div',{},
       el('img',{src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
-      ...(a?[btn(a.cover===p?'✓ Sampul':'Jadikan sampul',()=>{a.cover=p;change()},a.cover===p?'main':'')]:[]),
+      ...(a?[btn(a.cover===p?'✓ Foto utama':'Jadikan foto utama',()=>{a.cover=p;change()},a.cover===p?'main':'')]:[]),
       btn('Hapus',()=>{
         if(!confirm('Hapus foto ini?'))return;
         list.splice(i,1);if(a&&a.cover===p)a.cover='';change();
@@ -101,10 +122,13 @@ function kegiatan(){
       [a.name,a.intro,...a.items.flatMap(i=>[i.name,i.desc])].join(' ').toLowerCase().includes(q));
     list.replaceChildren(...hasil.map(a=>{
       const foto=a.cover||a.photos[0];
-      return el('button',{type:'button',onclick:()=>go('Kegiatan',a)},
+      return el('article',{},
         el('img',{src:foto?src(foto):DUMMY,alt:''}),
-        el('span',{},el('b',{textContent:a.name}),a.intro),
-        el('i',{textContent:'→'}));
+        el('b',{textContent:a.name}),
+        el('span',{textContent:a.intro}),
+        el('div',{className:'aksi'},
+          pilih('📷 Ganti foto',p=>a.cover=p),
+          btn('✏️ Ubah isi',()=>go('Kegiatan',a))));
     }));
     if(!hasil.length)list.append('Tidak ditemukan.');
   };
@@ -115,12 +139,13 @@ function kegiatan(){
 
 function detail(a){
   return [btn('← Semua kegiatan',()=>go('Kegiatan')),
-    box('Informasi',field('Nama kegiatan',a,'name'),field('Deskripsi singkat',a,'intro',true)),
+    utama('Foto utama','Foto besar yang tampil di kartu dan halaman kegiatan ini.',a,'cover',DUMMY),
+    box('Nama dan deskripsi',field('Nama kegiatan',a,'name'),field('Deskripsi singkat',a,'intro',true)),
     box('Aktivitas',...a.items.map((it,i)=>el('div',{className:'item'},
         field('Nama aktivitas',it,'name'),field('Penjelasan',it,'desc',true),
         btn('Hapus aktivitas',()=>{if(confirm('Hapus aktivitas ini?')){a.items.splice(i,1);change()}},'danger'))),
       btn('+ Tambah aktivitas',()=>{a.items.push({name:'',desc:''});change()})),
-    box('Foto',photos(a.photos,a))];
+    box('Foto dokumentasi',petunjuk('Tampil di bagian Dokumentasi pada halaman kegiatan.'),photos(a.photos,a))];
 }
 
 function beranda(s){
@@ -128,7 +153,8 @@ function beranda(s){
     const[a,...b]=e.target.value.split('\n');
     s.title1=a;s.title2=b.join(' ');touch();
   },true);
-  return [box('Bagian atas',nama,field('Kalimat pembuka',s,'subtitle')),
+  return [utama('Gambar utama beranda','Gambar bulat di bagian paling atas web. Kalau kosong, yang tampil logo.',s,'heroImage','/assets/img/logo.webp'),
+    box('Tulisan bagian atas',nama,field('Kalimat pembuka',s,'subtitle')),
     box('Tentang kami',field('Judul',s,'aboutTitle'),field('Isi',s,'about',true)),
     box('Ajakan bergabung',field('Judul',s,'ctaTitle'),field('Teks',s,'ctaText',true))];
 }
@@ -142,8 +168,15 @@ function render(){
     }));
   const s=data.site;
   const body=tab==='Kegiatan'?(open?detail(open):kegiatan())
-    :tab==='Galeri'?[box('Foto galeri',photos(data.gallery))]
+    :tab==='Galeri'?[box('Foto galeri',petunjuk('Tampil di menu Galeri dan bagian Galeri di beranda.'),photos(data.gallery))]
     :tab==='Beranda'?beranda(s)
-    :[box('Kontak',field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
-  $('app').replaceChildren(el('h1',{textContent:open&&tab==='Kegiatan'?open.name:tab}),...body);
+    :[box('Kontak',petunjuk('Nomor ini dipakai tombol Hubungi Kami di web.'),field('WhatsApp (diawali 62)',s,'whatsapp'),field('Link Instagram',s,'instagram'),field('Email',s,'email'))];
+  const bantu={
+    Beranda:'Ubah gambar dan tulisan di halaman depan.',
+    Kegiatan:open?'Ubah foto, tulisan, dan dokumentasi kegiatan ini.':'Tekan "Ganti foto" untuk mengganti foto kartu, atau "Ubah isi" untuk tulisan dan dokumentasi.',
+    Galeri:'Tambah atau hapus foto galeri.',
+    Kontak:'Ubah nomor WhatsApp, Instagram, dan email.'
+  };
+  $('app').replaceChildren(el('h1',{textContent:open&&tab==='Kegiatan'?open.name:tab}),
+    el('p',{className:'bantu',textContent:bantu[tab]+' Perubahan tersimpan otomatis.'}),...body);
 }
