@@ -198,43 +198,39 @@ document.head.append(el('style',{textContent:
   '.foto.dipilih::after{content:"✓";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:#d9691c;color:#fff;text-align:center;line-height:30px;font-weight:700}'}));
 
 function photos(list){
-  const asal=[...list],terpilih=new Set();
+  const terpilih=new Set();
   let mode=false;
-  const items=asal.map((p,i)=>el('div',{className:'foto',onclick:()=>{
-      if(!mode)return;
-      terpilih.has(p)?terpilih.delete(p):terpilih.add(p);
-      segarkan();
-    }},
-    el('img',{onload:ukur,src:src(p),alt:'Foto '+(i+1),loading:'lazy'}),
-    btn('Hapus',()=>{
-      if(!confirm('Hapus foto ini?'))return;
-      list.splice(list.indexOf(p),1);change();
-    },'danger')));
-  const tambah=pilih('+ Tambah foto',p=>list.push(p),true,'tambah');
-  const mulai=btn('Pilih foto',()=>{mode=true;segarkan()});
-  const semua=btn('Pilih semua',()=>{asal.forEach(p=>terpilih.add(p));segarkan()});
+  const tambah=pilih('+ Tambah foto',p=>list.push(p),true);
+  const mulai=btn('Pilih',()=>{mode=true;segarkan()});
+  const semua=btn('Pilih semua',()=>{list.forEach((p,i)=>terpilih.add(i));segarkan()});
   const hapus=btn('Hapus',()=>{
     if(!confirm('Hapus '+terpilih.size+' foto?'))return;
-    for(let i=list.length-1;i>=0;i--)if(terpilih.has(list[i]))list.splice(i,1);
+    for(let i=list.length-1;i>=0;i--)if(terpilih.has(i))list.splice(i,1);
     change();
   },'danger');
   const batal=btn('Batal',()=>{mode=false;terpilih.clear();segarkan()});
+
+  const kartu=list.map((p,i)=>el('div',{className:'kecil',onclick:()=>{
+      if(!mode)return;
+      terpilih.has(i)?terpilih.delete(i):terpilih.add(i);
+      segarkan();
+    }},
+    el('img',{src:src(p),alt:'Foto '+(i+1),loading:'lazy'})));
+
+  const ket=el('p',{className:'petunjuk'});
   const segarkan=()=>{
-    items.forEach((it,i)=>{
-      it.classList.toggle('memilih',mode);
-      it.classList.toggle('dipilih',terpilih.has(asal[i]));
-      it.querySelector('.danger').hidden=mode;
-    });
+    kartu.forEach((k,i)=>k.classList.toggle('dipilih',terpilih.has(i)));
     tambah.hidden=mode;
     mulai.hidden=mode||!list.length;
     semua.hidden=hapus.hidden=batal.hidden=!mode;
     hapus.textContent='Hapus ('+terpilih.size+')';
     hapus.disabled=!terpilih.size;
+    ket.textContent=mode?'Klik foto untuk memilih.':list.length?'Tarik foto untuk mengatur urutan.':'';
   };
-  const wadah=el('div',{className:'photos'},...items,tambah);
-  geser(wadah,'.foto',(d,k)=>tukar(list,d,k),()=>!mode);
+  const wadah=el('div',{className:'mini'},...kartu);
+  geser(wadah,'.kecil',(d,k)=>{tukar(list,d,k);render()},()=>!mode);
   segarkan();
-  return el('div',{},el('div',{className:'aksi bar'},mulai,semua,hapus,batal),wadah);
+  return el('div',{},el('div',{className:'aksi bar'},tambah,mulai,semua,hapus,batal),ket,wadah);
 }
 
 function kegiatan(){
