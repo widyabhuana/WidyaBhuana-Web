@@ -329,7 +329,7 @@ async function admin(){
  const rekap=!dipilih?kosong('Buat jadwal rapat terlebih dahulu.'):'<label>Pilih rapat<select class="txt" id="pr">'+rapat.map(r=>'<option value="'+r.id+'"'+(r===dipilih?' selected':'')+'>'+esc(r.nama)+', '+tgl(r.mulai)+'</option>').join('')+'</select></label><button class="go" id="qr">Tampilkan QR presensi</button><div id="qrb" class="qr" hidden></div>'+
   '<div class="stats" style="grid-template-columns:repeat(4,1fr);padding:12px 0">'+['Hadir','Telat','Izin','Belum'].map(v=>'<div>'+v+'<b>'+hit(v)+'</b></div>').join('')+'</div>'+
   peserta.map(o=>{const h=st(o);return '<div class="org"><div><b>'+esc(o.nama)+'</b><small>'+esc(o.kode)+(h.alasan?' · '+esc(h.alasan):'')+'</small>'+(bukti[h.bukti_path]?'<a class="lamp" target="_blank" rel="noopener" href="'+esc(bukti[h.bukti_path])+'">Lihat foto bukti</a>':'')+'</div><select data-s="'+o.id+'" aria-label="Status '+esc(o.nama)+'">'+['Belum','Hadir','Telat','Izin'].map(v=>'<option'+((h.status||'Belum')===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div>';}).join('')+
-  '<button class="go" id="csv">Unduh rekap presensi</button>';
+  '<button class="go" id="csv">Buka rekap spreadsheet</button>';
  const data='<p class="empty">Impor anggota dari file CSV: kolom kode, nama, kata_sandi_awal (boleh kosong).</p><input class="txt" type="file" id="imp" accept=".csv,text/csv"><button class="go" id="impb">Impor anggota</button><div class="msg" id="impm" role="status"></div><button class="sec" id="unduh" style="margin:10px 0">Unduh data anggota</button>'+
   (peserta.map(o=>'<div class="org"><div><b>'+esc(o.nama)+'</b><small>'+esc(o.kode)+(o.nim?' · NIM '+esc(o.nim):'')+(o.wajib_ganti?' · belum login':'')+'</small></div><div class="aksi">'+(o.peran==='ca'?tombol('lantik',o.id,'Lantik'):'')+tombol('reset',o.id,'Reset sandi')+tombol('hapus',o.id,'Hapus')+'</div></div>').join('')||kosong('Belum ada anggota.'));
  const kini=new Date(Date.now()+8*JAM).toISOString().slice(0,16);
@@ -352,8 +352,7 @@ async function admin(){
    const q=e.value==='Belum'?await sb.from('presensi').delete().match(k):await sb.from('presensi').upsert(Object.assign({status:e.value},k));
    if(q.error)alert('Gagal menyimpan.');await ulang();
   });
-  $('csv').onclick=aksi($('csv'),'',async()=>{let semua=[],d;do{d=ok(await sb.from('presensi').select('*').order('rapat_id').order('anggota_id').range(semua.length,semua.length+999));semua=semua.concat(d);}while(d.length===1000);unduh('rekap-presensi.csv',[['Nama','Kode'].concat(rapat.map(r=>r.nama+' '+tgl(r.mulai)))].concat(peserta.map(o=>[o.nama,o.kode].concat(rapat.map(r=>(semua.find(h=>h.rapat_id===r.id&&h.anggota_id===o.id)||{}).status||'Belum')))));});
- }
+  $('csv').onclick=()=>window.open('https://drive.google.com/drive/folders/1xeW_Yi8fefrWOyQ0ux_0577g6R25Gj2a','_blank','noopener'); }
  $('unduh').onclick=()=>{const k=['kode','nama','nim','prodi','angkatan','email','wa','darah','darurat'];unduh('data-anggota.csv',[k].concat(peserta.map(o=>k.map(x=>o[x]))));};
  $('impb').onclick=aksi($('impb'),'impm',async()=>{
   const x=$('imp').files[0];if(!x)throw new Error('Pilih file CSV.');
