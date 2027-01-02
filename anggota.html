@@ -341,27 +341,73 @@ async function admin(){
  avatar('av');$('keluar').onclick=keluar;pasangSandi();
  const ulang=async()=>{const y=scrollY;await admin();scrollTo(0,y);};
  if(dipilih){
+  /* pilih rapat */
   $('pr').onchange=e=>{pilih=+e.target.value;ulang();};
+
+  /* tampilkan QR presensi */
   $('qr').onclick=aksi($('qr'),'',async()=>{
    let q=ok(await sb.from('rapat_qr').select('token').eq('rapat_id',dipilih.id).maybeSingle());
    if(!q)q=ok(await sb.from('rapat_qr').insert({rapat_id:dipilih.id}).select('token').single());
-   const b=$('qrb');b.hidden=false;b.innerHTML='';new QRCode(b,{text:location.origin+location.pathname+'?qr='+q.token,width:240,height:240});
+   const b=$('qrb');
+   b.hidden=false;
+   b.innerHTML='';
+   new QRCode(b,{text:location.origin+location.pathname+'?qr='+q.token,width:240,height:240});
   });
+
+  /* ubah status presensi */
   document.querySelectorAll('[data-s]').forEach(e=>e.onchange=async()=>{
    const k={rapat_id:dipilih.id,anggota_id:e.dataset.s};
-   const q=e.value==='Belum'?await sb.from('presensi').delete().match(k):await sb.from('presensi').upsert(Object.assign({status:e.value},k));
-   if(q.error)alert('Gagal menyimpan.');await ulang();
+   const q=e.value==='Belum'
+    ?await sb.from('presensi').delete().match(k)
+    :await sb.from('presensi').upsert(Object.assign({status:e.value},k));
+   if(q.error)alert('Gagal menyimpan.');
+   await ulang();
   });
-  $('csv').onclick=async()=>{const URL_REKAP='https://script.google.com/macros/s/AKfycbzcmGqA7-R86Yj7-LUAy-esF6R4t2XcdE4rWmLmyoCSdAM6lMoHlp9EW3trK9qjKBw2/exec';const b=$('csv');b.disabled=true;b.textContent='Merekap...';try{const t=await(await fetch(URL_REKAP+'?rapat='+dipilih.id)).text();b.textContent=t.startsWith('Rekap sudah')?'Sudah direkap':'Gagal, coba lagi';}catch(x){console.error(x);b.textContent='Gagal, coba lagi';}setTimeout(()=>{b.textContent='Rekap';b.disabled=false;},2500);}; $('unduh').onclick=()=>{const k=['kode','nama','nim','prodi','angkatan','email','wa','darah','darurat'];unduh('data-anggota.csv',[k].concat(peserta.map(o=>k.map(x=>o[x]))));};
+
+  /* tombol rekap */
+  $('csv').onclick=async()=>{
+   const URL_REKAP='https://script.google.com/macros/s/AKfycbzcmGqA7-R86Yj7-LUAy-esF6R4t2XcdE4rWmLmyoCSdAM6lMoHlp9EW3trK9qjKBw2/exec';
+   const b=$('csv');
+   b.disabled=true;
+   b.textContent='Merekap...';
+   try{
+    const t=await(await fetch(URL_REKAP+'?rapat='+dipilih.id)).text();
+    b.textContent=t.startsWith('Rekap sudah')?'Sudah direkap':'Gagal, coba lagi';
+   }catch(x){
+    console.error(x);
+    b.textContent='Gagal, coba lagi';
+   }
+   setTimeout(()=>{b.textContent='Rekap';b.disabled=false;},2500);
+  };
+ }
+
+ /* unduh data anggota */
+ $('unduh').onclick=()=>{
+  const k=['kode','nama','nim','prodi','angkatan','email','wa','darah','darurat'];
+  unduh('data-anggota.csv',[k].concat(peserta.map(o=>k.map(x=>o[x]))));
+ };
+
+ /* impor anggota */
  $('impb').onclick=aksi($('impb'),'impm',async()=>{
-  const x=$('imp').files[0];if(!x)throw new Error('Pilih file CSV.');
-  const [judul,...baris]=bacaCsv(await x.text()),k=judul.map(j=>j.trim().toLowerCase()),i=n=>k.indexOf(n);
+  const x=$('imp').files[0];
+  if(!x)throw new Error('Pilih file CSV.');
+  const [judul,...baris]=bacaCsv(await x.text());
+  const k=judul.map(j=>j.trim().toLowerCase()),i=n=>k.indexOf(n);
   if(i('kode')<0||i('nama')<0)throw new Error('Baris pertama harus berisi kolom kode dan nama.');
-  const daftar=baris.map(b=>({kode:b[i('kode')],nama:b[i('nama')],sandi:b[i('kata_sandi_awal')]||''})).filter(d=>d.nama&&d.nama.trim());
+  const daftar=baris
+   .map(b=>({kode:b[i('kode')],nama:b[i('nama')],sandi:b[i('kata_sandi_awal')]||''}))
+   .filter(d=>d.nama&&d.nama.trim());
   const hasil=[];
-  try{for(let n=0;n<daftar.length;n+=10){pesan('impm','Memproses '+n+' dari '+daftar.length+'...');hasil.push(...(await server({aksi:'impor',daftar:daftar.slice(n,n+10)})).hasil);}}
-  finally{if(hasil.length)unduh('hasil-impor.csv',[['kode','nama','kata_sandi_awal','keterangan']].concat(hasil.map(h=>[h.kode,h.nama,h.sandi,h.ket])));}
-  alert(hasil.filter(h=>h.ket==='Berhasil').length+' dari '+daftar.length+' akun dibuat. Lihat file hasil-impor.csv.');await ulang();
+  try{
+   for(let n=0;n<daftar.length;n+=10){
+    pesan('impm','Memproses '+n+' dari '+daftar.length+'...');
+    hasil.push(...(await server({aksi:'impor',daftar:daftar.slice(n,n+10)})).hasil);
+   }
+  }finally{
+   if(hasil.length)unduh('hasil-impor.csv',[['kode','nama','kata_sandi_awal','keterangan']].concat(hasil.map(h=>[h.kode,h.nama,h.sandi,h.ket])));
+  }
+  alert(hasil.filter(h=>h.ket==='Berhasil').length+' dari '+daftar.length+' akun dibuat. Lihat file hasil-impor.csv.');
+  await ulang();
  });
  $('jd').onclick=aksi($('jd'),'jm',async()=>{const nama=$('rn').value.trim(),w=$('rw').value;if(!nama||!w)throw new Error('Lengkapi nama dan waktu rapat.');const r=ok(await sb.from('rapat').insert({nama,mulai:w+':00+08:00'}).select().single());pilih=r.id;await ulang();});
  $('kirim').onclick=aksi($('kirim'),'bm',async()=>{
