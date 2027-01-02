@@ -1,406 +1,79 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex">
-<meta name="color-scheme" content="light">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Area Anggota | Mapala Widya Bhuana</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#f6f4ea;--fg:#1c2016;--mut:#61665a;--line:#d8d6c8;--field:#fff;--green:#1d2a16;--cream:#f4f1e1;--or:#d9691c}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#13180f;--fg:#f4f1e1;--mut:#a9ae9f;--line:#354029;--field:#1b2214}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#13180f;--fg:#f4f1e1;--mut:#a9ae9f;--line:#354029;--field:#1b2214}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:inherit}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--fg);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
-.wrap{display:grid;grid-template-columns:1fr 1fr;min-height:100%}
-aside{background:var(--green) repeating-radial-gradient(circle at 85% 25%,transparent 0 22px,#ffffff0a 22px 23px);color:var(--cream);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px 10%}
-aside img{width:150px;height:150px;border-radius:50%;box-shadow:0 12px 30px #0008}
-h1{font-size:2.4rem;line-height:1.15;margin:28px 0 8px}
-aside p{margin:0;opacity:.85}
-main{display:flex;flex-direction:column;justify-content:center;width:100%;max-width:420px;margin:auto;padding:32px 24px}
-a{color:var(--or);font-weight:600;text-decoration:none}
-h2{font-size:1.9rem;margin:20px 0 4px}
-.mut{color:var(--mut);margin:0}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);padding:4px;border-radius:10px;margin:20px 0}
-button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:8px;padding:11px;background:transparent;color:var(--fg)}
-.tabs button[aria-pressed="true"]{background:var(--field)}
-label{font-weight:600}
-.field{display:flex;margin:6px 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
-.field input{flex:1;min-width:0;font:inherit;border:0;background:none;color:var(--fg);padding:13px}
-.go{width:100%;background:var(--or);color:#fff;margin-top:14px;box-shadow:0 3px 0 #9c4810}
-.msg{min-height:1.5em;margin:12px 0;font-weight:600;color:var(--or)}
-@media (max-width:760px){.wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{flex-direction:row;align-items:center;gap:14px;padding:18px 24px}aside img{width:56px;height:56px}h1{font-size:1.2rem;margin:0}aside p{display:none}main{justify-content:flex-start}}
-
-#app header{background:var(--green);color:var(--cream);padding:20px max(20px,calc(50% - 450px));display:flex;justify-content:space-between;align-items:center;gap:12px}
-#app header button{color:var(--cream);border:1px solid #ffffff55}
-#app header h2{margin:0;font-size:1.4rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:940px;margin:auto;padding:20px}
-.box{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:18px}
-.box h3{margin:0 0 10px}
-.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
-.row span:last-child{color:var(--mut);text-align:right}
-.card{background:var(--green);color:var(--cream);border-top:6px solid var(--or)}
-.sec{border:1px solid var(--line);margin-top:8px;width:100%}
-.txt{width:100%;margin-top:8px;font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
-[hidden]{display:none!important}
-
-body{-webkit-font-smoothing:antialiased}
-aside{align-items:flex-start;background-color:#1a2614}
-.feat{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
-.feat li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--or);margin-right:12px}
-aside small{margin-top:40px;opacity:.55}
-main{max-width:460px}
-main form h2{letter-spacing:-.02em;margin:0 0 12px}
-main label{display:block;font-size:.9rem}
-.field{border-radius:10px;transition:.15s}
-.field:focus-within{border-color:var(--or);box-shadow:0 0 0 3px #d9691c33}
-.field input{outline:0}
-.go{box-shadow:none;border-radius:10px;padding:13px;transition:.15s}
-.go:hover{filter:brightness(1.08)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-main>p:last-child{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;font-size:.85rem}
-#app header{position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
-#app header h2{font-size:1.25rem}
-#app header div{font-size:.85rem}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:940px;margin:auto;padding:20px 20px 0}
-.stats div{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:.8rem;color:var(--mut)}
-.stats b{display:block;font-size:1.35rem;color:var(--fg);line-height:1.3}
-.box{border-radius:14px;box-shadow:0 4px 16px #0000000d}
-.box h3{font-size:1rem}
-.row{font-size:.92rem}
-.tag{background:#d9691c22;color:var(--or)!important;border-radius:99px;padding:2px 10px;font-weight:600;font-size:.8rem}
-.card{background:linear-gradient(135deg,#1d2a16,#37501f);min-height:190px}
-@media (max-width:760px){.feat,aside small{display:none}.stats b{font-size:1.05rem}}
-
-:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--fg:#1c2016;--mut:#666b60;--line:#e6e5dd;--field:#fff}
-aside{background:#f6f4ea;color:var(--fg);border-right:1px solid var(--line)}
-aside img{box-shadow:0 8px 24px #0002}
-#app header{background:#f6f4ea;color:var(--fg);border-bottom:1px solid var(--line)}
-#app header .who{display:flex;align-items:center;gap:10px}
-#app header img{width:40px;height:40px;border-radius:50%}
-#app header button{color:var(--fg);border:1px solid var(--line);background:#fff}
-.nav{display:flex;gap:8px;max-width:940px;margin:auto;padding:12px 20px 0}
-.nav button[aria-pressed="true"]{background:#1d2a16;color:#fff}
-.hero{max-width:900px;margin:16px auto 0;background:#1d2a16;color:#f4f1e1;border-radius:14px;padding:22px}
-.hero h3{margin:4px 0;font-size:1.5rem;line-height:1.25}
-.hero small{color:#ffa45c;font-weight:600}
-@media (max-width:940px){.hero{margin:16px 20px 0}}
-.card{background:#1d2a16}
-.news{padding:10px 0;border-top:1px solid var(--line)}
-.news small{color:var(--or);font-weight:600}
-.news p{margin:2px 0;color:var(--mut);font-size:.9rem}
-.box label{display:block;margin-top:10px;font-size:.85rem;font-weight:600}
-.box label .txt{margin-top:4px}
-#app header .who{cursor:pointer;padding:4px 12px 4px 4px;border-radius:99px}
-#app header .who:hover{background:#0000000a}
-.who:focus-visible{outline:2px solid var(--or)}
-.av{width:42px;height:42px;flex:none;border-radius:50%;background:#1d2a16;color:#fff;display:grid;place-items:center;font:800 1.1rem/1 inherit}
-#app header .who h2::after{content:" ›";color:var(--or)}
-.catatan{font-size:.78rem;margin-top:16px;text-align:center}
-button:disabled{opacity:.5;cursor:not-allowed;filter:none}
-.row span:last-child{white-space:nowrap}
-.empty{color:var(--mut);font-size:.9rem;margin:0}
-.hero p{margin:0;opacity:.85}
-/* tata letak dashboard */
-#app{padding-bottom:32px}
-#app .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding:16px 20px}
-#app .grid.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
-#app .msg+p.empty,#app .go+.msg+p{margin-top:12px}
-.col{display:grid;gap:16px;align-content:start;min-width:0}
-#app .box{padding:20px}
-#app .box h3{margin:0 0 14px}
-#app .card{min-height:170px}
-.hero{padding:24px}
-.stats{padding-top:16px}
-.ev{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.box h3+.ev{border-top:0;padding-top:0}
-.ev>div{min-width:0}
-.ev b{display:block;line-height:1.35}
-.ev small{color:var(--mut)}
-.tgl{flex:none;width:52px;padding:6px 0;border-radius:10px;background:#f6f4ea;color:#1c2016;text-align:center;font-size:.7rem;font-weight:600;text-transform:uppercase;line-height:1.2}
-.tgl strong{display:block;font-size:1.25rem}
-#app .msg{color:var(--fg);background:#f6f4ea;border-radius:10px;padding:10px 12px;font-size:.88rem;font-weight:600;text-align:center}
-#app .msg:empty{display:none}
-#app .go:disabled{background:#e9e8e1;color:#6f736a;opacity:1}
-#app .sec{margin-top:0}
-.cek{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;font-size:.92rem}
-#app .box label.cek{display:flex;margin:0;font-weight:400;font-size:.92rem}
-.cek input{width:18px;height:18px;accent-color:#1d2a16}
-.cek input:checked+span{text-decoration:line-through;color:var(--mut)}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-@media (max-width:760px){#app .grid,#app .grid.two{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:1fr}.stats{gap:8px}.stats div{padding:12px}}
-#app header .who.tetap h2::after{content:none}
-.av{background-size:cover;background-position:center}
-.foto{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.foto .av{width:72px;height:72px;font-size:1.7rem}
-.foto .sec{width:auto;margin:6px 0 0;padding:7px 12px;font-size:.85rem}
-.kartu{display:flex;align-items:center;gap:14px}
-.kartu .av{width:64px;height:64px;background-color:#f4f1e1;color:#1d2a16}
-.kartu h3{margin:0!important}
-.org{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-top:1px solid var(--line)}
-.org small{display:block;color:var(--mut)}
-.org .aksi{display:flex;gap:6px;align-items:center}
-.org .sec,.org select{width:auto;margin:0;padding:6px 10px;font:inherit;font-size:.82rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
-.org img{width:100%;max-width:220px;border-radius:8px;margin-top:6px;display:block}
-.qr{background:#fff;padding:14px;border-radius:12px;width:fit-content;margin:12px auto}
-.lamp{display:inline-block;margin-top:6px;font-size:.85rem}
-</style>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Area Anggota | Mapala Widya Bhuana</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="/anggota.css" rel="stylesheet">
 </head>
 <body>
+
 <div class="wrap">
-<aside><img src="data:image/webp;base64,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" alt="Logo Widya Bhuana"><div><h1>Mapala<br>Widya Bhuana</h1><p>Portal resmi anggota dan calon anggota.</p><ul class="feat"><li>Presensi rapat</li><li>Informasi diklat dan agenda</li><li>Kartu anggota digital</li></ul><small>© 2027 Mapala Widya Bhuana</small></div></aside>
-<main>
- <a href="/">← Kembali ke beranda</a>
- <div class="tabs" hidden><button id="tl" aria-pressed="true">Masuk</button><button id="td" aria-pressed="false">Daftar</button></div>
- <form id="f">
-  <h2>Selamat datang</h2><p class="mut" style="margin-bottom:16px">Masuk dengan kode anggota atau kode CA Anda.</p>
-  <label for="kode">Kode anggota / CA</label>
-  <div class="field"><input id="kode" placeholder="Contoh: WB 00-00-27" autocapitalize="characters" autocomplete="username" required></div>
-  <label for="sandi">Kata sandi</label>
-  <div class="field"><input id="sandi" type="password" autocomplete="current-password" required><button type="button" id="lihat">Lihat</button></div>
-  <button class="go">Masuk</button>
-  <div class="msg" id="msg" role="status"></div>
-  <p class="mut"><a href="#" id="lupa">Lupa kata sandi?</a></p>
- </form>
- <form id="pulih" hidden>
-  <h2>Lupa kata sandi</h2>
-  <p class="mut" style="margin-bottom:14px">Kata sandi baru dikirim ke email yang terdaftar.</p>
-  <div class="field"><input id="l-kode" placeholder="Kode anggota / CA" aria-label="Kode" required></div>
-  <div class="field"><input id="l-email" type="email" placeholder="Email terdaftar" aria-label="Email terdaftar" required></div>
-  <button class="go">Kirim kata sandi baru</button>
-  <div class="msg" id="lm" role="status"></div>
-  <p class="mut"><a href="#" id="balik">← Kembali ke halaman masuk</a></p>
- </form>
- <form id="reg" hidden>
-  <h2>Pendaftaran Calon Anggota</h2>
-  <p class="mut" style="margin-bottom:10px">Khusus mahasiswa IDB Bali. Kode dan kata sandi dikirim ke email.</p>
-  <div class="field"><input id="nama" placeholder="Nama lengkap" aria-label="Nama lengkap" required></div>
-  <div class="field"><input id="nim" placeholder="NIM (12 angka)" aria-label="NIM" inputmode="numeric" pattern="[0-9]{12}" required></div>
-  <div class="field"><input id="prodi" placeholder="Program studi" aria-label="Program studi" required></div>
-  <div class="field"><input id="email" type="email" placeholder="Email aktif" aria-label="Email aktif" required></div>
-  <div class="field"><input id="wa" type="tel" placeholder="Nomor WhatsApp" aria-label="Nomor WhatsApp" required></div>
-  <button class="go">Daftar sekarang</button>
-  <div class="msg" id="rm" role="status"></div>
- </form>
-</main>
+
+  <!-- GANTI BARIS INI dengan baris <aside> lama (yang ada logonya) -->
+
+  <main>
+    <a href="/">← Kembali ke beranda</a>
+
+    <div class="tabs" hidden>
+      <button id="tl" aria-pressed="true">Masuk</button>
+      <button id="td" aria-pressed="false">Daftar</button>
+    </div>
+
+    <!-- Form masuk -->
+    <form id="f">
+      <h2>Selamat datang</h2>
+      <p class="mut" style="margin-bottom:16px">Masuk dengan kode anggota atau kode CA Anda.</p>
+
+      <label for="kode">Kode anggota / CA</label>
+      <div class="field">
+        <input id="kode" placeholder="Contoh: WB 00-00-27" autocapitalize="characters" autocomplete="username" required>
+      </div>
+
+      <label for="sandi">Kata sandi</label>
+      <div class="field">
+        <input id="sandi" type="password" autocomplete="current-password" required>
+        <button type="button" id="lihat">Lihat</button>
+      </div>
+
+      <button class="go">Masuk</button>
+      <div class="msg" id="msg" role="status"></div>
+      <p class="mut"><a href="#" id="lupa">Lupa kata sandi?</a></p>
+    </form>
+
+    <!-- Form lupa sandi -->
+    <form id="pulih" hidden>
+      <h2>Lupa kata sandi</h2>
+      <p class="mut" style="margin-bottom:14px">Kata sandi baru dikirim ke email yang terdaftar.</p>
+      <div class="field"><input id="l-kode" placeholder="Kode anggota / CA" aria-label="Kode" required></div>
+      <div class="field"><input id="l-email" type="email" placeholder="Email terdaftar" aria-label="Email terdaftar" required></div>
+      <button class="go">Kirim kata sandi baru</button>
+      <div class="msg" id="lm" role="status"></div>
+      <p class="mut"><a href="#" id="balik">← Kembali ke halaman masuk</a></p>
+    </form>
+
+    <!-- Form daftar -->
+    <form id="reg" hidden>
+      <h2>Pendaftaran Calon Anggota</h2>
+      <p class="mut" style="margin-bottom:10px">Khusus mahasiswa IDB Bali. Kode dan kata sandi dikirim ke email.</p>
+      <div class="field"><input id="nama" placeholder="Nama lengkap" aria-label="Nama lengkap" required></div>
+      <div class="field"><input id="nim" placeholder="NIM (12 angka)" aria-label="NIM" inputmode="numeric" pattern="[0-9]{12}" required></div>
+      <div class="field"><input id="prodi" placeholder="Program studi" aria-label="Program studi" required></div>
+      <div class="field"><input id="email" type="email" placeholder="Email aktif" aria-label="Email aktif" required></div>
+      <div class="field"><input id="wa" type="tel" placeholder="Nomor WhatsApp" aria-label="Nomor WhatsApp" required></div>
+      <button class="go">Daftar sekarang</button>
+      <div class="msg" id="rm" role="status"></div>
+    </form>
+  </main>
 </div>
+
 <div id="app" hidden></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-const sb=supabase.createClient('https://nlialixmtuytyyxqtajc.supabase.co','sb_publishable_cYlq2p5LRNK0h1gM8-ni6w_SXihzUe3');
-const $=i=>document.getElementById(i);
-const norm=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
-const surel=k=>norm(k).toLowerCase()+'@anggota.widyabhuana.local';
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const JAM=36e5;
-const fmt=(d,o)=>new Intl.DateTimeFormat('id-ID',Object.assign({timeZone:'Asia/Makassar'},o)).format(new Date(d));
-const tgl=d=>fmt(d,{day:'numeric',month:'short',year:'numeric'});
-const jam=d=>fmt(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-const waktu=d=>fmt(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+jam(d)+' WITA';
-const box=(t,h,c='')=>'<section class="box '+c+'"><h3>'+t+'</h3>'+h+'</section>';
-const kosong=t=>'<p class="empty">'+t+'</p>';
-const ev=(r)=>'<div class="ev"><span class="tgl"><strong>'+fmt(r.mulai,{day:'numeric'})+'</strong>'+fmt(r.mulai,{month:'short'})+'</span><div><b>'+esc(r.nama)+'</b><small>'+fmt(r.mulai,{weekday:'long'})+', '+jam(r.mulai)+' WITA</small></div></div>';
-const f=(id,l,t,extra)=>'<label>'+l+'<input class="txt" id="'+id+'" type="'+(t||'text')+'" '+(extra||'')+'></label>';
-const ok=({data,error})=>{if(error)throw error;return data;};
-const pesan=(id,t)=>{if($(id))$(id).textContent=t;};
-/* jalankan aksi tombol, cegah klik ganda, tampilkan error */
-const aksi=(tombol,idPesan,fn)=>async e=>{e&&e.preventDefault();if(tombol.disabled)return;tombol.disabled=true;pesan(idPesan,'Memproses...');try{await fn();}catch(x){console.error(x);pesan(idPesan,x.message||'Gagal. Periksa koneksi internet.');if(!idPesan)alert(x.message||'Gagal.');}tombol.disabled=false;};
-async function server(body){
- const {data}=await sb.auth.getSession();
- const r=await fetch('/api/akun',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(data.session?data.session.access_token:'')},body:JSON.stringify(body)});
- const j=await r.json().catch(()=>({pesan:'Server belum siap. Periksa pengaturan Vercel.'}));
- if(!r.ok)throw new Error(j.pesan);return j;
-}
-const kecilkan=(file,maks)=>new Promise((ya,tidak)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,maks/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);c.toBlob(ya,'image/jpeg',.8);};img.onerror=()=>tidak(new Error('File bukan gambar yang bisa dibaca.'));img.src=url;});
-async function tautan(bucket,paths){
- const p=paths.filter(Boolean);if(!p.length)return {};
- const d=ok(await sb.storage.from(bucket).createSignedUrls(p,3600));
- return Object.fromEntries(d.map(x=>[x.path,x.signedUrl]));
-}
-const unduh=(nama,baris)=>{const sel=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+baris.map(b=>b.map(sel).join(',')).join('\n')],{type:'text/csv'}));a.download=nama;a.click();};
-function bacaCsv(t){
- t=t.replace(/^\ufeff/,'');const pisah=t.split('\n')[0].includes(';')?';':',',hasil=[];let b=[],s='',q=false;
- for(let i=0;i<t.length;i++){const c=t[i];
-  if(q){if(c==='"'&&t[i+1]==='"'){s+='"';i++;}else if(c==='"')q=false;else s+=c;}
-  else if(c==='"')q=true;else if(c===pisah){b.push(s);s='';}else if(c==='\n'){b.push(s);hasil.push(b);b=[];s='';}else if(c!=='\r')s+=c;}
- b.push(s);hasil.push(b);return hasil.filter(x=>x.some(y=>y.trim()));
-}
-
-let saya,pilih;
-const token=new URLSearchParams(location.search).get('qr');
-if(token){try{sessionStorage.setItem('wb-qr',token);}catch(e){}history.replaceState(null,'',location.pathname);}
-const ambilQr=()=>{try{const t=sessionStorage.getItem('wb-qr');sessionStorage.removeItem('wb-qr');return t||token;}catch(e){return token;}};
-const keluar=async()=>{await sb.auth.signOut();location.reload();};
-const avatar=(id,url)=>{const e=$(id);if(!e)return;e.style.backgroundImage=url?'url("'+url+'")':'';e.textContent=url?'':saya.nama.charAt(0).toUpperCase();};
-const kepala=(ket,bisaProfil)=>'<header><div class="who'+(bisaProfil?'':' tetap')+'" id="who"'+(bisaProfil?' tabindex="0" role="button" aria-label="Buka profil"':'')+'><span class="av" id="av"></span><div><h2>Halo, '+esc(saya.nama)+'</h2>'+ket+'</div></div><button id="keluar">Keluar</button></header>';
-
-async function mulai(){
- const {data}=await sb.auth.getSession();if(!data.session)return;
- saya=ok(await sb.from('anggota').select('*').eq('id',data.session.user.id).maybeSingle());
- if(!saya){await sb.auth.signOut();pesan('msg','Akun belum terdaftar. Hubungi admin.');return;}
- document.querySelector('.wrap').hidden=true;$('app').hidden=false;
- if(saya.wajib_ganti)return awal();
- const t=ambilQr();let hasil='';
- if(t){const r=await sb.rpc('scan_qr',{kode_qr:t});hasil=r.error?r.error.message:'Kehadiran tercatat: '+r.data;}
- if(saya.peran==='admin')await admin();else await beranda();
- if(hasil)alert(hasil);
-}
-
-/* ===== login pertama ===== */
-function awal(){
- const p=$('app');
- p.innerHTML=kepala(esc(saya.kode),false)+'<div class="grid" style="grid-template-columns:minmax(0,520px);justify-content:center">'+box('Lengkapi data Anda','<p class="empty">Ganti kata sandi awal dan lengkapi data sebelum melanjutkan.</p><form id="fa">'+f('a-baru','Kata sandi baru (minimal 8 karakter)','password','minlength="8" required')+f('a-nim','NIM','text','pattern="[0-9]{12}" inputmode="numeric" required')+f('a-prodi','Program studi','text','required')+f('a-email','Email aktif','email','required')+f('a-wa','Nomor WhatsApp','tel','required')+'<button class="go" id="a-ok">Simpan dan lanjutkan</button><div class="msg" id="am" role="status"></div></form>')+'</div>';
- avatar('av');['nim','prodi','email','wa'].forEach(k=>$('a-'+k).value=saya[k]||'');
- $('keluar').onclick=keluar;
- $('fa').onsubmit=aksi($('a-ok'),'am',async()=>{
-  const d={};['nim','prodi','email','wa'].forEach(k=>d[k]=$('a-'+k).value.trim());d.angkatan=saya.angkatan||'20'+d.nim.slice(0,2);
-  const a=await sb.from('anggota').update(d).eq('id',saya.id);if(a.error)throw new Error(a.error.code==='23505'?'NIM sudah terdaftar pada akun lain.':a.error.message);
-  const b=await sb.auth.updateUser({password:$('a-baru').value});if(b.error)throw new Error('Kata sandi ditolak: '+b.error.message);
-  ok(await sb.from('anggota').update({wajib_ganti:false}).eq('id',saya.id));
-  await mulai();
- });
-}
-
-const kartuSandi=()=>box('Ubah kata sandi',f('s-lama','Kata sandi saat ini','password')+f('s-baru','Kata sandi baru (minimal 8 karakter)','password')+'<button class="go" id="s-ok">Simpan kata sandi</button><div class="msg" id="sm" role="status"></div>');
-const pasangSandi=()=>$('s-ok').onclick=aksi($('s-ok'),'sm',async()=>{
- const baru=$('s-baru').value;if(baru.length<8)throw new Error('Kata sandi minimal 8 karakter.');
- const c=await sb.auth.signInWithPassword({email:surel(saya.kode),password:$('s-lama').value});if(c.error)throw new Error('Kata sandi saat ini tidak sesuai.');
- ok(await sb.auth.updateUser({password:baru}));$('s-lama').value=$('s-baru').value='';pesan('sm','Kata sandi berhasil diubah.');
-});
-
-/* ===== dashboard anggota & CA ===== */
-async function beranda(){
- const ca=saya.peran==='ca';
- const [rapat,hadir,info,alat,cek]=(await Promise.all([
-  sb.from('rapat').select('*').order('mulai'),
-  sb.from('presensi').select('*').eq('anggota_id',saya.id),
-  sb.from('info').select('*').order('tanggal',{ascending:false}).order('id',{ascending:false}).limit(30),
-  sb.from('perlengkapan').select('*').eq('aktif',true).order('id'),
-  sb.from('cek').select('*').eq('anggota_id',saya.id)])).map(ok);
- const berkas=await tautan('lampiran',info.map(i=>i.lampiran_path));
- const foto=(await tautan('foto-profil',[saya.foto_path]))[saya.foto_path];
- const nanti=rapat.filter(r=>+new Date(r.mulai)+4*JAM>Date.now()),r=nanti[0];
- const catatan=r&&hadir.find(h=>h.rapat_id===r.id);
- const presensi=box('Presensi rapat',!r?kosong('Belum ada rapat terjadwal.'):ev(r)+'<div class="msg">'+(catatan?(catatan.status==='Izin'?'Izin sudah terkirim.':'Kehadiran tercatat: '+catatan.status):'Untuk hadir, scan QR dari admin dengan kamera HP.')+'</div>'+(catatan?'':'<button class="sec" id="tdk">Ajukan izin</button><div id="izin" hidden>'+f('fto','Foto bukti','file','accept="image/*"')+f('als','Alasan')+'<button class="go" id="krm">Kirim izin</button><div class="msg" id="im"></div></div>'));
- const berita=box('Informasi terbaru',info.map(i=>'<div class="news"><small>'+tgl(i.tanggal)+'</small><div><b>'+esc(i.judul)+'</b></div><p>'+esc(i.isi)+'</p>'+(berkas[i.lampiran_path]?'<a class="lamp" target="_blank" rel="noopener" href="'+esc(berkas[i.lampiran_path])+'">📎 '+esc(i.lampiran_nama)+'</a>':'')+'</div>').join('')||kosong('Belum ada informasi.'));
- const riwayat=box('Riwayat kehadiran',rapat.filter(x=>hadir.some(h=>h.rapat_id===x.id)).reverse().map(x=>'<div class="row"><span>'+esc(x.nama)+', '+tgl(x.mulai)+'</span><span class="tag">'+hadir.find(h=>h.rapat_id===x.id).status+'</span></div>').join('')||kosong('Belum ada riwayat kehadiran.'));
- const agenda=box('Agenda',nanti.slice(0,5).map(ev).join('')||kosong('Belum ada agenda.'));
- const samping=(ca?'':box('Kartu anggota','<div class="kartu"><span class="av" id="kf"></span><div><h3>'+esc(saya.nama)+'</h3><div>'+esc(saya.kode)+'</div><div>Mapala Widya Bhuana</div></div></div>','card'))+agenda+
-  (ca?box('Perlengkapan diklat',alat.map(a=>'<label class="cek"><input type="checkbox" data-c="'+a.id+'"'+(cek.some(c=>c.item_id===a.id)?' checked':'')+'><span>'+esc(a.nama)+'</span></label>').join('')||kosong('Daftar belum tersedia.')):'');
- const ikut=hadir.filter(h=>h.status!=='Izin').length;
- const p=$('app');
- p.innerHTML=kepala((ca?'Calon Anggota · ':'Anggota · ')+esc(saya.kode),true)+
-  '<div id="beranda"><div class="hero"><small>Agenda terdekat</small><h3>'+(r?esc(r.nama):'Belum ada agenda')+'</h3><p>'+(r?waktu(r.mulai):'')+'</p></div><div class="stats">'+[['Status',ca?'CA':'Aktif'],['Rapat diikuti',ikut],['Izin',hadir.length-ikut]].map(x=>'<div>'+x[0]+'<b>'+x[1]+'</b></div>').join('')+'</div><div class="grid two"><div class="col">'+presensi+berita+riwayat+'</div><div class="col">'+samping+'</div></div></div>'+
-  '<div id="akun" hidden><div class="nav"><button id="nb">← Kembali ke beranda</button></div><div class="grid">'+box('Profil','<div class="foto"><span class="av" id="pf"></span><div><b>Foto profil</b><br><button type="button" class="sec" id="fp">Pilih foto</button><input type="file" id="fi" accept="image/*" hidden></div></div><div class="fields">'+f('p-nama','Nama lengkap')+f('p-nim','NIM','text','disabled')+f('p-prodi','Program studi')+f('p-angkatan','Angkatan')+f('p-wa','Nomor WhatsApp','tel')+f('p-email','Email','email')+f('p-darah','Golongan darah')+f('p-darurat','Kontak darurat','tel')+'</div><button class="go" id="ps">Simpan profil</button><div class="msg" id="pm" role="status"></div>')+kartuSandi()+'</div></div>';
- ['av','pf','kf'].forEach(x=>avatar(x,foto));
- const kolom=['nama','prodi','angkatan','wa','email','darah','darurat'];
- kolom.concat('nim').forEach(k=>$('p-'+k).value=saya[k]||'');
- const profil=a=>{$('akun').hidden=!a;$('beranda').hidden=a;scrollTo(0,0);};
- $('who').onclick=()=>profil(true);$('who').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();profil(true);}};
- $('nb').onclick=()=>profil(false);$('keluar').onclick=keluar;pasangSandi();
- $('ps').onclick=aksi($('ps'),'pm',async()=>{const d={};kolom.forEach(k=>d[k]=$('p-'+k).value.trim());if(!d.nama)throw new Error('Nama wajib diisi.');ok(await sb.from('anggota').update(d).eq('id',saya.id));Object.assign(saya,d);pesan('pm','Profil berhasil disimpan.');});
- $('fp').onclick=()=>$('fi').click();
- $('fi').onchange=aksi($('fp'),'pm',async()=>{const x=$('fi').files[0];if(!x)return;const path=saya.id+'/foto.jpg';ok(await sb.storage.from('foto-profil').upload(path,await kecilkan(x,256),{upsert:true,contentType:'image/jpeg'}));ok(await sb.from('anggota').update({foto_path:path}).eq('id',saya.id));saya.foto_path=path;const u=(await tautan('foto-profil',[path]))[path]+'&v='+Date.now();['av','pf','kf'].forEach(i=>avatar(i,u));pesan('pm','Foto profil diperbarui.');});
- if($('tdk')){
-  $('tdk').onclick=()=>$('izin').hidden=false;
-  $('krm').onclick=aksi($('krm'),'im',async()=>{const x=$('fto').files[0],a=$('als').value.trim();if(!x||!a)throw new Error('Lampirkan foto bukti dan tulis alasan.');const path=saya.id+'/'+Date.now()+'.jpg';ok(await sb.storage.from('bukti').upload(path,await kecilkan(x,1000),{contentType:'image/jpeg'}));ok(await sb.from('presensi').insert({rapat_id:r.id,anggota_id:saya.id,status:'Izin',alasan:a,bukti_path:path}));await beranda();});
- }
- p.querySelectorAll('[data-c]').forEach(c=>c.onchange=async()=>{const k={anggota_id:saya.id,item_id:+c.dataset.c};const q=c.checked?await sb.from('cek').insert(k):await sb.from('cek').delete().match(k);if(q.error){c.checked=!c.checked;alert('Gagal menyimpan.');}});
-}
-
-/* ===== admin ===== */
-async function admin(){
- const [orang,rapat,info,alat]=(await Promise.all([
-  sb.from('anggota').select('*').order('kode'),
-  sb.from('rapat').select('*').order('mulai'),
-  sb.from('info').select('*').order('id',{ascending:false}),
-  sb.from('perlengkapan').select('*').order('id')])).map(ok);
- const peserta=orang.filter(o=>o.peran!=='admin');
- const dipilih=rapat.find(r=>r.id===pilih)||rapat.find(r=>+new Date(r.mulai)+4*JAM>Date.now())||rapat[rapat.length-1];
- const hadir=dipilih?ok(await sb.from('presensi').select('*').eq('rapat_id',dipilih.id)):[];
- const bukti=await tautan('bukti',hadir.map(h=>h.bukti_path));
- const st=o=>hadir.find(h=>h.anggota_id===o.id)||{};
- const hit=v=>peserta.filter(o=>(st(o).status||'Belum')===v).length;
- const tombol=(a,id,t)=>'<button class="sec" data-a="'+a+'" data-id="'+id+'">'+t+'</button>';
- const rekap=!dipilih?kosong('Buat jadwal rapat terlebih dahulu.'):'<label>Pilih rapat<select class="txt" id="pr">'+rapat.map(r=>'<option value="'+r.id+'"'+(r===dipilih?' selected':'')+'>'+esc(r.nama)+', '+tgl(r.mulai)+'</option>').join('')+'</select></label><button class="go" id="qr">Tampilkan QR presensi</button><div id="qrb" class="qr" hidden></div>'+
-  '<div class="stats" style="grid-template-columns:repeat(4,1fr);padding:12px 0">'+['Hadir','Telat','Izin','Belum'].map(v=>'<div>'+v+'<b>'+hit(v)+'</b></div>').join('')+'</div>'+
-  peserta.map(o=>{const h=st(o);return '<div class="org"><div><b>'+esc(o.nama)+'</b><small>'+esc(o.kode)+(h.alasan?' · '+esc(h.alasan):'')+'</small>'+(bukti[h.bukti_path]?'<a class="lamp" target="_blank" rel="noopener" href="'+esc(bukti[h.bukti_path])+'">Lihat foto bukti</a>':'')+'</div><select data-s="'+o.id+'" aria-label="Status '+esc(o.nama)+'">'+['Belum','Hadir','Telat','Izin'].map(v=>'<option'+((h.status||'Belum')===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div>';}).join('')+
-  '<button class="go" id="csv">Rekap</button>';
- const data='<p class="empty">Impor anggota dari file CSV: kolom kode, nama, kata_sandi_awal (boleh kosong).</p><input class="txt" type="file" id="imp" accept=".csv,text/csv"><button class="go" id="impb">Impor anggota</button><div class="msg" id="impm" role="status"></div><button class="sec" id="unduh" style="margin:10px 0">Unduh data anggota</button>'+
-  (peserta.map(o=>'<div class="org"><div><b>'+esc(o.nama)+'</b><small>'+esc(o.kode)+(o.nim?' · NIM '+esc(o.nim):'')+(o.wajib_ganti?' · belum login':'')+'</small></div><div class="aksi">'+(o.peran==='ca'?tombol('lantik',o.id,'Lantik'):'')+tombol('reset',o.id,'Reset sandi')+tombol('hapus',o.id,'Hapus')+'</div></div>').join('')||kosong('Belum ada anggota.'));
- const kini=new Date(Date.now()+8*JAM).toISOString().slice(0,16);
- $('app').innerHTML=kepala('Admin',false)+'<div class="grid two"><div class="col">'+box('Presensi dan rekap',rekap)+box('Data anggota dan CA',data)+'</div><div class="col">'+
-  box('Jadwalkan rapat',f('rn','Nama rapat')+f('rw','Tanggal dan jam (WITA)','datetime-local','value="'+kini+'"')+'<button class="go" id="jd">Simpan jadwal</button><div class="msg" id="jm"></div>'+rapat.map(r=>'<div class="org"><div><b>'+esc(r.nama)+'</b><small>'+waktu(r.mulai)+'</small></div>'+tombol('rapat',r.id,'Hapus')+'</div>').join(''))+
-  box('Terbitkan informasi',f('bj','Judul')+'<label>Isi<textarea class="txt" id="bi" rows="3"></textarea></label>'+f('bt','Tanggal','date','value="'+kini.slice(0,10)+'"')+'<label>Ditujukan untuk<select class="txt" id="bu"><option value="semua">Semua</option><option value="ca">Calon Anggota</option><option value="wb">Anggota</option></select></label>'+f('bf','Lampiran foto atau PDF (maks. 10 MB)','file','accept="application/pdf,image/jpeg,image/png,image/webp"')+'<button class="go" id="kirim">Terbitkan</button><div class="msg" id="bm"></div>'+info.map(i=>'<div class="org"><div><b>'+esc(i.judul)+'</b><small>'+tgl(i.tanggal)+(i.lampiran_nama?' · '+esc(i.lampiran_nama):'')+'</small></div>'+tombol('info',i.id,'Hapus')+'</div>').join(''))+
-  box('Perlengkapan CA',f('pn','Nama barang')+'<button class="go" id="pt">Tambah</button><div class="msg" id="pnm"></div>'+alat.map(a=>'<div class="org"><div><b>'+esc(a.nama)+'</b><small>'+(a.aktif?'Ditampilkan':'Disembunyikan')+'</small></div><div class="aksi">'+tombol('nyala',a.id,a.aktif?'Matikan':'Nyalakan')+tombol('alat',a.id,'Hapus')+'</div></div>').join(''))+
-  kartuSandi()+'</div></div>';
- avatar('av');$('keluar').onclick=keluar;pasangSandi();
- const ulang=async()=>{const y=scrollY;await admin();scrollTo(0,y);};
- if(dipilih){
-  $('pr').onchange=e=>{pilih=+e.target.value;ulang();};
-  $('qr').onclick=aksi($('qr'),'',async()=>{
-   let q=ok(await sb.from('rapat_qr').select('token').eq('rapat_id',dipilih.id).maybeSingle());
-   if(!q)q=ok(await sb.from('rapat_qr').insert({rapat_id:dipilih.id}).select('token').single());
-   const b=$('qrb');b.hidden=false;b.innerHTML='';new QRCode(b,{text:location.origin+location.pathname+'?qr='+q.token,width:240,height:240});
-  });
-  document.querySelectorAll('[data-s]').forEach(e=>e.onchange=async()=>{
-   const k={rapat_id:dipilih.id,anggota_id:e.dataset.s};
-   const q=e.value==='Belum'?await sb.from('presensi').delete().match(k):await sb.from('presensi').upsert(Object.assign({status:e.value},k));
-   if(q.error)alert('Gagal menyimpan.');await ulang();
-  });
-  $('csv').onclick=aksi($('csv'),'',async()=>{const t=await(await fetch('TEMPEL_URL_EXEC_DI_SINI?rapat='+dipilih.id)).text();alert(t.startsWith('Rekap sudah')?'Sudah direkap.':t);}); $('unduh').onclick=()=>{const k=['kode','nama','nim','prodi','angkatan','email','wa','darah','darurat'];unduh('data-anggota.csv',[k].concat(peserta.map(o=>k.map(x=>o[x]))));};
- $('impb').onclick=aksi($('impb'),'impm',async()=>{
-  const x=$('imp').files[0];if(!x)throw new Error('Pilih file CSV.');
-  const [judul,...baris]=bacaCsv(await x.text()),k=judul.map(j=>j.trim().toLowerCase()),i=n=>k.indexOf(n);
-  if(i('kode')<0||i('nama')<0)throw new Error('Baris pertama harus berisi kolom kode dan nama.');
-  const daftar=baris.map(b=>({kode:b[i('kode')],nama:b[i('nama')],sandi:b[i('kata_sandi_awal')]||''})).filter(d=>d.nama&&d.nama.trim());
-  const hasil=[];
-  try{for(let n=0;n<daftar.length;n+=10){pesan('impm','Memproses '+n+' dari '+daftar.length+'...');hasil.push(...(await server({aksi:'impor',daftar:daftar.slice(n,n+10)})).hasil);}}
-  finally{if(hasil.length)unduh('hasil-impor.csv',[['kode','nama','kata_sandi_awal','keterangan']].concat(hasil.map(h=>[h.kode,h.nama,h.sandi,h.ket])));}
-  alert(hasil.filter(h=>h.ket==='Berhasil').length+' dari '+daftar.length+' akun dibuat. Lihat file hasil-impor.csv.');await ulang();
- });
- $('jd').onclick=aksi($('jd'),'jm',async()=>{const nama=$('rn').value.trim(),w=$('rw').value;if(!nama||!w)throw new Error('Lengkapi nama dan waktu rapat.');const r=ok(await sb.from('rapat').insert({nama,mulai:w+':00+08:00'}).select().single());pilih=r.id;await ulang();});
- $('kirim').onclick=aksi($('kirim'),'bm',async()=>{
-  const d={judul:$('bj').value.trim(),isi:$('bi').value.trim(),tanggal:$('bt').value,untuk:$('bu').value},x=$('bf').files[0];
-  if(!d.judul||!d.tanggal)throw new Error('Judul dan tanggal wajib diisi.');
-  if(x){if(x.size>10485760)throw new Error('Ukuran file maksimal 10 MB.');d.lampiran_nama=x.name;d.lampiran_path=Date.now()+'-'+x.name.replace(/[^A-Za-z0-9._-]/g,'_');ok(await sb.storage.from('lampiran').upload(d.lampiran_path,x,{contentType:x.type}));}
-  ok(await sb.from('info').insert(d));await ulang();
- });
- $('pt').onclick=aksi($('pt'),'pnm',async()=>{const nama=$('pn').value.trim();if(!nama)throw new Error('Isi nama barang.');ok(await sb.from('perlengkapan').insert({nama}));await ulang();});
- document.querySelectorAll('[data-a]').forEach(b=>b.onclick=aksi(b,'',async()=>{
-  const a=b.dataset.a,id=b.dataset.id,o=orang.find(x=>x.id===id);
-  if(a==='nyala'){ok(await sb.from('perlengkapan').update({aktif:!alat.find(x=>x.id===+id).aktif}).eq('id',+id));}
-  else if(a==='lantik'){const kode=prompt('Nomor anggota untuk '+o.nama+' (format WB 00-00-00):','WB ');if(!kode)return;alert((await server({aksi:'lantik',id,kode})).pesan);}
-  else if(!confirm(a==='reset'?'Buat kata sandi baru untuk '+o.nama+'?':'Hapus data ini? Tidak bisa dibatalkan.'))return;
-  else if(a==='reset')prompt('Salin lalu berikan kepada anggota:',(await server({aksi:'reset',id})).pesan);
-  else if(a==='hapus')await server({aksi:'hapus',id});
-  else if(a==='info'){const i=info.find(x=>x.id===+id);if(i.lampiran_path)await sb.storage.from('lampiran').remove([i.lampiran_path]);ok(await sb.from('info').delete().eq('id',+id));}
-  else ok(await sb.from(a==='rapat'?'rapat':'perlengkapan').delete().eq('id',+id));
-  await ulang();
- }));
-}
-
-/* ===== halaman masuk ===== */
-const tampil=id=>['f','reg','pulih'].forEach(x=>$(x).hidden=x!==id);
-const tab=d=>{tampil(d?'reg':'f');$('tl').setAttribute('aria-pressed',!d);$('td').setAttribute('aria-pressed',d);};
-let bukaDaftar=false;
-fetch('/api/akun').then(r=>r.json()).then(j=>{bukaDaftar=!!j.daftarBuka;document.querySelector('.tabs').hidden=!bukaDaftar;}).catch(()=>{});
-$('tl').onclick=()=>tab(false);$('td').onclick=()=>tab(true);
-$('lihat').onclick=()=>{const k=$('sandi'),h=k.type==='password';k.type=h?'text':'password';$('lihat').textContent=h?'Tutup':'Lihat';};
-$('lupa').onclick=e=>{e.preventDefault();tampil('pulih');document.querySelector('.tabs').hidden=true;$('l-kode').value=$('kode').value;pesan('lm','');};
-$('balik').onclick=e=>{e.preventDefault();tab(false);document.querySelector('.tabs').hidden=!bukaDaftar;};
-$('f').onsubmit=aksi($('f').querySelector('.go'),'msg',async()=>{
- const {error}=await sb.auth.signInWithPassword({email:surel($('kode').value),password:$('sandi').value.trim()});
- if(error)throw new Error(error.message==='Invalid login credentials'?'Kode atau kata sandi salah.':error.message);
- pesan('msg','');await mulai();
-});
-$('reg').onsubmit=aksi($('reg').querySelector('.go'),'rm',async()=>{const d={aksi:'daftar'};['nama','nim','prodi','email','wa'].forEach(k=>d[k]=$(k).value);pesan('rm',(await server(d)).pesan);$('reg').reset();});
-$('pulih').onsubmit=aksi($('pulih').querySelector('.go'),'lm',async()=>{pesan('lm',(await server({aksi:'lupa',kode:$('l-kode').value.toUpperCase().trim().replace(/\s+/g,' '),email:$('l-email').value})).pesan);});
-mulai().catch(e=>{console.error(e);pesan('msg','Gagal memuat data. Periksa koneksi internet.');});
-</script>
+<script src="/anggota.js"></script>
 </body>
 </html>
