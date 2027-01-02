@@ -352,7 +352,7 @@ async function admin(){
    const q=e.value==='Belum'?await sb.from('presensi').delete().match(k):await sb.from('presensi').upsert(Object.assign({status:e.value},k));
    if(q.error)alert('Gagal menyimpan.');await ulang();
   });
-  $('csv').onclick=aksi($('csv'),'',async()=>{const semua=ok(await sb.from('presensi').select('*'));unduh('rekap-presensi.csv',[['Nama','Kode'].concat(rapat.map(r=>r.nama+' '+tgl(r.mulai)))].concat(peserta.map(o=>[o.nama,o.kode].concat(rapat.map(r=>(semua.find(h=>h.rapat_id===r.id&&h.anggota_id===o.id)||{}).status||'Belum')))));});
+  $('csv').onclick=aksi($('csv'),'',async()=>{let semua=[],d;do{d=ok(await sb.from('presensi').select('*').order('rapat_id').order('anggota_id').range(semua.length,semua.length+999));semua=semua.concat(d);}while(d.length===1000);unduh('rekap-presensi.csv',[['Nama','Kode'].concat(rapat.map(r=>r.nama+' '+tgl(r.mulai)))].concat(peserta.map(o=>[o.nama,o.kode].concat(rapat.map(r=>(semua.find(h=>h.rapat_id===r.id&&h.anggota_id===o.id)||{}).status||'Belum')))));});
  }
  $('unduh').onclick=()=>{const k=['kode','nama','nim','prodi','angkatan','email','wa','darah','darurat'];unduh('data-anggota.csv',[k].concat(peserta.map(o=>k.map(x=>o[x]))));};
  $('impb').onclick=aksi($('impb'),'impm',async()=>{
