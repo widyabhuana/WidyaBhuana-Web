@@ -352,8 +352,7 @@ async function admin(){
    const q=e.value==='Belum'?await sb.from('presensi').delete().match(k):await sb.from('presensi').upsert(Object.assign({status:e.value},k));
    if(q.error)alert('Gagal menyimpan.');await ulang();
   });
-  $('csv').onclick=()=>window.open('https://drive.google.com/drive/folders/1xeW_Yi8fefrWOyQ0ux_0577g6R25Gj2a','_blank','noopener'); }
- $('unduh').onclick=()=>{const k=['kode','nama','nim','prodi','angkatan','email','wa','darah','darurat'];unduh('data-anggota.csv',[k].concat(peserta.map(o=>k.map(x=>o[x]))));};
+  $('csv').onclick=aksi($('csv'),'',async()=>{const t=await(await fetch('TEMPEL_URL_EXEC_DI_SINI?rapat='+dipilih.id)).text();alert(t.startsWith('Rekap sudah')?'Sudah direkap.':t);}); $('unduh').onclick=()=>{const k=['kode','nama','nim','prodi','angkatan','email','wa','darah','darurat'];unduh('data-anggota.csv',[k].concat(peserta.map(o=>k.map(x=>o[x]))));};
  $('impb').onclick=aksi($('impb'),'impm',async()=>{
   const x=$('imp').files[0];if(!x)throw new Error('Pilih file CSV.');
   const [judul,...baris]=bacaCsv(await x.text()),k=judul.map(j=>j.trim().toLowerCase()),i=n=>k.indexOf(n);
