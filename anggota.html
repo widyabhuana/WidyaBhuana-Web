@@ -403,6 +403,33 @@ $('f').onsubmit=aksi($('f').querySelector('.go'),'msg',async()=>{
 $('reg').onsubmit=aksi($('reg').querySelector('.go'),'rm',async()=>{const d={aksi:'daftar'};['nama','nim','prodi','email','wa'].forEach(k=>d[k]=$(k).value);pesan('rm',(await server(d)).pesan);$('reg').reset();});
 $('pulih').onsubmit=aksi($('pulih').querySelector('.go'),'lm',async()=>{pesan('lm',(await server({aksi:'lupa',kode:$('l-kode').value.toUpperCase().trim().replace(/\s+/g,' '),email:$('l-email').value})).pesan);});
 mulai().catch(e=>{console.error(e);pesan('msg','Gagal memuat data. Periksa koneksi internet.');});
+<script>
+document.addEventListener('click', async function (e) {
+  const tombol = e.target.closest('#csv');
+  if (!tombol) return;
+  e.preventDefault();
+  e.stopImmediatePropagation(); // mematikan fungsi tombol yang lama
+
+  const URL_REKAP = 'TEMPEL_URL_EXEC_DI_SINI';
+
+  let kotak = tombol.parentElement;
+  while (kotak && !kotak.querySelector('select')) kotak = kotak.parentElement;
+  const id = kotak ? kotak.querySelector('select').value : '';
+  if (!id) return alert('Pilih rapat dulu.');
+
+  const label = tombol.textContent;
+  tombol.disabled = true;
+  tombol.textContent = 'Merekap...';
+  try {
+    const res = await fetch(URL_REKAP + '?rapat=' + encodeURIComponent(id));
+    const teks = await res.text();
+    if (teks.indexOf('sudah dibuat') < 0) throw new Error();
+    tombol.textContent = 'Sudah direkap';
+  } catch (err) {
+    tombol.textContent = 'Gagal, coba lagi';
+  }
+  setTimeout(function () { tombol.textContent = label; tombol.disabled = false; }, 2500);
+}, true);
 </script>
 </body>
 </html>
