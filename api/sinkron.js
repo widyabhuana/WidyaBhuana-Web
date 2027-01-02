@@ -36,7 +36,7 @@ export default async function handler(req, res) {
       if (!norm(data.kode) || !data.nama) throw new Error('No Anggota dan Nama wajib diisi.');
       if (!sandi) throw new Error('Isi kolom Sandi untuk membuat akun.');
       const u = await panggil('/auth/v1/admin/users', 'POST', { email: surel(data.kode), password: String(sandi), email_confirm: true });
-      const baru = { id: u.id, peran: 'anggota', wajib_ganti: true };
+      const baru = { id: u.id, peran: 'wb', wajib_ganti: true };
       kolom.forEach(k => { if (data[k]) baru[k] = data[k]; });
       try {
         await panggil('/rest/v1/anggota', 'POST', baru);
