@@ -132,6 +132,19 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:none}
 .cek input:checked+span{text-decoration:line-through;color:var(--mut)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 @media (max-width:760px){#app .grid,#app .grid.two{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:1fr}.stats{gap:8px}.stats div{padding:12px}}
+#app header .who.tetap h2::after{content:none}
+.av{background-size:cover;background-position:center}
+.foto{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.foto .av{width:72px;height:72px;font-size:1.7rem}
+.foto .sec{width:auto;margin:6px 0 0;padding:7px 12px;font-size:.85rem}
+.kartu{display:flex;align-items:center;gap:14px}
+.kartu .av{width:64px;height:64px;background-color:#f4f1e1;color:#1d2a16}
+.kartu h3{margin:0!important}
+.org{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-top:1px solid var(--line)}
+.org small{display:block;color:var(--mut)}
+.org .aksi{display:flex;gap:6px;align-items:center}
+.org .sec,.org select{width:auto;margin:0;padding:6px 10px;font:inherit;font-size:.82rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--fg)}
+.org img{width:100%;max-width:220px;border-radius:8px;margin-top:6px;display:block}
 </style>
 </head>
 <body>
@@ -143,12 +156,23 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:none}
  <form id="f">
   <h2>Selamat datang</h2><p class="mut" style="margin-bottom:16px">Masuk dengan kode anggota atau kode CA Anda.</p>
   <label for="kode">Kode anggota / CA</label>
-  <div class="field"><input id="kode" placeholder="Contoh: WB 01-01-27" autocapitalize="characters" autocomplete="username" required></div>
+  <div class="field"><input id="kode" placeholder="Contoh: WB 00-00-27" autocapitalize="characters" autocomplete="username" required></div>
   <label for="sandi">Kata sandi</label>
   <div class="field"><input id="sandi" type="password" autocomplete="current-password" required><button type="button" id="lihat">Lihat</button></div>
   <button class="go">Masuk</button>
   <div class="msg" id="msg" role="status"></div>
-  <p class="mut">Lupa kata sandi? Silakan hubungi admin.</p>
+  <p class="mut"><a href="#" id="lupa">Lupa kata sandi?</a></p>
+ </form>
+ <form id="pulih" hidden>
+  <h2>Atur ulang kata sandi</h2>
+  <p class="mut">Konfirmasi data diri sesuai yang terdaftar.</p>
+  <div class="field"><input id="l-kode" placeholder="Kode anggota / CA" aria-label="Kode" required></div>
+  <div class="field"><input id="l-nim" placeholder="NIM" aria-label="NIM" inputmode="numeric" required></div>
+  <div class="field"><input id="l-email" type="email" placeholder="Email terdaftar" aria-label="Email terdaftar" required></div>
+  <div class="field"><input id="l-baru" type="password" placeholder="Kata sandi baru (minimal 8 karakter)" aria-label="Kata sandi baru" minlength="8" required></div>
+  <button class="go">Simpan kata sandi baru</button>
+  <div class="msg" id="lm" role="status"></div>
+  <p class="mut"><a href="#" id="balik">← Kembali ke halaman masuk</a></p>
  </form>
  <form id="reg" hidden>
   <h2>Pendaftaran Calon Anggota</h2>
@@ -156,9 +180,10 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:none}
   <div class="field"><input id="nama" placeholder="Nama lengkap" aria-label="Nama lengkap" required></div>
   <div class="field"><input id="nim" placeholder="NIM IDB (12 angka)" aria-label="NIM" inputmode="numeric" pattern="[0-9]{12}" required></div>
   <div class="field"><input id="prodi" placeholder="Program studi" aria-label="Program studi" required></div>
+  <div class="field"><input id="email" type="email" placeholder="Email aktif" aria-label="Email aktif" required></div>
   <div class="field"><input id="wa" type="tel" placeholder="Nomor WhatsApp" aria-label="Nomor WhatsApp" required></div>
   <button class="go">Daftar sekarang</button>
-  <div id="ok" hidden><p class="msg">Pendaftaran berhasil. Simpan data berikut:</p><p>Kode: <b id="nk"></b><br>Kata sandi: <b id="ns"></b></p><button type="button" class="sec" id="lanjut">Lanjut ke halaman masuk</button></div>
+  <div id="ok" hidden><p class="msg">Pendaftaran berhasil. Simpan kode dan kata sandi awal Anda. Kata sandi dapat diubah di menu profil.</p><p>Kode: <b id="nk"></b><br>Kata sandi: <b id="ns"></b></p><button type="button" class="sec" id="lanjut">Lanjut ke halaman masuk</button></div>
  </form>
  <p class="mut" id="demo" hidden>Mode contoh: <a href="#" data-d="ca">CA</a> · <a href="#" data-d="wb">Anggota</a> · <a href="#" data-d="adm">Admin</a></p>
  <p class="mut catatan">Versi pratinjau: data akun dan presensi masih tersimpan di perangkat ini.</p>
@@ -169,16 +194,18 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:none}
 const $=i=>document.getElementById(i);
 const demo=new URLSearchParams(location.search).has('demo');
 /* JADWAL: ubah tanggal dan jam di sini. Format TAHUN-BULAN-TANGGALTJAM:MENIT, waktu WITA */
-const RAPAT=[['Rapat Bulanan','2027-01-08T16:00'],['Rapat Bulanan','2027-02-05T16:00'],['Rapat Bulanan','2027-03-05T16:00']];
-const AGENDA={wb:[['Bersih Pantai','2027-01-23T07:00']],ca:[['Technical Meeting Diklat','2027-11-06T16:00'],['Latihan Fisik','2027-11-13T07:00'],['Diklat Lapangan','2027-11-27T07:00']]};
-const BERITA=[{u:'wb',t:'2027-01-02T08:00',j:'Rapat bulanan Januari',i:'Agenda rapat membahas program kerja awal tahun. Mohon hadir tepat waktu.'},{u:'ca',t:'2027-01-02T08:00',j:'Informasi diklat',i:'Jadwal dan perlengkapan diklat akan diperbarui di halaman ini.'}];
+const RAPAT=[];
+const AGENDA={wb:[],ca:[]};
+const BERITA=[];
 
 const baca=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}};
 const tulis=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 let akun=baca('wb-akun',{});
 const db=baca('wb-data',{rapat:[],berita:[]});
-const simpan=()=>{tulis('wb-akun',akun);tulis('wb-data',db);};
-const contoh={ca:{kode:'CA 01-01-27',nama:'Ayu',sandi:'contoh-123'},wb:{kode:'WB 01-01-27',nama:'Budi',sandi:'Agung-Embun-917'}};
+const simpan=()=>{tulis('wb-akun',akun);tulis('wb-data',db);tulis('wb-contoh',contoh);};
+const contoh=Object.assign({ca:{kode:'CA 00-00-27',nama:'Ayu',sandi:'contoh-123',nim:'250000000001',email:'ayu@contoh.id'},wb:{kode:'WB 00-00-27',nama:'Budi',sandi:'Agung-Embun-917',nim:'240000000002',email:'budi@contoh.id'},adm:{kode:'SEK 00-00-27',nama:'Sekretaris',sandi:'sekretaris-123',nim:'240000000003',email:'sekretaris@contoh.id'}},baca('wb-contoh',{}));
+const peran=u=>u.kode.startsWith('CA')?'ca':u.kode.startsWith('SEK')?'adm':'wb';
+const orang=()=>Object.values(akun).concat(demo?Object.values(contoh):[]);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* tanggal & jam selalu WITA */
@@ -202,31 +229,88 @@ const sesi=v=>{try{if(v===undefined)return sessionStorage.getItem('wb-sesi');v?s
 const keluar=()=>{sesi('');location.reload();};
 const buka=()=>{document.querySelector('.wrap').hidden=true;$('app').hidden=false;scrollTo(0,0);return $('app');};
 
-function admin(){
- const p=buka(),r=rapatAktif(),ca=Object.keys(akun).filter(k=>akun[k].kode.startsWith('CA'));
- const hit=s=>r?Object.values(akun).filter(u=>((u.hadir||{})[idRapat(r)]||{}).s===s).length:0;
+const kecilkan=(file,maks,lalu)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{const k=Math.min(1,maks/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);lalu(c.toDataURL('image/jpeg',.8));};img.onerror=()=>alert('File bukan gambar yang bisa dibaca.');img.src=url;};
+const avatar=(el,u)=>{el.style.backgroundImage=u.foto?'url('+u.foto+')':'';el.textContent=u.foto?'':(u.nama||'?').charAt(0).toUpperCase();};
+
+const kartuPresensi=(judul,r)=>box(judul,(r?ev(r[0],r[1],fmt(r[1],{weekday:'long'})+', '+jam(r[1])+' WITA'):'')+'<button class="go" id="scan">Catat kehadiran</button><div class="msg" id="st" role="status"></div><button class="sec" id="tdk">Ajukan izin</button><div id="izin" hidden><label>Foto bukti<input class="txt" id="fto" type="file" accept="image/*"></label><label>Alasan<input class="txt" id="als"></label><button class="go" id="krm">Kirim izin</button></div>');
+/* status presensi mengikuti jam */
+function pasangPresensi(u,r,ulang){
+ u.hadir=u.hadir||{};
+ const catat=(s,extra)=>{u.hadir[idRapat(r)]=Object.assign({n:r[0],w:r[1],s},extra);simpan();ulang();};
+ const cek=()=>{
+  const b=$('scan'),t=$('st'),c=r&&u.hadir[idRapat(r)];
+  b.disabled=true;$('tdk').hidden=!r||!!c;
+  if(!r){t.textContent='Belum ada rapat terjadwal.';return;}
+  if(c){t.textContent=c.s==='Izin'?'Izin sudah terkirim.':'Kehadiran tercatat: '+c.s;return;}
+  const d=Date.now()-W(r[1]).getTime();
+  if(d<0){t.textContent='Dibuka pukul '+jam(r[1])+' WITA, '+tgl(r[1]);return;}
+  if(d<4*JAM){b.disabled=false;t.textContent=d<2*JAM?'Presensi dibuka':'Presensi dibuka (tercatat Telat)';return;}
+  t.textContent='Presensi sudah ditutup.';
+ };
+ cek();
+ $('scan').onclick=()=>{const d=Date.now()-W(r[1]).getTime();if(d>=0&&d<4*JAM)catat(d<2*JAM?'Hadir':'Telat');else cek();};
+ $('tdk').onclick=()=>$('izin').hidden=false;
+ $('krm').onclick=()=>{const a=$('als').value.trim(),f=$('fto').files[0];if(!f||!a){$('st').textContent='Lampirkan foto bukti dan tulis alasan.';return;}kecilkan(f,700,foto=>catat('Izin',{alasan:a,bukti:foto}));};
+}
+
+const f=(n,l,t)=>'<label>'+l+'<input class="txt" id="p-'+n+'" type="'+(t||'text')+'"></label>';
+const kartuSandi=()=>box('Ubah kata sandi',f('lama','Kata sandi saat ini','password')+f('baru','Kata sandi baru (minimal 8 karakter)','password')+'<button class="go" id="ganti">Simpan kata sandi</button><div class="msg" id="gs" role="status"></div>');
+const pasangSandi=u=>$('ganti').onclick=()=>{const b=$('p-baru').value.trim();if($('p-lama').value.trim()!==u.sandi){$('gs').textContent='Kata sandi saat ini tidak sesuai.';return;}if(b.length<8){$('gs').textContent='Kata sandi minimal 8 karakter.';return;}u.sandi=b;simpan();$('p-lama').value=$('p-baru').value='';$('gs').textContent='Kata sandi berhasil diubah.';};
+
+let pilih;
+function unduhCsv(){
+ const m=semuaRapat(),sel=v=>{v=String(v||'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
+ const isi=[['Nama','Kode','NIM'].concat(m.map(x=>x[0]+' '+tgl(x[1])))].concat(orang().map(u=>[u.nama,u.kode,u.nim].concat(m.map(x=>((u.hadir||{})[idRapat(x)]||{}).s||'Belum'))));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+isi.map(b=>b.map(sel).join(',')).join('\n')],{type:'text/csv'}));a.download='rekap-presensi.csv';a.click();
+}
+
+function admin(u){
+ u=u||contoh.adm;
+ const p=buka(),r=rapatAktif(),m=semuaRapat(),semua=orang();
+ const dipilih=m.find(x=>idRapat(x)===pilih)||r||m[m.length-1];
+ const st=x=>dipilih?((x.hadir||{})[idRapat(dipilih)]||{}):{};
+ const hit=v=>semua.filter(x=>(st(x).s||'Belum')===v).length;
  const kini=new Date(Date.now()+8*JAM).toISOString().slice(0,16);
- p.innerHTML='<header><div><h2>Halo, Sekretaris</h2>Admin</div><button id="keluar">Keluar</button></header><div class="grid">'+
- box('Jadwalkan rapat','<label>Nama rapat<input class="txt" id="rn" value="Rapat Bulanan"></label><label>Tanggal dan jam (WITA)<input class="txt" id="rw" type="datetime-local" value="'+kini+'"></label><button class="go" id="jd">Simpan jadwal</button><div class="msg" id="st" role="status"></div><p class="empty">Presensi dibuka sesuai jam rapat. 2 jam pertama tercatat Hadir, 2 jam berikutnya Telat.</p>')+
- box('Terbitkan informasi','<label>Judul<input class="txt" id="bj"></label><label>Isi singkat<input class="txt" id="bi"></label><label>Ditujukan untuk<select class="txt" id="bu"><option value="semua">Semua</option><option value="ca">Calon Anggota</option><option value="wb">Anggota</option></select></label><button class="go" id="kirim">Terbitkan</button><div class="msg" id="info" role="status"></div>')+
- box('Calon Anggota',ca.length?ca.map(k=>'<div class="row"><span>'+esc(akun[k].nama)+'<br><small>'+esc(akun[k].kode)+'</small></span><button class="sec" style="width:auto;margin:0" data-l="'+k+'">Lantik</button></div>').join(''):kosong('Belum ada pendaftar.'))+
- box('Rekap presensi',r?'<p class="empty">'+esc(r[0])+', '+tgl(r[1])+'</p>'+rows([['Hadir',String(hit('Hadir'))],['Telat',String(hit('Telat'))],['Izin',String(hit('Izin'))]]):kosong('Belum ada rapat terjadwal.'))+'</div>';
+ const wa=n=>String(n||'').replace(/\D/g,'').replace(/^0/,'62');
+ const rekap='<label>Pilih rapat<select class="txt" id="pr">'+m.map(x=>'<option value="'+esc(idRapat(x))+'"'+(x===dipilih?' selected':'')+'>'+esc(x[0])+', '+tgl(x[1])+'</option>').join('')+'</select></label>'+
+  '<div class="stats" style="grid-template-columns:repeat(4,1fr);padding:12px 0">'+['Hadir','Telat','Izin','Belum'].map(v=>'<div>'+v+'<b>'+hit(v)+'</b></div>').join('')+'</div>'+
+  (semua.length?semua.map((x,i)=>'<div class="org"><div><b>'+esc(x.nama)+'</b><small>'+esc(x.kode)+(st(x).alasan?' · Alasan: '+esc(st(x).alasan):'')+'</small>'+(st(x).bukti?'<details><summary>Lihat foto bukti</summary><img alt="Foto bukti izin" src="'+esc(st(x).bukti)+'"></details>':'')+'</div><select data-s="'+i+'" aria-label="Status '+esc(x.nama)+'">'+['Belum','Hadir','Telat','Izin'].map(v=>'<option'+((st(x).s||'Belum')===v?' selected':'')+'>'+v+'</option>').join('')+'</select></div>').join(''):kosong('Belum ada data anggota.'))+
+  '<button class="go" id="csv">Unduh rekap (CSV untuk spreadsheet)</button>';
+ const daftar=Object.keys(akun).length?Object.keys(akun).map(k=>{const x=akun[k];return '<div class="org"><div><b>'+esc(x.nama)+'</b><small>'+esc(x.kode)+' · NIM '+esc(x.nim||'-')+(wa(x.wa)?' · <a href="https://wa.me/'+wa(x.wa)+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</small></div><div class="aksi">'+(peran(x)==='ca'?'<button class="sec" data-l="'+k+'">Lantik</button>':'')+'<button class="sec" data-h="'+k+'">Hapus</button></div></div>';}).join(''):kosong('Belum ada pendaftar.');
+ const terbit=db.berita.map((b,i)=>'<div class="org"><div><b>'+esc(b.j)+'</b><small>'+tgl(b.t)+'</small></div><button class="sec" data-b="'+i+'">Hapus</button></div>').join('');
+ const jadwalku=db.rapat.map((x,i)=>'<div class="org"><div><b>'+esc(x[0])+'</b><small>'+waktu(x[1])+'</small></div><button class="sec" data-r="'+i+'">Hapus</button></div>').join('');
+ p.innerHTML='<header><div class="who tetap" style="cursor:default"><span class="av" id="av"></span><div><h2 style="margin:0">Halo, '+esc(u.nama)+'</h2>Sekretaris · Admin</div></div><button id="keluar">Keluar</button></header><div class="grid two"><div class="col">'+
+  box('Rekap presensi',dipilih?rekap:kosong('Belum ada rapat terjadwal.'))+box('Anggota dan calon anggota',daftar)+'</div><div class="col">'+
+  kartuPresensi('Presensi saya',r)+
+  box('Jadwalkan rapat','<label>Nama rapat<input class="txt" id="rn" value="Rapat Bulanan"></label><label>Tanggal dan jam (WITA)<input class="txt" id="rw" type="datetime-local" value="'+kini+'"></label><button class="go" id="jd">Simpan jadwal</button><div class="msg" id="jm" role="status"></div>'+jadwalku)+
+  box('Terbitkan informasi','<label>Judul<input class="txt" id="bj"></label><label>Isi singkat<input class="txt" id="bi"></label><label>Ditujukan untuk<select class="txt" id="bu"><option value="semua">Semua</option><option value="ca">Calon Anggota</option><option value="wb">Anggota</option></select></label><button class="go" id="kirim">Terbitkan</button><div class="msg" id="info" role="status"></div>'+terbit)+
+  kartuSandi()+'</div></div>';
+ avatar($('av'),u);
+ const ulang=()=>{const y=scrollY;admin(u);scrollTo(0,y);};
  $('keluar').onclick=keluar;
- $('jd').onclick=()=>{const n=$('rn').value.trim(),w=$('rw').value;if(!n||!w){$('st').textContent='Lengkapi nama dan waktu rapat.';return;}db.rapat.push([n,w]);simpan();$('st').textContent='Jadwal disimpan: '+waktu(w);};
- $('kirim').onclick=()=>{const j=$('bj').value.trim(),i=$('bi').value.trim();if(!j||!i){$('info').textContent='Lengkapi judul dan isi.';return;}db.berita.push({u:$('bu').value,j,i,t:new Date(Date.now()+8*JAM).toISOString().slice(0,16)});simpan();$('info').textContent='Informasi diterbitkan.';};
- p.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const k=b.dataset.l,u=akun[k];if(!confirm('Lantik '+u.nama+' menjadi anggota?'))return;const kode=u.kode.replace('CA','WB');akun[norm(kode)]=Object.assign(u,{kode});delete akun[k];simpan();b.textContent=kode;b.disabled=true;});
+ pasangPresensi(u,r,ulang);pasangSandi(u);
+ if(dipilih){
+  $('pr').onchange=e=>{pilih=e.target.value;ulang();};
+  $('csv').onclick=unduhCsv;
+  p.querySelectorAll('[data-s]').forEach(e=>e.onchange=()=>{const x=semua[e.dataset.s];x.hadir=x.hadir||{};if(e.value==='Belum')delete x.hadir[idRapat(dipilih)];else x.hadir[idRapat(dipilih)]=Object.assign(st(x),{n:dipilih[0],w:dipilih[1],s:e.value});simpan();ulang();});
+ }
+ $('jd').onclick=()=>{const n=$('rn').value.trim(),w=$('rw').value;if(!n||!w){$('jm').textContent='Lengkapi nama dan waktu rapat.';return;}db.rapat.push([n,w]);pilih=n+'|'+w;simpan();ulang();};
+ $('kirim').onclick=()=>{const j=$('bj').value.trim(),i=$('bi').value.trim();if(!j||!i){$('info').textContent='Lengkapi judul dan isi.';return;}db.berita.push({u:$('bu').value,j,i,t:kini});simpan();ulang();};
+ const hapus=(sel,fn)=>p.querySelectorAll(sel).forEach(b=>b.onclick=()=>{if(confirm('Hapus data ini?')){fn(b.dataset);simpan();ulang();}});
+ hapus('[data-h]',d=>delete akun[d.h]);hapus('[data-b]',d=>db.berita.splice(d.b,1));hapus('[data-r]',d=>db.rapat.splice(d.r,1));
+ p.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const k=b.dataset.l,x=akun[k];if(!confirm('Lantik '+x.nama+' menjadi anggota?'))return;const kode=x.kode.replace('CA','WB');akun[norm(kode)]=Object.assign(x,{kode});delete akun[k];simpan();ulang();});
 }
 
 function dash(k,id){
- if(k==='adm')return admin();
+ if(k==='adm')return admin(akun[id]||contoh.adm);
  const ca=k==='ca',u=akun[id]||contoh[k];
  u.hadir=u.hadir||{};u.cek=u.cek||{};
  const p=buka(),r=rapatAktif(),ag=agenda(k),next=ag[0];
  const riwayat=Object.values(u.hadir).sort((a,b)=>b.w.localeCompare(a.w));
  const ikut=riwayat.filter(x=>x.s!=='Izin').length;
- const stat=ca?[['Tahap','Persiapan'],['Diklat',fmt(AGENDA.ca[2][1],{day:'numeric',month:'short'})],['Rapat diikuti',ikut]]:[['Status','Aktif'],['Rapat diikuti',ikut],['Izin',riwayat.length-ikut]];
- const news=db.berita.concat(BERITA).filter(n=>n.u===k||n.u==='semua').sort((a,b)=>b.t.localeCompare(a.t));
- const presensi=box('Presensi rapat',(r?ev(r[0],r[1],fmt(r[1],{weekday:'long'})+', '+jam(r[1])+' WITA'):'')+'<button class="go" id="scan">Catat kehadiran</button><div class="msg" id="st" role="status"></div><button class="sec" id="tdk">Ajukan izin</button><div id="izin" hidden><label>Foto bukti<input class="txt" id="fto" type="file" accept="image/*"></label><label>Alasan<input class="txt" id="als"></label><button class="go" id="krm">Kirim izin</button></div>');
+ const stat=ca?[['Tahap','Persiapan'],['Agenda',ag.length],['Rapat diikuti',ikut]]:[['Status','Aktif'],['Rapat diikuti',ikut],['Izin',riwayat.length-ikut]];
+ const news=db.berita.concat(BERITA).filter(n=>k==='wb'||n.u===k||n.u==='semua').sort((a,b)=>b.t.localeCompare(a.t));
+ const presensi=kartuPresensi('Presensi rapat',r);
  const info=box('Informasi terbaru',news.map(n=>'<div class="news"><small>'+tgl(n.t)+'</small><div><b>'+esc(n.j)+'</b></div><p>'+esc(n.i)+'</p></div>').join('')||kosong('Belum ada informasi.'));
  const jadwal=box('Agenda',ag.length?ag.slice(0,4).map(a=>ev(a[0],a[1],fmt(a[1],{weekday:'long'})+', '+jam(a[1])+' WITA')).join(''):kosong('Belum ada agenda.'));
  const utama=presensi+info+(ca
@@ -234,47 +318,34 @@ function dash(k,id){
   :box('Riwayat kehadiran',riwayat.length?rows(riwayat.map(x=>[x.n+', '+tgl(x.w),x.s])):kosong('Belum ada riwayat kehadiran.')));
  const samping=ca
   ?jadwal+box('Perlengkapan diklat',['Sepatu lapangan','Jas hujan','Senter','Botol minum'].map(x=>'<label class="cek"><input type="checkbox" data-c="'+x+'"'+(u.cek[x]?' checked':'')+'><span>'+x+'</span></label>').join(''))
-  :box('Kartu anggota','<h3 id="kn"></h3><div>'+esc(u.kode)+'</div><div>Mapala Widya Bhuana</div>','card')+jadwal;
+  :box('Kartu anggota','<div class="kartu"><span class="av" id="kf"></span><div><h3 id="kn"></h3><div>'+esc(u.kode)+'</div><div>Mapala Widya Bhuana</div></div></div>','card')+jadwal;
  const isi='<div class="col">'+utama+'</div><div class="col">'+samping+'</div>';
- const f=(n,l,t)=>'<label>'+l+'<input class="txt" id="p-'+n+'" type="'+(t||'text')+'"></label>';
  p.innerHTML='<header><section class="who" id="who" tabindex="0" role="button" aria-label="Buka profil"><span class="av" id="av" aria-hidden="true"></span><div><h2 id="halo"></h2>'+(ca?'Calon Anggota · ':'Anggota · ')+esc(u.kode)+'</div></section><button id="keluar">Keluar</button></header>'+
   '<div id="beranda"><div class="hero"><small>Agenda terdekat</small><h3>'+(next?esc(next[0]):'Belum ada agenda')+'</h3><p>'+(next?waktu(next[1]):'')+'</p></div><div class="stats">'+stat.map(x=>'<div>'+x[0]+'<b>'+x[1]+'</b></div>').join('')+'</div><div class="grid two">'+isi+'</div></div>'+
-  '<div id="akun" hidden><div class="nav"><button id="nb">← Kembali ke beranda</button></div><div class="grid">'+box('Profil','<div class="fields">'+f('nama','Nama lengkap')+f('nim','NIM')+f('prodi','Program studi')+f('angkatan','Angkatan')+f('wa','Nomor WhatsApp','tel')+f('email','Email','email')+f('darah','Golongan darah')+f('darurat','Kontak darurat','tel')+'</div><button class="go" id="ps">Simpan profil</button><div class="msg" id="pm" role="status"></div>')+box('Ubah kata sandi',f('lama','Kata sandi lama','password')+f('baru','Kata sandi baru (minimal 8 karakter)','password')+'<button class="go" id="ganti">Simpan kata sandi</button><div class="msg" id="gs" role="status"></div>')+'</div></div>';
- const nama=()=>{$('halo').textContent='Halo, '+u.nama;$('av').textContent=(u.nama||'?').charAt(0).toUpperCase();if($('kn'))$('kn').textContent=u.nama;};nama();
+  '<div id="akun" hidden><div class="nav"><button id="nb">← Kembali ke beranda</button></div><div class="grid">'+box('Profil','<div class="foto"><span class="av" id="pf"></span><div><b>Foto profil</b><br><button type="button" class="sec" id="fp">Pilih foto</button> <button type="button" class="sec" id="fh">Hapus</button><input type="file" id="fi" accept="image/*" hidden></div></div><div class="fields">'+f('nama','Nama lengkap')+f('nim','NIM')+f('prodi','Program studi')+f('angkatan','Angkatan')+f('wa','Nomor WhatsApp','tel')+f('email','Email','email')+f('darah','Golongan darah')+f('darurat','Kontak darurat','tel')+'</div><button class="go" id="ps">Simpan profil</button><div class="msg" id="pm" role="status"></div>')+kartuSandi()+'</div></div>';
+ const nama=()=>{$('halo').textContent='Halo, '+u.nama;['av','pf','kf'].forEach(x=>$(x)&&avatar($(x),u));if($('kn'))$('kn').textContent=u.nama;};nama();
+ $('fp').onclick=()=>$('fi').click();
+ $('fi').onchange=()=>{const x=$('fi').files[0];if(x)kecilkan(x,256,d=>{u.foto=d;simpan();nama();$('pm').textContent='Foto profil diperbarui.';});};
+ $('fh').onclick=()=>{delete u.foto;simpan();nama();};
  const keys=['nama','nim','prodi','angkatan','wa','email','darah','darurat'];
  keys.forEach(x=>$('p-'+x).value=u[x]||'');
 
- /* status presensi mengikuti jam */
- const cek=()=>{
-  const b=$('scan'),s=$('st'),c=r&&u.hadir[idRapat(r)];
-  b.disabled=true;$('tdk').hidden=!r||!!c;
-  if(!r){s.textContent='Belum ada rapat terjadwal.';return;}
-  if(c){s.textContent=c.s==='Izin'?'Izin sudah terkirim.':'Kehadiran tercatat: '+c.s;return;}
-  const d=Date.now()-W(r[1]).getTime();
-  if(d<0){s.textContent='Dibuka pukul '+jam(r[1])+' WITA, '+tgl(r[1]);return;}
-  if(d<4*JAM){b.disabled=false;s.textContent=d<2*JAM?'Presensi dibuka':'Presensi dibuka (tercatat Telat)';return;}
-  s.textContent='Presensi sudah ditutup.';
- };
- const catat=(s,extra)=>{u.hadir[idRapat(r)]=Object.assign({n:r[0],w:r[1],s},extra);simpan();dash(k,id);};
- cek();
- $('scan').onclick=()=>{const d=Date.now()-W(r[1]).getTime();if(d>=0&&d<4*JAM)catat(d<2*JAM?'Hadir':'Telat');else cek();};
- $('tdk').onclick=()=>$('izin').hidden=false;
- $('krm').onclick=()=>{const a=$('als').value.trim();if(!$('fto').files.length||!a){$('st').textContent='Lampirkan foto bukti dan tulis alasan.';return;}catat('Izin',{alasan:a});};
+ pasangPresensi(u,r,()=>dash(k,id));
  p.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{u.cek[c.dataset.c]=c.checked;simpan();});
  const profil=a=>{$('akun').hidden=!a;$('beranda').hidden=a;scrollTo(0,0);};
  $('who').onclick=()=>profil(true);$('who').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();profil(true);}};
  $('nb').onclick=()=>profil(false);
  $('keluar').onclick=keluar;
  $('ps').onclick=()=>{const n=$('p-nama').value.trim();if(!n){$('pm').textContent='Nama wajib diisi.';return;}keys.forEach(x=>u[x]=$('p-'+x).value.trim());simpan();nama();$('pm').textContent='Profil berhasil disimpan.';};
- $('ganti').onclick=()=>{const b=$('p-baru').value;if($('p-lama').value!==u.sandi){$('gs').textContent='Kata sandi lama salah.';return;}if(b.length<8){$('gs').textContent='Kata sandi minimal 8 karakter.';return;}u.sandi=b;simpan();$('p-lama').value=$('p-baru').value='';$('gs').textContent='Kata sandi berhasil diubah.';};
+ pasangSandi(u);
 }
 
 const norm=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
 const cari=k=>akun[k]||(demo?Object.values(contoh).find(c=>norm(c.kode)===k):undefined);
-const acak=l=>l[Math.floor(Math.random()*l.length)];
+const acak=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[x%31]).join('');
 const bulan=+new Intl.DateTimeFormat('en',{timeZone:'Asia/Makassar',month:'numeric'}).format(new Date());
 const bukaDaftar=demo||(bulan>=7&&bulan<=10);
-function tab(d){$('f').hidden=d;$('reg').hidden=!d;$('tl').setAttribute('aria-pressed',!d);$('td').setAttribute('aria-pressed',d);}
+function tab(d){$('pulih').hidden=true;$('f').hidden=d;$('reg').hidden=!d;$('tl').setAttribute('aria-pressed',!d);$('td').setAttribute('aria-pressed',d);}
 if(!bukaDaftar){document.querySelector('.tabs').hidden=true;document.querySelector('#f h2').insertAdjacentHTML('beforebegin','<p class="mut" style="margin:16px 0">Pendaftaran calon anggota dibuka setiap 1 Juli – 31 Oktober.</p>');}
 $('demo').hidden=!demo;
 document.querySelectorAll('[data-d]').forEach(a=>a.onclick=e=>{e.preventDefault();dash(a.dataset.d);});
@@ -287,15 +358,22 @@ $('reg').onsubmit=e=>{e.preventDefault();if(!bukaDaftar)return;
  const th=new Date().getFullYear()%100;
  db.urut=(db.urut||0)+1;
  const kode='CA '+String(db.urut).padStart(2,'0')+'-01-'+th;
- const sandi=acak(['Batur','Agung','Rinjani','Semeru'])+'-'+acak(['Kabut','Embun','Rimba','Fajar'])+'-'+(100+Math.floor(Math.random()*900));
- akun[norm(kode)]={kode,sandi,nim,prodi:$('prodi').value.trim(),wa:$('wa').value.trim(),nama:$('nama').value.trim(),angkatan:'20'+nim.slice(0,2)};simpan();
+ const sandi=norm(kode)+'-'+acak(4);
+ akun[norm(kode)]={kode,sandi,nim,prodi:$('prodi').value.trim(),wa:$('wa').value.trim(),nama:$('nama').value.trim(),email:$('email').value.trim(),angkatan:'20'+nim.slice(0,2)};simpan();
  $('nk').textContent=kode;$('ns').textContent=sandi;$('ok').hidden=false;};
 $('lanjut').onclick=()=>{$('kode').value=$('nk').textContent;$('sandi').value='';tab(false);$('sandi').focus();};
 $('f').onsubmit=e=>{e.preventDefault();
  const k=norm($('kode').value),u=cari(k);
- if(!u||u.sandi!==$('sandi').value){$('msg').textContent='Kode atau kata sandi salah.';return;}
- sesi(k);dash(u.kode.startsWith('CA')?'ca':'wb',k);};
-const s=sesi();if(s&&cari(s))dash(cari(s).kode.startsWith('CA')?'ca':'wb',s);
+ if(!u||u.sandi!==$('sandi').value.trim()){$('msg').textContent='Kode atau kata sandi salah.';return;}
+ sesi(k);dash(peran(u),k);};
+$('lupa').onclick=e=>{e.preventDefault();$('f').hidden=true;document.querySelector('.tabs').hidden=true;$('pulih').hidden=false;$('l-kode').value=$('kode').value;$('lm').textContent='';};
+$('balik').onclick=e=>{e.preventDefault();tab(false);document.querySelector('.tabs').hidden=!bukaDaftar;};
+$('pulih').onsubmit=e=>{e.preventDefault();
+ const u=cari(norm($('l-kode').value)),sama=(a,b)=>String(a||'').trim().toLowerCase()===b.trim().toLowerCase(),b=$('l-baru').value.trim();
+ if(!u||!u.email||!sama(u.nim,$('l-nim').value)||!sama(u.email,$('l-email').value)){$('lm').textContent='Data tidak sesuai dengan yang terdaftar.';return;}
+ if(b.length<8){$('lm').textContent='Kata sandi minimal 8 karakter.';return;}
+ u.sandi=b;simpan();$('l-baru').value='';$('lm').textContent='Kata sandi berhasil diubah. Silakan masuk.';};
+const s=sesi();if(s&&cari(s))dash(peran(cari(s)),s);
 </script>
 </body>
 </html>
