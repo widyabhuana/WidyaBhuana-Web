@@ -104,6 +104,34 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:none}
 .row span:last-child{white-space:nowrap}
 .empty{color:var(--mut);font-size:.9rem;margin:0}
 .hero p{margin:0;opacity:.85}
+/* tata letak dashboard */
+#app{padding-bottom:32px}
+#app .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;padding:16px 20px}
+#app .grid.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+#app .msg+p.empty,#app .go+.msg+p{margin-top:12px}
+.col{display:grid;gap:16px;align-content:start;min-width:0}
+#app .box{padding:20px}
+#app .box h3{margin:0 0 14px}
+#app .card{min-height:170px}
+.hero{padding:24px}
+.stats{padding-top:16px}
+.ev{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.box h3+.ev{border-top:0;padding-top:0}
+.ev>div{min-width:0}
+.ev b{display:block;line-height:1.35}
+.ev small{color:var(--mut)}
+.tgl{flex:none;width:52px;padding:6px 0;border-radius:10px;background:#f6f4ea;color:#1c2016;text-align:center;font-size:.7rem;font-weight:600;text-transform:uppercase;line-height:1.2}
+.tgl strong{display:block;font-size:1.25rem}
+#app .msg{color:var(--fg);background:#f6f4ea;border-radius:10px;padding:10px 12px;font-size:.88rem;font-weight:600;text-align:center}
+#app .msg:empty{display:none}
+#app .go:disabled{background:#e9e8e1;color:#6f736a;opacity:1}
+#app .sec{margin-top:0}
+.cek{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;font-size:.92rem}
+#app .box label.cek{display:flex;margin:0;font-weight:400;font-size:.92rem}
+.cek input{width:18px;height:18px;accent-color:#1d2a16}
+.cek input:checked+span{text-decoration:line-through;color:var(--mut)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:760px){#app .grid,#app .grid.two{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:1fr}.stats{gap:8px}.stats div{padding:12px}}
 </style>
 </head>
 <body>
@@ -166,6 +194,7 @@ const rapatAktif=()=>semuaRapat().find(r=>W(r[1]).getTime()+4*JAM>Date.now());
 const idRapat=r=>r[0]+'|'+r[1];
 const agenda=p=>AGENDA[p].concat(p==='wb'?semuaRapat():[]).filter(a=>W(a[1]).getTime()+4*JAM>Date.now()).sort((a,b)=>a[1].localeCompare(b[1]));
 
+const ev=(n,w,ket)=>'<div class="ev"><span class="tgl"><strong>'+fmt(w,{day:'numeric'})+'</strong>'+fmt(w,{month:'short'})+'</span><div><b>'+esc(n)+'</b><small>'+ket+'</small></div></div>';
 const rows=l=>l.map(x=>'<div class="row"><span>'+esc(x[0])+'</span><span'+(/^(Hadir|Telat|Izin|Selesai|Sedang berjalan)$/.test(x[1])?' class="tag"':'')+'>'+esc(x[1])+'</span></div>').join('');
 const box=(t,h,c='')=>'<section class="box '+c+'"><h3>'+t+'</h3>'+h+'</section>';
 const kosong=t=>'<p class="empty">'+t+'</p>';
@@ -197,18 +226,20 @@ function dash(k,id){
  const ikut=riwayat.filter(x=>x.s!=='Izin').length;
  const stat=ca?[['Tahap','Persiapan'],['Diklat',fmt(AGENDA.ca[2][1],{day:'numeric',month:'short'})],['Rapat diikuti',ikut]]:[['Status','Aktif'],['Rapat diikuti',ikut],['Izin',riwayat.length-ikut]];
  const news=db.berita.concat(BERITA).filter(n=>n.u===k||n.u==='semua').sort((a,b)=>b.t.localeCompare(a.t));
- const isi=
-  (ca?'':box('Kartu anggota','<h3 id="kn"></h3><div>'+esc(u.kode)+'</div><div>Mapala Widya Bhuana</div>','card'))+
-  box('Informasi terbaru',news.map(n=>'<div class="news"><small>'+tgl(n.t)+'</small><div><b>'+esc(n.j)+'</b></div><p>'+esc(n.i)+'</p></div>').join('')||kosong('Belum ada informasi.'))+
-  box('Presensi rapat',(r?'<p class="empty"><b>'+esc(r[0])+'</b><br>'+waktu(r[1])+'</p>':'')+'<button class="go" id="scan">Catat kehadiran</button><div class="msg" id="st" role="status"></div><button class="sec" id="tdk">Ajukan izin</button><div id="izin" hidden><label>Foto bukti<input class="txt" id="fto" type="file" accept="image/*"></label><label>Alasan<input class="txt" id="als"></label><button class="go" id="krm">Kirim izin</button></div>')+
-  box('Agenda',ag.length?ag.slice(0,4).map(a=>'<div class="row"><span>'+esc(a[0])+'</span><span>'+tgl(a[1])+'<br>'+jam(a[1])+' WITA</span></div>').join(''):kosong('Belum ada agenda.'))+
-  (ca?box('Tahapan calon anggota',rows([['Pendaftaran','Selesai'],['Persiapan diklat','Sedang berjalan'],['Diklat lapangan','Menunggu'],['Pelantikan','Menunggu']]))+
-      box('Perlengkapan diklat',['Sepatu lapangan','Jas hujan','Senter','Botol minum'].map(x=>'<label class="row" style="font-weight:400;justify-content:flex-start"><input type="checkbox" data-c="'+x+'"'+(u.cek[x]?' checked':'')+'>'+x+'</label>').join(''))
-    :box('Riwayat kehadiran',riwayat.length?rows(riwayat.map(x=>[x.n+', '+tgl(x.w),x.s])):kosong('Belum ada riwayat.')));
+ const presensi=box('Presensi rapat',(r?ev(r[0],r[1],fmt(r[1],{weekday:'long'})+', '+jam(r[1])+' WITA'):'')+'<button class="go" id="scan">Catat kehadiran</button><div class="msg" id="st" role="status"></div><button class="sec" id="tdk">Ajukan izin</button><div id="izin" hidden><label>Foto bukti<input class="txt" id="fto" type="file" accept="image/*"></label><label>Alasan<input class="txt" id="als"></label><button class="go" id="krm">Kirim izin</button></div>');
+ const info=box('Informasi terbaru',news.map(n=>'<div class="news"><small>'+tgl(n.t)+'</small><div><b>'+esc(n.j)+'</b></div><p>'+esc(n.i)+'</p></div>').join('')||kosong('Belum ada informasi.'));
+ const jadwal=box('Agenda',ag.length?ag.slice(0,4).map(a=>ev(a[0],a[1],fmt(a[1],{weekday:'long'})+', '+jam(a[1])+' WITA')).join(''):kosong('Belum ada agenda.'));
+ const utama=presensi+info+(ca
+  ?box('Tahapan calon anggota',rows([['Pendaftaran','Selesai'],['Persiapan diklat','Sedang berjalan'],['Diklat lapangan','Menunggu'],['Pelantikan','Menunggu']]))
+  :box('Riwayat kehadiran',riwayat.length?rows(riwayat.map(x=>[x.n+', '+tgl(x.w),x.s])):kosong('Belum ada riwayat kehadiran.')));
+ const samping=ca
+  ?jadwal+box('Perlengkapan diklat',['Sepatu lapangan','Jas hujan','Senter','Botol minum'].map(x=>'<label class="cek"><input type="checkbox" data-c="'+x+'"'+(u.cek[x]?' checked':'')+'><span>'+x+'</span></label>').join(''))
+  :box('Kartu anggota','<h3 id="kn"></h3><div>'+esc(u.kode)+'</div><div>Mapala Widya Bhuana</div>','card')+jadwal;
+ const isi='<div class="col">'+utama+'</div><div class="col">'+samping+'</div>';
  const f=(n,l,t)=>'<label>'+l+'<input class="txt" id="p-'+n+'" type="'+(t||'text')+'"></label>';
  p.innerHTML='<header><section class="who" id="who" tabindex="0" role="button" aria-label="Buka profil"><span class="av" id="av" aria-hidden="true"></span><div><h2 id="halo"></h2>'+(ca?'Calon Anggota · ':'Anggota · ')+esc(u.kode)+'</div></section><button id="keluar">Keluar</button></header>'+
-  '<div id="beranda"><div class="hero"><small>Agenda terdekat</small><h3>'+(next?esc(next[0]):'Belum ada agenda')+'</h3><p>'+(next?waktu(next[1]):'')+'</p></div><div class="stats">'+stat.map(x=>'<div>'+x[0]+'<b>'+x[1]+'</b></div>').join('')+'</div><div class="grid">'+isi+'</div></div>'+
-  '<div id="akun" hidden><div class="nav"><button id="nb">← Kembali ke beranda</button></div><div class="grid">'+box('Profil',f('nama','Nama lengkap')+f('nim','NIM')+f('prodi','Program studi')+f('angkatan','Angkatan')+f('wa','Nomor WhatsApp','tel')+f('email','Email','email')+f('darah','Golongan darah')+f('darurat','Kontak darurat','tel')+'<button class="go" id="ps">Simpan profil</button><div class="msg" id="pm" role="status"></div>')+box('Ubah kata sandi',f('lama','Kata sandi lama','password')+f('baru','Kata sandi baru (minimal 8 karakter)','password')+'<button class="go" id="ganti">Simpan kata sandi</button><div class="msg" id="gs" role="status"></div>')+'</div></div>';
+  '<div id="beranda"><div class="hero"><small>Agenda terdekat</small><h3>'+(next?esc(next[0]):'Belum ada agenda')+'</h3><p>'+(next?waktu(next[1]):'')+'</p></div><div class="stats">'+stat.map(x=>'<div>'+x[0]+'<b>'+x[1]+'</b></div>').join('')+'</div><div class="grid two">'+isi+'</div></div>'+
+  '<div id="akun" hidden><div class="nav"><button id="nb">← Kembali ke beranda</button></div><div class="grid">'+box('Profil','<div class="fields">'+f('nama','Nama lengkap')+f('nim','NIM')+f('prodi','Program studi')+f('angkatan','Angkatan')+f('wa','Nomor WhatsApp','tel')+f('email','Email','email')+f('darah','Golongan darah')+f('darurat','Kontak darurat','tel')+'</div><button class="go" id="ps">Simpan profil</button><div class="msg" id="pm" role="status"></div>')+box('Ubah kata sandi',f('lama','Kata sandi lama','password')+f('baru','Kata sandi baru (minimal 8 karakter)','password')+'<button class="go" id="ganti">Simpan kata sandi</button><div class="msg" id="gs" role="status"></div>')+'</div></div>';
  const nama=()=>{$('halo').textContent='Halo, '+u.nama;$('av').textContent=(u.nama||'?').charAt(0).toUpperCase();if($('kn'))$('kn').textContent=u.nama;};nama();
  const keys=['nama','nim','prodi','angkatan','wa','email','darah','darurat'];
  keys.forEach(x=>$('p-'+x).value=u[x]||'');
@@ -239,6 +270,7 @@ function dash(k,id){
 }
 
 const norm=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const cari=k=>akun[k]||(demo?Object.values(contoh).find(c=>norm(c.kode)===k):undefined);
 const acak=l=>l[Math.floor(Math.random()*l.length)];
 const bulan=+new Intl.DateTimeFormat('en',{timeZone:'Asia/Makassar',month:'numeric'}).format(new Date());
 const bukaDaftar=demo||(bulan>=7&&bulan<=10);
@@ -260,10 +292,10 @@ $('reg').onsubmit=e=>{e.preventDefault();if(!bukaDaftar)return;
  $('nk').textContent=kode;$('ns').textContent=sandi;$('ok').hidden=false;};
 $('lanjut').onclick=()=>{$('kode').value=$('nk').textContent;$('sandi').value='';tab(false);$('sandi').focus();};
 $('f').onsubmit=e=>{e.preventDefault();
- const k=norm($('kode').value),u=akun[k];
+ const k=norm($('kode').value),u=cari(k);
  if(!u||u.sandi!==$('sandi').value){$('msg').textContent='Kode atau kata sandi salah.';return;}
  sesi(k);dash(u.kode.startsWith('CA')?'ca':'wb',k);};
-const s=sesi();if(s&&akun[s])dash(akun[s].kode.startsWith('CA')?'ca':'wb',s);
+const s=sesi();if(s&&cari(s))dash(cari(s).kode.startsWith('CA')?'ca':'wb',s);
 </script>
 </body>
 </html>
