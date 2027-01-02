@@ -483,8 +483,7 @@ function tampilkan(data){
 
   const keGabung=()=>document.getElementById('gabung')?.scrollIntoView({behavior:'smooth',block:'start'});
   // tombol Daftar dan Bergabung sama-sama hanya meluncur ke bawah
-  document.querySelectorAll('  document.querySelectorAll('.ke-gabung').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();keGabung()}));').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();keGabung()}));
-  if(location.hash==='#gabung')requestAnimationFrame(keGabung);
+  document.querySelectorAll('.ke-gabung').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();keGabung()}));  if(location.hash==='#gabung')requestAnimationFrame(keGabung);
   // halaman galeri dan kegiatan selalu mulai dari atas
   else if(p||a){
     history.scrollRestoration='manual';
