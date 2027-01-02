@@ -70,6 +70,28 @@ module.exports = async (req, res) => {
       return res.json({ pesan: 'Jika data cocok, kata sandi baru dikirim ke email Anda.' });
     }
 
+    // dipakai Google Spreadsheet (hanya membaca), dilindungi REKAP_TOKEN
+    if (b.aksi === 'rekap') {
+      const t = process.env.REKAP_TOKEN;
+      if (!t || t.length < 20 || b.token !== t) throw salah('Token rekap salah.', 403);
+      const semua = async (tabel, kolom, urut) => {
+        let hasil = [];
+        for (let i = 0; ; i += 1000) {
+          let q = db.from(tabel).select(kolom);
+          for (const u of urut) q = q.order(u);
+          const { data, error } = await q.range(i, i + 999);
+          if (error) throw error;
+          hasil = hasil.concat(data);
+          if (data.length < 1000) return hasil;
+        }
+      };
+      return res.json({
+        anggota: await semua('anggota', 'id,kode,nama,peran', ['kode']),
+        rapat: await semua('rapat', 'id,nama,mulai', ['mulai', 'id']),
+        presensi: await semua('presensi', 'rapat_id,anggota_id,status', ['rapat_id', 'anggota_id'])
+      });
+    }
+
     // ----- khusus admin -----
     const token = String(req.headers.authorization || '').replace('Bearer ', '');
     const { data: saya } = await db.auth.getUser(token);
